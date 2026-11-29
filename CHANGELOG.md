@@ -2,7 +2,23 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
-## 2026-11 GGC 補譯（二）：環形選單與手機日期
+## 2026-11 新增 SCE（Slime Clothing Extension）翻譯
+
+**範圍**：鏡像倉庫新增的 `sce` 分支（SCE v1.8.16，`sce.js` / `activities.js` / `clothes/clothes.json`，作者 SlimeQueenSamantha）。從 `clothes/clothes.json` 取出 23 個服裝的名稱、28 筆選項／模組文字（款式、花紋、領子、腰帶等）與 42 筆染色圖層名；從 `activities.js` 的 `DEFS` 取出 53 個新動作的選單標籤與 71 筆聊天動作句型（含 `SourceCharacter`/`DestinationCharacter`/`TargetCharacter`/`PronounPossessive`/`PronounObject`/`TargetPronounObject`/`TargetPronounPossessive` 標記）；另補上設定頁（Settings > Extensions > Slime Clothing Extension）開關、按鈕與三個說明子頁的固定文字。
+
+**新增**：
+
+- `scripts/fetch-sce.js`（`npm run upstream:sce`）：淺層、單分支 clone `sce` 分支到 `.upstream/sce`，寫入 `.upstream/sce-source.json`。只抓取文字，不執行來源腳本。
+- `translations/mods/sce/sce.txt`：上述所有詞條，走既有的 `modMenu` 管線（`DrawText` 系列 hook 與 `ActivityDictionaryText` / `ChatRoomMessage` 的動作字典共用這份字典，無需新增 mod 專用 surface 或 observer）。
+- `src/mods/lookup.js`：新增兩個動態規則，比對設定頁標題裡隨版本號／動作數量變動的字串（`- Slime Clothing Extension - v{版本}`、`- Slime Clothing Extension: activities ({數量}) -`），避免每次 SCE 更新版本號就得手動改字典；CN/TW 各自寫死，不經 OpenCC。
+- 測試：`scripts/sce.test.js`。
+
+**修正**：CI 的 `script-purity.test.js`（CN 表不得含繁體字）抓到「幣」「欄」兩個繁體字混入 CN 詞條（Gohei 相關 9 筆、設定頁說明 1 筆），已改回簡體「币」「栏」；TW 版維持交給 OpenCC 自動轉換，不在來源檔手寫。
+
+**不翻譯**：SCE 自訂道具／分組代碼（`Slime...`、`..._SCE`）、`CONTRIBUTING.md`、`install.html`、`news.json`（版本記錄）、`tv.js`／`tv-relay.html`（HD TV 與隨身音響功能尚未納入，之後有需要再補）。
+
+**限制**：SCE 的服裝選項、染色圖層與動作文字是未走遊戲原生 CSV 管線的英文字串，一律經 `modMenu` 全域比對、不分 mod 是否載入；單字層級的詞條（如 `Collar`、`Short`）理論上可能與其他未走原生翻譯的英文字串撞詞，風險與既有 BCX/LSCG 詞條相同。設定頁清單頁（服裝／動作列表）把「選項名: 選項值1, 選項值2」整段畫成一行文字，目前只有逗號前的模組名稱會被翻到，逗號分隔的選項值列表維持英文（`menu()` 的 `:` 拆分只分兩段，不會再逐一拆開逗號列表）。
+
 
 **問題**：角色身上的 GGC 環形選單（`GAMES`、`MISC`、`OTHERS`…）與手機鎖定畫面的日期仍是英文。環形選單會先把標籤轉成全大寫，再逐字畫在弧線上，畫布層只看得到單一字母；日期由 `Intl.DateTimeFormat("en-GB")` 產生（例如 `Sunday 22 November`），字庫沒有對應鍵。
 

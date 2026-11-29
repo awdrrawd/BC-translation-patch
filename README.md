@@ -17,6 +17,7 @@
 | Littlish Club | [FurryZoi/Littlish-Club](https://github.com/FurryZoi/Littlish-Club) | 子畫面 DOM 選單 |
 | ECHS（Erotic Chat Hypnosis Suite） | [Dwfreegethub/HypnosisAddon](https://github.com/Dwfreegethub/HypnosisAddon) | 設定頁、設定精靈、彈窗、私人旁白、說明頁 |
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
+| SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁固定文字 |
 
 更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。
 
