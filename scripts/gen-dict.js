@@ -167,12 +167,23 @@ export function generateDict() {
         paths[target] = flat(withTextKeys(pairs, textKeys[base]));
     }
 
+    // Chat sentence templates of SCE activities all start with one of the game's name tokens.
+    const SCE_SENTENCE = /^(?:SourceCharacter|DestinationCharacter|TargetCharacter) /;
     const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     // BCX / LSCG 補充字典（translations/mods/*.txt，英文→中文），TW 由 OpenCC 轉
     const modMenu = { CN: /** @type {Record<string,string>} */ ({}), TW: /** @type {Record<string,string>} */ ({}) };
+    // SCE's labels (clothes, options, settings page...) are NOT merged into the global modMenu: they only apply while
+    // SCE is loaded, and below every other dictionary (see `surfaces.sce` and lookup.js). Only its chat sentence
+    // templates (SourceCharacter ...), which are unique and harmless, stay global like LSCG's.
+    const sceRaw = /** @type {Record<string,string>} */ ({});
     for (const f of walk(path.join(trRoot, "mods"), (p) => p.endsWith(".txt"))) {
+        const isSce = path.basename(path.dirname(f)) === "sce";
         for (const [en, zh] of parseTxtPairs(fs.readFileSync(f, "utf8"))) {
             const k = en.trim();
+            if (isSce && !SCE_SENTENCE.test(k)) {
+                if (k && zh) sceRaw[k] = zh;
+                continue;
+            }
             if (k && zh) {
                 modMenu.CN[k] = zh;
                 modMenu.TW[k] = overrideMap.has(k) ? overrideMap.get(k) : applyTerms(converter(zh));
@@ -224,10 +235,12 @@ export function generateDict() {
     surfaceRaw.galia = readJsonOptional(path.join(trRoot, "mods", "galia", "ui.json"), {});
     surfaceRaw.galiaRoom = readJsonOptional(path.join(trRoot, "mods", "galia", "room.json"), {});
     surfaceRaw.galiaDialog = readJsonOptional(path.join(trRoot, "mods", "galia", "dialog.json"), {});
+    // SCE (Slime Clothing Extension): exact keys plus {name}/{list}/{#n} templates, used only while SCE is loaded.
+    surfaceRaw.sce = sceRaw;
     const surfaces = { CN: surfaceRaw, TW: {} };
     for (const [scope, entries] of Object.entries(surfaceRaw)) {
         surfaces.TW[scope] = Object.fromEntries(Object.entries(entries).map(([en, zh]) =>
-            [en, applyTerms(converter(zh))]));
+            [en, scope === "sce" && overrideMap.has(en) ? overrideMap.get(en) : applyTerms(converter(zh))]));
     }
     Object.assign(surfaces.TW.bcplus, readJsonOptional(path.join(trRoot, "mods", "bcplus", "tw.json"), {}));
     const compatCN = readJsonOptional(path.join(trRoot, "compat.json"), {});

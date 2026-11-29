@@ -16,6 +16,22 @@ const BRACKETED = /^\[([^\[\]]+)\]$/;
 const MAX_CACHE = 512;
 
 const compiled = new WeakMap();
+// Dictionaries that opt in to translating "a, b, c" captures item by item (see allowPartialLists).
+const partialLists = new WeakSet();
+
+/**
+ * Opt a dictionary in to partial list captures. By default a captured "a, b" / "a; b" list is only translated
+ * when every item is an exact entry. With this on, each item is translated on its own (exact entry or template)
+ * and items the dictionary does not know stay as they are, as long as at least one item was translated.
+ * Call it before the dictionary is first used.
+ * @template {Record<string,string>|undefined} T
+ * @param {T} map
+ * @returns {T}
+ */
+export function allowPartialLists(map) {
+    if (map) partialLists.add(map);
+    return map;
+}
 
 function literalOf(source) {
     return source.split(PLACEHOLDER).filter((_, index) => index % 3 === 0)
@@ -44,20 +60,36 @@ function compile(map) {
     // The most specific (longest fixed text) template is tried first; equal runs fall back to the total fixed text,
     // so `"x" stops at: {tier}.` beats `"x" stops at: {value}`.
     rules.sort((a, b) => b.literal.length - a.literal.length || b.fixed - a.fixed);
-    entry = { exact, rules, cache: new Map() };
+    entry = { exact, rules, cache: new Map(), partial: partialLists.has(map) };
     compiled.set(map, entry);
     return entry;
 }
 
-/** A captured fragment: exact entry, else "a; b; c" / "a, b" lists of exact entries, else untouched. */
-function translateFragment(fragment, entry) {
+/** A captured fragment: exact entry, else "a; b; c" / "a, b" lists of entries, else untouched. */
+function translateFragment(fragment, entry, depth = 0) {
     const direct = entry.exact.get(normalize(fragment));
     if (direct !== undefined) return direct;
+    // Partial mode: a lone item may itself match a template ("Hat (not in the wardrobe)").
+    if (entry.partial && depth < 2) {
+        const whole = translateKey(normalize(fragment), entry, depth + 1);
+        if (whole !== undefined) return whole;
+    }
     for (const separator of ["; ", ", "]) {
         if (!fragment.includes(separator)) continue;
         const parts = fragment.split(separator);
+        const join = separator === "; " ? "；" : "、";
         if (parts.every(part => entry.exact.has(normalize(part)))) {
-            return parts.map(part => entry.exact.get(normalize(part))).join(separator === "; " ? "；" : "、");
+            return parts.map(part => entry.exact.get(normalize(part))).join(join);
+        }
+        if (entry.partial && depth < 2) {
+            let hit = false;
+            const out = parts.map(part => {
+                const translated = translateKey(normalize(part), entry, depth + 1);
+                if (translated === undefined) return part;
+                hit = true;
+                return translated;
+            });
+            if (hit) return out.join(join);
         }
     }
     return fragment;
@@ -72,7 +104,7 @@ function translateKey(key, entry, depth = 0) {
         if (!match) continue;
         const values = {};
         rule.names.forEach(({ name, numeric }, index) => {
-            values[name] = numeric ? match[index + 1] : translateFragment(match[index + 1], entry);
+            values[name] = numeric ? match[index + 1] : translateFragment(match[index + 1], entry, depth);
         });
         return rule.target.replace(PLACEHOLDER, (token, _hash, name) => values[name] ?? token);
     }

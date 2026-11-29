@@ -1,5 +1,10 @@
 // Lookup policy lives here; rendering adapters only supply text and scope.
 
+import { translateModText, allowPartialLists } from "./modSurfaces.js";
+import { isExtensionPage } from "./preferenceScreen.js";
+
+const collapse = text => text.replace(/\s+/g, " ").trim();
+
 /** Longest literal run every match must contain ("" when unsure). The dictionary regexes are unanchored
  *  (`(.+) moans ...`), so a miss otherwise costs O(n^2) backtracking per rule; `includes` rejects it in O(n). */
 export function requiredLiteral(pattern, flags = "") {
@@ -39,9 +44,22 @@ export function requiredLiteral(pattern, flags = "") {
 export function createLookup(dictionary, getLanguage, env = globalThis) {
     let context = [];
     const results = { menu: new Map(), activity: new Map() };
+    // SCE (Slime Clothing Extension) words live in their own dictionary (surfaces.sce). They only apply while SCE is
+    // loaded (it sets window.SCELoaded), so they cannot touch anyone else's English text, and they rank below every
+    // other mod dictionary: SCE's "Collar" / "Body" must not replace LSCG's.
+    const sceLoaded = () => !!env.SCELoaded;
+    // The one exception: on SCE's own pages and anywhere outside Preference (where LSCG/BCX/ECHS draw their
+    // settings) an exact SCE word wins, because there it can only mean SCE's clothes ("Collar" is a kimono part).
+    const sceLeads = () => sceLoaded() && (env.CurrentScreen !== "Preference" || isExtensionPage("SCE", env));
+    const sceMap = lang => allowPartialLists(dictionary.surfaces?.[lang]?.sce);
+    const sceText = (key, lang) => sceLoaded() ? translateModText(key, sceMap(lang)) : undefined;
+    const sceExact = (key, lang) => {
+        const map = sceLoaded() && sceMap(lang);
+        return map && Object.hasOwn(map, collapse(key)) ? translateModText(key, map) : undefined;
+    };
     const memo = (scope, translate) => key => {
         const lang = getLanguage();
-        const current = [lang, env.CurrentScreen === "InformationSheet", !!env.BCX_Loaded, !!env.Player?.LSCG,
+        const current = [lang, env.CurrentScreen === "InformationSheet", !!env.BCX_Loaded, !!env.Player?.LSCG, sceLoaded(), sceLeads(),
             dictionary.modMenu[lang], dictionary.compat[lang], dictionary.surfaces[lang], dictionary.activity[lang], dictionary.modRegex[lang]];
         if (current.some((value, i) => value !== context[i])) {
             Object.values(results).forEach(map => map.clear()); context = current;
@@ -102,6 +120,8 @@ export function createLookup(dictionary, getLanguage, env = globalThis) {
         }
     };
     function exactMenu(key, lang) {
+        const own = sceLeads() ? sceExact(key, lang) : undefined;
+        if (own) return own;
         const surface = dictionary.surfaces[lang];
         const explicit = surface?.search?.[key] || surface?.craft?.[key] ||
             (key === "LSCG Effects" ? surface?.lscg?.[key] : undefined);
@@ -112,21 +132,49 @@ export function createLookup(dictionary, getLanguage, env = globalThis) {
             if (literal && !key.includes(literal)) continue;
             if (regex.test(key)) return key.replace(regex, r);
         }
+        return sceText(key, lang);
+    }
+    // One side of a "a (b)" / "a: b" split. With SCE loaded the side may itself be a composite ("Slime Clothing
+    // Extension: Outfit (full outfit)"), so it is translated recursively (two levels at most).
+    const part = (text, lang, depth) => exactMenu(text, lang) ||
+        (depth < 2 && sceLoaded() ? translateMenu(text, lang, depth + 1) : undefined);
+    // "Furisode, Long sleeves, Sakura": SCE's list pages draw every option of a module on one line. Items the
+    // dictionary does not know stay as they are; one known item is enough to translate the rest.
+    function listText(text, lang, depth) {
+        if (!sceLoaded() || !text.includes(", ")) return undefined;
+        const items = text.split(", ");
+        if (items.some(item => item.length > 40)) return undefined;
+        let known = false;
+        const out = items.map(item => {
+            const t = part(item, lang, depth);
+            if (t) known = true;
+            return t || item;
+        });
+        return known ? out.join("、") : undefined;
     }
     function menu(key) {
         const lang = getLanguage();
-        if (!lang) return undefined;
+        return lang ? translateMenu(key, lang, 0) : undefined;
+    }
+    function translateMenu(key, lang, depth) {
         const direct = exactMenu(key, lang);
         if (direct) return direct;
         const combo = /^(.+?) \((.+)\)$/.exec(key);
         if (combo) {
-            const a = exactMenu(combo[1], lang), b = exactMenu(combo[2], lang);
+            const a = part(combo[1], lang, depth) || listText(combo[1], lang, depth);
+            const b = part(combo[2], lang, depth) || listText(combo[2], lang, depth);
             if (a || b) return `${a || combo[1]}（${b || combo[2]}）`;
         }
         const pair = /^(.+?)([:：]\s*)(.+)$/.exec(key);
         if (pair) {
-            const a = exactMenu(pair[1], lang), b = exactMenu(pair[3], lang);
-            if (a || b) return `${a || pair[1]}${pair[2]}${b || pair[3]}`;
+            const a = part(pair[1], lang, depth);
+            let b = part(pair[3], lang, depth), listed = false;
+            if (!b) { b = listText(pair[3], lang, depth); listed = !!b; }
+            if (a || b) {
+                // SCE's own labels use the full-width colon of the translated text.
+                const separator = listed || sceExact(pair[1], lang) ? "：" : pair[2];
+                return `${a || pair[1]}${separator}${b || pair[3]}`;
+            }
         }
         // A few LSCG settings labels contain live values, so they cannot be exact dictionary keys.
         let dynamic = /^Page (\d+\/\d+)$/.exec(key);
@@ -139,20 +187,14 @@ export function createLookup(dictionary, getLanguage, env = globalThis) {
         if (dynamic) return `${lang === "CN" ? "诅咒物品" : "詛咒物品"} No. ${dynamic[1]}`;
         dynamic = /^Suggestion No\. (\d+)$/.exec(key);
         if (dynamic) return `暗示第 ${dynamic[1]}`;
-        // SCE (Slime Clothing Extension) settings: the title carries its own version number, and the
-        // activities list carries how many it loaded. Both change every SCE release, so an exact
-        // dictionary key would break on the next update; the fixed text around the number is stable.
-        dynamic = /^- Slime Clothing Extension - v([\d.]+)$/.exec(key);
-        if (dynamic) return `${lang === "CN" ? "－ 史莱姆服装扩展 －" : "－ 史萊姆服裝擴展 －"} v${dynamic[1]}`;
-        dynamic = /^- Slime Clothing Extension: activities \((\d+)\) -$/.exec(key);
-        if (dynamic) return lang === "CN" ? `－ 史莱姆服装扩展：动作（${dynamic[1]}）－` : `－ 史萊姆服裝擴展：動作（${dynamic[1]}）－`;
+        // (SCE's settings titles with a version / activity count are templates in the sce dictionary.)
     }
     function activity(key) {
         const lang = getLanguage();
         if (!lang) return undefined;
         const extra = dictionary.compat[lang]?.supplement;
         return extra?.activity[key] || dictionary.activity[lang]?.[key] || dictionary.modMenu[lang]?.[key] ||
-            legacy("activities", key, lang) || extra?.menu[key];
+            legacy("activities", key, lang) || extra?.menu[key] || sceText(key, lang);
     }
     const cachedMenu = memo("menu", menu), cachedActivity = memo("activity", activity);
     const any = key => dictionary.base[getLanguage()]?.[key] || cachedMenu(key) || cachedActivity(key);

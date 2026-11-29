@@ -17,7 +17,7 @@
 | Littlish Club | [FurryZoi/Littlish-Club](https://github.com/FurryZoi/Littlish-Club) | 子畫面 DOM 選單 |
 | ECHS（Erotic Chat Hypnosis Suite） | [Dwfreegethub/HypnosisAddon](https://github.com/Dwfreegethub/HypnosisAddon) | 設定頁、設定精靈、彈窗、私人旁白、說明頁 |
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
-| SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁固定文字 |
+| SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁（勾選項、按鈕、狀態列、服裝／動作列表、衣櫃列）。字典只在 SCE 載入時生效，優先序低於其他 mod |
 
 更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -209,6 +209,7 @@ mod 自己畫 canvas/DOM，不走官方 CSV，字典放 `translations/mods/`：
   - `dialog.json`（`galiaDialog`）：GGC 放進 BC 道具／動作對話框的選項（站位、內衣動作、Skirmish / Steal / Give Item）。
   - 只在 ModSDK 登錄了 `ClubGaming` 時啟用（房間動作訊息例外：不論本機是否安裝 GGC 都會翻）。房間內角色的名字與暱稱即使剛好等於字庫鍵也不翻；玩家寫的簡訊、對話預覽與群聊名稱保持原文。
   - **刻意不翻**：GGC 套在角色身上的製作道具名稱與描述（Trade Collar、BJ Ballgag…，屬於 BC 道具資料）、奴隸契約道具的內容、除錯用的預覽與指令、`TIC TAC TOE` 等畫在暫存 canvas 上的標題美術字，以及催眠面罩上玩家自訂的幻覺文字。
+- **SCE**：標籤類詞條在 `translations/mods/sce/sce.txt`，建置後輸出到 `surfaces.<語言>.sce`，不進全域 `modMenu`；只有 `SourceCharacter ...` 聊天句型留在 `modMenu`。鍵可含 `{name}`／`{list}`／`{#n}` 範本（`{list}` 可逐項翻譯逗號清單）。只在 `window.SCELoaded` 存在時啟用，優先序低於其他 mod 字典；僅在 SCE 自己的設定頁與 Preference 以外的畫面，精確詞才優先（避免 `Collar`、`Body` 蓋過 LSCG）。`ToastManager` 通知、tooltip 與 `tv.js` 尚未涵蓋。
 - 尚未涵蓋：ECHS「幫助」分頁（逐行硬換行的長文，整句比對不到）、「已植入」分頁的觸發詞詳情（含玩家輸入的詞與名字的動態句）、ECHS 的敘事／旁白訊息與指令回覆（含玩家名的動態長句）、Littlish Club 寫入記錄與聊天室的動作訊息。這些要等實際遊戲內用 `BCTP.missing()` 收集後再補。
 
 ### C. 繁中用語修正
