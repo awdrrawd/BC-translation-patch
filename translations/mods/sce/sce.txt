@@ -503,3 +503,91 @@ Trouble after a game update? Open a GitHub issue or contact Proudkiller0015.
 － 史莱姆服装扩展：服装 －
 Slime Clothing Extension is made by SlimeQueenSamantha.
 史莱姆服装扩展 由 SlimeQueenSamantha 制作。
+### 以下為設定頁勾選項、Players 按鈕、動態狀態列與衣櫃列。含 {name}/{list}/{#n} 的是範本，譯文須原樣保留相同的佔位符。
+Slime Clothing Extension
+史莱姆服装扩展
+Add the SCE activities to the activity menu
+把 SCE 动作加入动作菜单
+Put dropped SCE crafts back by themselves (off: SCE asks first)
+自动放回被游戏丢掉的 SCE 制作物（关闭：由 SCE 先询问）
+Tell me when an update is ready
+有更新可用时通知我
+Show what is new after an update
+更新后显示新内容
+Add the extra clothing slots (from the next reload)
+加入额外的服装栏位（下次重新加载后生效）
+With other add-ons' items in them too (from the next reload)
+其他插件的道具也可放入（下次重新加载后生效）
+📺 Players: TVs and boomboxes
+📺 播放器：电视与音响
+📺 Players: TVs and boomboxes (off)
+📺 播放器：电视与音响（关闭）
+{name}: done.
+{name}：已完成。
+Switched off this session: {list}
+本次已关闭：{list}
+Switched off this session: {list} and {#n} more
+本次已关闭：{list}，以及另外 {#n} 项
+Glowing eyes
+发光眼睛
+Clothes texts
+服装文字
+Keeping the clothes on
+保持衣服穿着
+Restore crafts
+恢复制作物
+Full options
+完整选项
+Colour order
+颜色顺序
+Layer names
+图层名称
+Glow colours
+发光颜色
+Glow colours reset
+发光颜色重置
+Button pictures
+按钮图片
+Clothes buttons
+服装按钮
+Shared settings
+共用设定
+Extra slots
+额外栏位
+Add-on items in slots
+栏位中的插件道具
+Slot logos
+栏位标志
+Put on
+穿上
+full outfit
+完整套装
+Nothing put on.
+没有穿上任何东西。
+Put on: {list}.
+已穿上：{list}。
+Put on: {list}. Took off {#n} other clothes.
+已穿上：{list}。脱下了另外 {#n} 件衣服。
+Put on: {list}. Left: {rest}.
+已穿上：{list}。未处理：{rest}。
+Put on: {list}. Took off {#n} other clothes. Left: {rest}.
+已穿上：{list}。脱下了另外 {#n} 件衣服。未处理：{rest}。
+Nothing put on. Took off {#n} other clothes.
+没有穿上任何东西。脱下了另外 {#n} 件衣服。
+Nothing put on. Left: {rest}.
+没有穿上任何东西。未处理：{rest}。
+Nothing put on. Took off {#n} other clothes. Left: {rest}.
+没有穿上任何东西。脱下了另外 {#n} 件衣服。未处理：{rest}。
+{name} (not in this game)
+{name}（本游戏中没有）
+{name} (that slot is blocked)
+{name}（该栏位被挡住了）
+{name} (not in the wardrobe)
+{name}（衣柜里没有）
+{name} ({item} is locked on)
+{name}（{item}被锁住了）
+### 設定頁標題裡隨版本號／動作數量變動的字串，用範本比對，SCE 每次更新都不必改字典。
+- Slime Clothing Extension - v{version}
+－ 史莱姆服装扩展 － v{version}
+- Slime Clothing Extension: activities ({#n}) -
+－ 史莱姆服装扩展：动作（{#n}）－

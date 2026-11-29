@@ -2,6 +2,29 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-11 SCE 設定頁補譯與撞詞修正
+
+**問題**：
+
+- SCE 設定頁中間的項目（六個勾選項、`📺 Players` 按鈕、`Switched off this session` 狀態列、重置後的 `done.`、衣櫃的 `Put on` 與結果列）全部翻不到。查過遊戲的 `Drawing.js`：`DrawCheckbox`／`DrawButton` 內部本來就走 `DrawText`／`DrawTextFit`，hook 攔得到，原因是字庫缺詞，不是 ECHS 那種 `fillText` 直繪。
+- 服裝／動作列表頁的「選項名: 值1, 值2」只翻得到逗號前的名稱，值列表維持英文。
+- SCE 詞條原本全部併入全域 `modMenu`，且排序在 LSCG 之後，造成 `Collar`（項圈→領子）、`Body`（身體→機身）、`Scarf`、`Bless` 覆蓋了 LSCG 的譯法，對所有 LSCG 使用者都生效。
+
+**修正**：
+
+- `translations/mods/sce/sce.txt`：補齊上述字串；隨版本號、數量、清單變動的字串改用 `{name}`／`{list}`／`{#n}` 範本（含設定頁標題的版本號與動作數量，原本寫死在 `lookup.js` 的中文規則移除，TW 由 OpenCC 產生）。
+- `scripts/gen-dict.js`：SCE 的標籤類詞條改輸出到 `surfaces.<語言>.sce`，不再進全域 `modMenu`；只有 `SourceCharacter ...` 等聊天句型留在 `modMenu`（句型唯一、無撞詞風險）。
+- `src/mods/lookup.js`：SCE 字典只在 `window.SCELoaded` 存在時生效，優先序低於其他 mod 字典；僅在 SCE 自己的設定頁與 Preference 以外的畫面，SCE 的精確詞才優先。`a (b)`／`a: b` 的兩側改為可遞迴（SCE 載入時，最多兩層），逗號清單逐項翻譯，不認得的項目保留原文。`ActivityDictionaryText` 的後備路徑加入 SCE 動作標籤。
+- `src/mods/modSurfaces.js`：新增 `allowPartialLists()`，讓指定字典的清單捕獲可逐項翻譯（其餘字典行為不變）。
+- `src/mods/preferenceScreen.js`（新）：判斷目前開啟的是哪個擴充設定頁，ECHS 的 `isEchsScreen` 改共用。
+- `translations/tw-terms.json`：`史萊姆服裝擴充套件`→`史萊姆服裝擴展`。
+- 測試：`scripts/sce.test.js` 擴充為 8 項（未載入 SCE 時不翻、LSCG 撞詞、設定頁各字串、清單、衣櫃列、版本範本、CN/TW 佔位符一致）。
+
+**行為變更**：未安裝 SCE 的使用者不再看到 SCE 詞條；LSCG 的 `Collar`／`Body` 等詞恢復為 LSCG 譯法。
+
+**未涵蓋**：`ToastManager` 通知（更新提示、「Put back what the game had dropped」）、眼睛發光點的 tooltip、`tv.js`。同時載入 LSCG 時，Preference 以外畫面的 `Collar` 一律採 SCE 譯法。尚未在實際連線遊戲中驗證。
+
+
 ## 2026-11 新增 SCE（Slime Clothing Extension）翻譯
 
 **範圍**：鏡像倉庫新增的 `sce` 分支（SCE v1.8.16，`sce.js` / `activities.js` / `clothes/clothes.json`，作者 SlimeQueenSamantha）。從 `clothes/clothes.json` 取出 23 個服裝的名稱、28 筆選項／模組文字（款式、花紋、領子、腰帶等）與 42 筆染色圖層名；從 `activities.js` 的 `DEFS` 取出 53 個新動作的選單標籤與 71 筆聊天動作句型（含 `SourceCharacter`/`DestinationCharacter`/`TargetCharacter`/`PronounPossessive`/`PronounObject`/`TargetPronounObject`/`TargetPronounPossessive` 標記）；另補上設定頁（Settings > Extensions > Slime Clothing Extension）開關、按鈕與三個說明子頁的固定文字。
@@ -17,7 +40,7 @@
 
 **不翻譯**：SCE 自訂道具／分組代碼（`Slime...`、`..._SCE`）、`CONTRIBUTING.md`、`install.html`、`news.json`（版本記錄）、`tv.js`／`tv-relay.html`（HD TV 與隨身音響功能尚未納入，之後有需要再補）。
 
-**限制**：SCE 的服裝選項、染色圖層與動作文字是未走遊戲原生 CSV 管線的英文字串，一律經 `modMenu` 全域比對、不分 mod 是否載入；單字層級的詞條（如 `Collar`、`Short`）理論上可能與其他未走原生翻譯的英文字串撞詞，風險與既有 BCX/LSCG 詞條相同。設定頁清單頁（服裝／動作列表）把「選項名: 選項值1, 選項值2」整段畫成一行文字，目前只有逗號前的模組名稱會被翻到，逗號分隔的選項值列表維持英文（`menu()` 的 `:` 拆分只分兩段，不會再逐一拆開逗號列表）。
+**限制**（已於「2026-11 SCE 設定頁補譯與撞詞修正」處理，見上方條目）：SCE 的服裝選項、染色圖層與動作文字是未走遊戲原生 CSV 管線的英文字串。
 
 
 **問題**：角色身上的 GGC 環形選單（`GAMES`、`MISC`、`OTHERS`…）與手機鎖定畫面的日期仍是英文。環形選單會先把標籤轉成全大寫，再逐字畫在弧線上，畫布層只看得到單一字母；日期由 `Intl.DateTimeFormat("en-GB")` 產生（例如 `Sunday 22 November`），字庫沒有對應鍵。
