@@ -2,7 +2,7 @@
 Kimono
 和服
 Gohei
-御幣
+御币
 Miko Top
 巫女上衣
 Hakama
@@ -218,7 +218,7 @@ Force Push
 Giggle
 窃笑
 Gohei Bonk
-御幣敲头
+御币敲头
 Hide Face in Sleeves
 袖中藏脸
 Hum a Tune
@@ -288,7 +288,7 @@ SourceCharacter在DestinationCharacter的肚皮上大声吹了个气。
 SourceCharacter blushes a deep shade of red.
 SourceCharacter的脸涨得通红。
 SourceCharacter bonks DestinationCharacter head with PronounPossessive gohei.
-SourceCharacter用PronounPossessive御幣敲了敲DestinationCharacter的头。
+SourceCharacter用PronounPossessive御币敲了敲DestinationCharacter的头。
 SourceCharacter bows politely to TargetCharacter.
 SourceCharacter对TargetCharacter礼貌地鞠了一躬。
 SourceCharacter bows politely.
@@ -344,7 +344,7 @@ SourceCharacter嘟起了嘴。
 SourceCharacter pulls DestinationCharacter face into PronounPossessive breasts and smothers TargetPronounObject.
 SourceCharacter把DestinationCharacter的脸拉进PronounPossessive胸前，让TargetPronounObject埋在其中。
 SourceCharacter raises PronounPossessive gohei and offers a quiet prayer.
-SourceCharacter举起PronounPossessive御幣，静静地祈祷。
+SourceCharacter举起PronounPossessive御币，静静地祈祷。
 SourceCharacter raises PronounPossessive hand and slowly closes PronounPossessive fingers; an invisible grip tightens around DestinationCharacter throat.
 SourceCharacter抬起PronounPossessive手，缓缓握紧PronounPossessive手指；一股无形的力量扼住了DestinationCharacter的喉咙。
 SourceCharacter reaches out with the Force and drags TargetCharacter across the floor toward PronounObject.
@@ -352,7 +352,7 @@ SourceCharacter伸手运用原力，把TargetCharacter拖过地面拉向PronounO
 SourceCharacter scissors TargetCharacter, grinding PronounPossessive pussy against TargetPronounPossessive.
 SourceCharacter与TargetCharacter以剪刀式交缠，将PronounPossessive阴部磨蹭着TargetPronounPossessive的。
 SourceCharacter shakes PronounPossessive gohei at TargetCharacter, chanting to drive out the evil spirits.
-SourceCharacter对着TargetCharacter摇动PronounPossessive御幣，口中念念有词地驱邪。
+SourceCharacter对着TargetCharacter摇动PronounPossessive御币，口中念念有词地驱邪。
 SourceCharacter slashes across DestinationCharacter chest, the humming blade passing a finger's width from TargetPronounPossessive clothes.
 SourceCharacter朝DestinationCharacter的胸口斜劈而过，嗡鸣的剑锋距TargetPronounPossessive的衣物仅一指宽。
 SourceCharacter slashes at DestinationCharacter arm; the blade hisses past and leaves a scorch mark on TargetPronounPossessive sleeve.
@@ -390,9 +390,9 @@ SourceCharacter撩拨DestinationCharacter的阴茎直到快要高潮，随即停
 SourceCharacter swats DestinationCharacter behind with the flat of PronounPossessive ignited blade, leaving a warm tingle.
 SourceCharacter用PronounPossessive点燃的光剑剑身拍了拍DestinationCharacter的屁股，留下一阵温热的刺痛。
 SourceCharacter sweeps PronounPossessive gohei left and right over DestinationCharacter head, purifying TargetPronounObject.
-SourceCharacter用PronounPossessive御幣在DestinationCharacter头上左右挥动，为TargetPronounObject净化。
+SourceCharacter用PronounPossessive御币在DestinationCharacter头上左右挥动，为TargetPronounObject净化。
 SourceCharacter sweeps PronounPossessive gohei left and right over PronounPossessive own head.
-SourceCharacter用PronounPossessive御幣在PronounPossessive自己头上左右挥动。
+SourceCharacter用PronounPossessive御币在PronounPossessive自己头上左右挥动。
 SourceCharacter sweeps PronounPossessive lightsaber along the floor at DestinationCharacter feet, scorching a line right in front of TargetPronounPossessive toes.
 SourceCharacter的PronounPossessive光剑沿地面扫向DestinationCharacter的脚边，在TargetPronounPossessive脚尖前烫出一道焦痕。
 SourceCharacter sweeps PronounPossessive lightsaber low across DestinationCharacter waist, the heat of the blade washing over TargetPronounObject.
@@ -406,7 +406,7 @@ SourceCharacter撩拨DestinationCharacter的阴部直到快要高潮，随即停
 SourceCharacter thrusts out PronounPossessive palm and a wave of the Force shoves TargetCharacter backwards.
 SourceCharacter猛然推出PronounPossessive手掌，一股原力将TargetCharacter震退。
 SourceCharacter touches the paper streamers of PronounPossessive gohei to DestinationCharacter shoulder and blesses TargetPronounObject.
-SourceCharacter用PronounPossessive御幣上的纸垂触碰DestinationCharacter的肩膀，为TargetPronounObject祝福。
+SourceCharacter用PronounPossessive御币上的纸垂触碰DestinationCharacter的肩膀，为TargetPronounObject祝福。
 SourceCharacter tugs on DestinationCharacter sleeve to get TargetPronounPossessive attention.
 SourceCharacter拉了拉DestinationCharacter的袖子，想引起TargetPronounPossessive的注意。
 SourceCharacter twists DestinationCharacter nipples between PronounPossessive fingers.
@@ -486,7 +486,7 @@ AI 协助完成的作品必须标注，并会在衣柜里带上 AI 标记。
 - To the BC devs -
 － 给 BC 开发者的话 －
 SCE adds its clothes, activities and slots with the game's own functions.
-SCE 使用游戏自身的函式来加入服装、动作与欄位。
+SCE 使用游戏自身的函式来加入服装、动作与栏位。
 Every hook goes through bcModSdk and is guarded: a feature that meets
 每个钩子都透过 bcModSdk 并受到保护：当某个功能遇到
 a game it doesn't expect switches itself off, and the game carries on.
