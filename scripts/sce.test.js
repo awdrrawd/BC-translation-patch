@@ -19,7 +19,9 @@ test("SCE (Slime Clothing Extension) clothing, options and activities are transl
         lookup.activity("SourceCharacter winks at TargetCharacter."),
         "SourceCharacter朝TargetCharacter眨了眨眼。",
     );
-    assert.equal(lookup.menu("Kimono (Clothes)"), "和服（Clothes）", "combo split still runs when the group name has no entry");
+    // "Clothes" itself has an entry (LSCG's dictionary already translates it), so a made-up group
+    // name is used here to keep testing the actually-untranslated half of the combo split.
+    assert.equal(lookup.menu("Kimono (ZzNoSuchGroupZz)"), "和服（ZzNoSuchGroupZz）", "combo split still runs when the group name has no entry");
 });
 
 test("SCE's version/count title lines translate dynamically across releases, in both CN and TW", () => {

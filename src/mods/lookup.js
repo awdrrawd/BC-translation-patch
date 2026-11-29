@@ -13,6 +13,7 @@ export function requiredLiteral(pattern, flags = "") {
             if (/[dDwWsSbB0-9]/.test(next)) { flush(); i++; continue; } // class, boundary or backreference
             if (/[?*{]/.test(pattern[i + 2] ?? "")) return "";
             run += next === "n" ? "\n" : next === "t" ? "\t" : next; i++;
+        } else if (c === "(") {
             if (next === "?" && !/^\(\?:/.test(pattern.slice(i))) return "";
             flush();
             for (let depth = 1; depth && ++i < pattern.length;) {
