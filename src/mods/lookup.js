@@ -13,7 +13,6 @@ export function requiredLiteral(pattern, flags = "") {
             if (/[dDwWsSbB0-9]/.test(next)) { flush(); i++; continue; } // class, boundary or backreference
             if (/[?*{]/.test(pattern[i + 2] ?? "")) return "";
             run += next === "n" ? "\n" : next === "t" ? "\t" : next; i++;
-        } else if (c === "(") {
             if (next === "?" && !/^\(\?:/.test(pattern.slice(i))) return "";
             flush();
             for (let depth = 1; depth && ++i < pattern.length;) {
@@ -139,6 +138,13 @@ export function createLookup(dictionary, getLanguage, env = globalThis) {
         if (dynamic) return `${lang === "CN" ? "诅咒物品" : "詛咒物品"} No. ${dynamic[1]}`;
         dynamic = /^Suggestion No\. (\d+)$/.exec(key);
         if (dynamic) return `暗示第 ${dynamic[1]}`;
+        // SCE (Slime Clothing Extension) settings: the title carries its own version number, and the
+        // activities list carries how many it loaded. Both change every SCE release, so an exact
+        // dictionary key would break on the next update; the fixed text around the number is stable.
+        dynamic = /^- Slime Clothing Extension - v([\d.]+)$/.exec(key);
+        if (dynamic) return `${lang === "CN" ? "－ 史莱姆服装扩展 －" : "－ 史萊姆服裝擴展 －"} v${dynamic[1]}`;
+        dynamic = /^- Slime Clothing Extension: activities \((\d+)\) -$/.exec(key);
+        if (dynamic) return lang === "CN" ? `－ 史莱姆服装扩展：动作（${dynamic[1]}）－` : `－ 史萊姆服裝擴展：動作（${dynamic[1]}）－`;
     }
     function activity(key) {
         const lang = getLanguage();

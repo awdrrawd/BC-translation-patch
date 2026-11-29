@@ -1,0 +1,505 @@
+### SCE（Slime Clothing Extension）補譯（英文一行、中文一行）。服裝名稱／選項、動作標籤與聊天模板（含 SourceCharacter/DestinationCharacter/TargetCharacter/PronounPossessive/PronounObject/TargetPronounObject/TargetPronounPossessive 標記），以及設定頁固定文字。
+Kimono
+和服
+Gohei
+御幣
+Miko Top
+巫女上衣
+Hakama
+袴裙
+Lightsaber
+光剑
+Sailor Top
+水手服上衣
+School Blazer
+学生西装外套
+School Cardigan
+学生开襟衫
+Pleated Skirt
+百褶裙
+Jedi Tunic
+绝地长袍
+Sith Tunic
+西斯长袍
+Jedi Knight Tunic
+绝地骑士长袍
+Sith War Tunic
+西斯战袍
+Jedi Armoured Tunic
+绝地装甲长袍
+Jedi Ranger Tunic
+绝地游侠长袍
+Jedi Trousers
+绝地长裤
+Sith Trousers
+西斯长裤
+Jedi Leggings
+绝地紧身裤
+Sith Leggings
+西斯紧身裤
+Jedi Armoured Trousers
+绝地装甲长裤
+Jedi Ranger Trousers
+绝地游侠长裤
+HD TV
+高清电视
+Boombox
+手提音响
+Kimono: choose how it is worn.
+和服：选择穿法。
+Style
+款式
+Select style
+选择款式
+Furisode
+振袖
+Sleeves
+袖子
+Select sleeves
+选择袖子
+Long sleeves
+长袖
+Detached sleeves
+分离式袖子
+Sleeveless
+无袖
+Pattern
+花纹
+Select pattern
+选择花纹
+Plain
+素色
+Sakura
+樱花
+Seigaiha waves
+青海波纹
+Asanoha
+麻叶纹
+Akatsuki clouds
+晓组织云纹
+Dragon
+龙纹
+Collar
+领子
+Select collar
+选择领子
+With collar
+有领子
+No collar
+无领子
+Obi
+腰带
+Select obi
+选择腰带
+With obi
+有腰带
+No obi
+无腰带
+Short
+短版
+Choose what the TV plays
+选择电视播放的内容
+Choose what the boombox plays
+选择音响播放的内容
+Lining
+内衬
+Pattern outline
+花纹轮廓
+Sleeve band
+袖口
+Obi cord
+腰带绳
+Stick
+手柄
+Paper
+纸垂
+Top
+上衣
+Cords
+绳结
+Blade
+剑刃
+Hilt
+剑柄
+Grip
+握把
+Blouse
+衬衫
+Trim
+滚边
+Scarf
+领巾
+Shirt
+衬衫
+Blazer
+西装外套
+Ribbon
+缎带
+Buttons
+纽扣
+Cardigan
+开襟衫
+Tie
+领带
+Skirt
+裙子
+Tunic
+长袍
+Tabards
+罩袍
+Belt
+腰带
+Wraps
+缠布
+Panels
+护片
+Guards
+护甲
+Corset
+束腰
+Jerkin
+紧身皮甲
+Bracers
+护腕
+Harness
+束带
+Trousers
+长裤
+Leggings
+紧身裤
+Body
+机身
+Speakers
+喇叭
+Belly Raspberry
+肚皮吹气
+Bite Lip
+咬唇
+Blade Clash
+光剑对击
+Blade to Throat
+剑锋抵喉
+Bless
+祝福
+Blow a Kiss
+飞吻
+Blush
+脸红
+Bow
+鞠躬
+Braid Hair
+编辫子
+Breast Smother
+胸部埋脸
+Clap
+拍手
+Curtsy
+行礼
+Disarm
+夺械
+Double Dildo
+双头假阳具
+Edge
+吊起欲望
+Exorcise
+驱邪
+Fist Bump
+碰拳
+Forbid Orgasm
+禁止高潮
+Force Choke
+原力扼喉
+Force Lift
+原力浮空
+Force Pull
+原力拉拽
+Force Push
+原力推击
+Giggle
+窃笑
+Gohei Bonk
+御幣敲头
+Hide Face in Sleeves
+袖中藏脸
+Hum a Tune
+哼小曲
+Ignite
+点燃光剑
+Lap Dance
+大腿舞
+Lick Armpit
+舔腋下
+Lick Lips
+舔唇
+Nuzzle Neck
+蹭颈
+Obi Spin
+拉腰带转圈
+Pegging
+后庭推击
+Pinky Promise
+打勾勾约定
+Pout
+嘟嘴
+Pray
+祈祷
+Present Rear
+展示臀部
+Purify
+净化
+Scissoring
+剪刀式磨蹭
+Sigh
+叹气
+Slash
+挥剑斩击
+Slip Hand Under Clothes
+伸手入衣
+Spit in Mouth
+吐口水入口
+Spread Cheeks
+分开臀瓣
+Straighten Collar
+整理领子
+Stretch
+伸展身体
+Tickle Armpit
+挠腋下
+Titjob
+乳交
+Tuck Hair Behind Ear
+拢发至耳后
+Tug Sleeve
+拉袖子
+Twist Nipples
+扭乳头
+Wink
+眨眼
+Wipe Tears
+擦眼泪
+SourceCharacter bends over and presents PronounPossessive rear.
+SourceCharacter弯下腰，展示PronounPossessive臀部。
+SourceCharacter bites PronounPossessive lip.
+SourceCharacter咬了咬PronounPossessive嘴唇。
+SourceCharacter blows a kiss to TargetCharacter.
+SourceCharacter朝TargetCharacter送出一个飞吻。
+SourceCharacter blows a loud raspberry on DestinationCharacter belly.
+SourceCharacter在DestinationCharacter的肚皮上大声吹了个气。
+SourceCharacter blushes a deep shade of red.
+SourceCharacter的脸涨得通红。
+SourceCharacter bonks DestinationCharacter head with PronounPossessive gohei.
+SourceCharacter用PronounPossessive御幣敲了敲DestinationCharacter的头。
+SourceCharacter bows politely to TargetCharacter.
+SourceCharacter对TargetCharacter礼貌地鞠了一躬。
+SourceCharacter bows politely.
+SourceCharacter礼貌地鞠了一躬。
+SourceCharacter braids DestinationCharacter hair with nimble fingers.
+SourceCharacter灵巧地为DestinationCharacter编起了头发。
+SourceCharacter brings PronounPossessive lightsaber down at DestinationCharacter hands, forcing TargetPronounObject to snatch them back.
+SourceCharacter挥下PronounPossessive光剑劈向DestinationCharacter的双手，逼得TargetPronounObject急忙缩手。
+SourceCharacter bumps fists with TargetCharacter.
+SourceCharacter和TargetCharacter碰了拳。
+SourceCharacter claps PronounPossessive hands.
+SourceCharacter拍了拍PronounPossessive双手。
+SourceCharacter cuts a fast diagonal slash across DestinationCharacter body, pulling the blade at the last instant.
+SourceCharacter朝DestinationCharacter身上快速斜劈一剑，在最后一刻收住了剑锋。
+SourceCharacter firmly forbids TargetCharacter to cum.
+SourceCharacter严厉地禁止TargetCharacter高潮。
+SourceCharacter flicks PronounPossessive lightsaber and knocks the weapon out of DestinationCharacter hand.
+SourceCharacter一挥PronounPossessive光剑，将DestinationCharacter手中的武器击落。
+SourceCharacter gently tucks a strand of hair behind DestinationCharacter ear.
+SourceCharacter轻轻将一缕头发拢到DestinationCharacter耳后。
+SourceCharacter gently wipes the tears from DestinationCharacter cheeks.
+SourceCharacter轻轻擦去DestinationCharacter脸颊上的泪水。
+SourceCharacter giggles.
+SourceCharacter轻声笑了起来。
+SourceCharacter grabs the end of DestinationCharacter obi and pulls hard, spinning TargetCharacter round and round!
+SourceCharacter抓住DestinationCharacter腰带的一端用力一拉，让TargetCharacter原地转了好几圈！
+SourceCharacter grinds slowly in DestinationCharacter lap, giving TargetPronounObject a teasing lap dance.
+SourceCharacter在DestinationCharacter的大腿上缓缓磨蹭，为TargetPronounObject跳了一段挑逗的大腿舞。
+SourceCharacter hides PronounPossessive face behind PronounPossessive sleeves.
+SourceCharacter把PronounPossessive脸藏到了PronounPossessive袖子后面。
+SourceCharacter holds out PronounPossessive skirt and curtsies to TargetCharacter.
+SourceCharacter撑开PronounPossessive裙摆，向TargetCharacter行了个礼。
+SourceCharacter holds out PronounPossessive skirt and curtsies.
+SourceCharacter撑开PronounPossessive裙摆，行了个礼。
+SourceCharacter holds the humming blade of PronounPossessive lightsaber a hair from DestinationCharacter throat.
+SourceCharacter将PronounPossessive光剑嗡鸣的剑刃抵在DestinationCharacter的喉咙前，只差一线。
+SourceCharacter hooks PronounPossessive pinky around DestinationCharacter pinky and makes a promise.
+SourceCharacter用PronounPossessive小指勾住DestinationCharacter的小指，许下一个约定。
+SourceCharacter hums a little tune.
+SourceCharacter哼起了一段小曲。
+SourceCharacter ignites PronounPossessive lightsaber with a snap-hiss and gives it a slow twirl.
+SourceCharacter的PronounPossessive光剑应声亮起，缓缓转了一圈。
+SourceCharacter lets out a long sigh.
+SourceCharacter长长地叹了一口气。
+SourceCharacter lifts TargetCharacter off the ground with the Force and leaves TargetPronounObject dangling in the air.
+SourceCharacter用原力将TargetCharacter托离地面，让TargetPronounObject悬在半空中。
+SourceCharacter nuzzles into the crook of DestinationCharacter neck.
+SourceCharacter把脸埋进DestinationCharacter的颈窝里蹭了蹭。
+SourceCharacter pegs TargetCharacter, thrusting PronounPossessive strap-on deep into DestinationCharacter ass.
+SourceCharacter用PronounPossessive绑带阳具深深插入TargetCharacter（DestinationCharacter）的后庭。
+SourceCharacter pouts.
+SourceCharacter嘟起了嘴。
+SourceCharacter pulls DestinationCharacter face into PronounPossessive breasts and smothers TargetPronounObject.
+SourceCharacter把DestinationCharacter的脸拉进PronounPossessive胸前，让TargetPronounObject埋在其中。
+SourceCharacter raises PronounPossessive gohei and offers a quiet prayer.
+SourceCharacter举起PronounPossessive御幣，静静地祈祷。
+SourceCharacter raises PronounPossessive hand and slowly closes PronounPossessive fingers; an invisible grip tightens around DestinationCharacter throat.
+SourceCharacter抬起PronounPossessive手，缓缓握紧PronounPossessive手指；一股无形的力量扼住了DestinationCharacter的喉咙。
+SourceCharacter reaches out with the Force and drags TargetCharacter across the floor toward PronounObject.
+SourceCharacter伸手运用原力，把TargetCharacter拖过地面拉向PronounObject。
+SourceCharacter scissors TargetCharacter, grinding PronounPossessive pussy against TargetPronounPossessive.
+SourceCharacter与TargetCharacter以剪刀式交缠，将PronounPossessive阴部磨蹭着TargetPronounPossessive的。
+SourceCharacter shakes PronounPossessive gohei at TargetCharacter, chanting to drive out the evil spirits.
+SourceCharacter对着TargetCharacter摇动PronounPossessive御幣，口中念念有词地驱邪。
+SourceCharacter slashes across DestinationCharacter chest, the humming blade passing a finger's width from TargetPronounPossessive clothes.
+SourceCharacter朝DestinationCharacter的胸口斜劈而过，嗡鸣的剑锋距TargetPronounPossessive的衣物仅一指宽。
+SourceCharacter slashes at DestinationCharacter arm; the blade hisses past and leaves a scorch mark on TargetPronounPossessive sleeve.
+SourceCharacter朝DestinationCharacter的手臂挥剑；剑刃嘶鸣着擦过，在TargetPronounPossessive袖子上留下一道焦痕。
+SourceCharacter slashes low at DestinationCharacter legs, making TargetPronounObject hop back from the blade.
+SourceCharacter朝DestinationCharacter的腿部低劈一剑，逼得TargetPronounObject急忙后跳躲开剑锋。
+SourceCharacter slides a hand up under DestinationCharacter clothes along TargetPronounPossessive inner thigh.
+SourceCharacter的手滑进DestinationCharacter的衣物下，沿着TargetPronounPossessive大腿内侧向上抚去。
+SourceCharacter slides the other end of PronounPossessive double dildo into DestinationCharacter ass and rocks against TargetPronounObject, filling them both.
+SourceCharacter将PronounPossessive双头假阳具的另一端滑入DestinationCharacter的后庭，与TargetPronounObject一同摆动，让两人都被填满。
+SourceCharacter slides the other end of PronounPossessive double dildo into DestinationCharacter pussy and rocks against TargetPronounObject, filling them both.
+SourceCharacter将PronounPossessive双头假阳具的另一端滑入DestinationCharacter的阴部，与TargetPronounObject一同摆动，让两人都被填满。
+SourceCharacter slips a hand under DestinationCharacter clothes and cups TargetPronounPossessive breast.
+SourceCharacter把手滑进DestinationCharacter的衣物下，握住了TargetPronounPossessive的胸部。
+SourceCharacter slips a hand under DestinationCharacter clothes and runs it along TargetPronounPossessive bare back.
+SourceCharacter把手滑进DestinationCharacter的衣物下，沿着TargetPronounPossessive裸露的后背抚摸。
+SourceCharacter slips a hand under DestinationCharacter clothes and squeezes TargetPronounPossessive butt.
+SourceCharacter把手滑进DestinationCharacter的衣物下，揉了揉TargetPronounPossessive的臀部。
+SourceCharacter slips a hand under DestinationCharacter clothes and strokes TargetPronounPossessive belly.
+SourceCharacter把手滑进DestinationCharacter的衣物下，轻抚TargetPronounPossessive的肚子。
+SourceCharacter slowly licks DestinationCharacter armpit.
+SourceCharacter缓缓舔着DestinationCharacter的腋下。
+SourceCharacter slowly licks PronounPossessive lips.
+SourceCharacter缓缓舔了舔PronounPossessive的嘴唇。
+SourceCharacter spits into DestinationCharacter mouth.
+SourceCharacter朝DestinationCharacter的嘴里吐了口水。
+SourceCharacter spreads DestinationCharacter cheeks apart.
+SourceCharacter把DestinationCharacter的臀瓣分开。
+SourceCharacter straightens DestinationCharacter collar.
+SourceCharacter替DestinationCharacter整理了一下领子。
+SourceCharacter stretches PronounPossessive arms high above PronounPossessive head.
+SourceCharacter把PronounPossessive双臂高高伸展过PronounPossessive头顶。
+SourceCharacter strokes DestinationCharacter cock right to the edge, then stops.
+SourceCharacter撩拨DestinationCharacter的阴茎直到快要高潮，随即停了下来。
+SourceCharacter swats DestinationCharacter behind with the flat of PronounPossessive ignited blade, leaving a warm tingle.
+SourceCharacter用PronounPossessive点燃的光剑剑身拍了拍DestinationCharacter的屁股，留下一阵温热的刺痛。
+SourceCharacter sweeps PronounPossessive gohei left and right over DestinationCharacter head, purifying TargetPronounObject.
+SourceCharacter用PronounPossessive御幣在DestinationCharacter头上左右挥动，为TargetPronounObject净化。
+SourceCharacter sweeps PronounPossessive gohei left and right over PronounPossessive own head.
+SourceCharacter用PronounPossessive御幣在PronounPossessive自己头上左右挥动。
+SourceCharacter sweeps PronounPossessive lightsaber along the floor at DestinationCharacter feet, scorching a line right in front of TargetPronounPossessive toes.
+SourceCharacter的PronounPossessive光剑沿地面扫向DestinationCharacter的脚边，在TargetPronounPossessive脚尖前烫出一道焦痕。
+SourceCharacter sweeps PronounPossessive lightsaber low across DestinationCharacter waist, the heat of the blade washing over TargetPronounObject.
+SourceCharacter的PronounPossessive光剑低掠过DestinationCharacter的腰间，剑刃的热度扫过TargetPronounObject。
+SourceCharacter swings PronounPossessive lightsaber in a flat arc just over DestinationCharacter head, close enough to singe a few hairs.
+SourceCharacter挥动PronounPossessive光剑划出一道平弧，正好擦过DestinationCharacter的头顶，烫焦了几根头发。
+SourceCharacter swings PronounPossessive lightsaber into DestinationCharacter blade; the two beams lock with a crackle of sparks.
+SourceCharacter挥动PronounPossessive光剑击向DestinationCharacter的剑刃；两道光剑交锁，迸出阵阵火花。
+SourceCharacter teases DestinationCharacter pussy right to the edge, then stops.
+SourceCharacter撩拨DestinationCharacter的阴部直到快要高潮，随即停了下来。
+SourceCharacter thrusts out PronounPossessive palm and a wave of the Force shoves TargetCharacter backwards.
+SourceCharacter猛然推出PronounPossessive手掌，一股原力将TargetCharacter震退。
+SourceCharacter touches the paper streamers of PronounPossessive gohei to DestinationCharacter shoulder and blesses TargetPronounObject.
+SourceCharacter用PronounPossessive御幣上的纸垂触碰DestinationCharacter的肩膀，为TargetPronounObject祝福。
+SourceCharacter tugs on DestinationCharacter sleeve to get TargetPronounPossessive attention.
+SourceCharacter拉了拉DestinationCharacter的袖子，想引起TargetPronounPossessive的注意。
+SourceCharacter twists DestinationCharacter nipples between PronounPossessive fingers.
+SourceCharacter用PronounPossessive手指扭弄着DestinationCharacter的乳头。
+SourceCharacter wiggles PronounPossessive fingers into DestinationCharacter armpit and tickles TargetPronounObject mercilessly.
+SourceCharacter把PronounPossessive手指挠进DestinationCharacter的腋下，毫不留情地挠着TargetPronounObject。
+SourceCharacter winks at TargetCharacter.
+SourceCharacter朝TargetCharacter眨了眨眼。
+SourceCharacter winks.
+SourceCharacter眨了眨眼。
+SourceCharacter wraps PronounPossessive breasts around DestinationCharacter cock and strokes it.
+SourceCharacter用PronounPossessive的胸部夹住DestinationCharacter的阴茎来回摩擦。
+- Players: TVs and boomboxes -
+－ 播放器：电视与音响 －
+Show TVs and boomboxes (off: none shows or plays for you)
+显示电视与音响（关闭：你看不到也听不到任何一个）
+Ask before other people's TVs and boomboxes play (off: play them all)
+播放他人的电视或音响前先询问（关闭：全部直接播放）
+Map rooms' TVs and boomboxes (the room's own, placed on its map)
+地图房间的电视与音响（房间自有、放在地图上的）
+Show the room's chat beside a full-screen or floating TV
+在全屏或悬浮电视旁显示房间聊天
+Base TV volume (until you move a TV's own slider)
+电视基础音量（在你调整某台电视自己的音量前）
+Forget my Always / Never choices
+忘记我的「总是／永不」选择
+Put every person's TV back to the base volume
+将所有人的电视音量恢复为基础音量
+Unmute the TVs and boomboxes I muted
+取消我静音过的电视与音响
+Put the floating player and the chat width back
+恢复悬浮播放器与聊天栏宽度
+All of these are kept in this browser, only for you.
+以上设定只保存在这个浏览器里，仅你可见。
+The activities are not loaded.
+动作尚未载入。
+Everything is working.
+一切运作正常。
+Put my SCE clothes and crafts back
+把我的 SCE 服装与制作物放回来
+Clothing list
+服装列表
+Activity list
+动作列表
+Contribute
+参与贡献
+Credits
+制作人员
+To BC devs
+给 BC 开发者的话
+Repo page
+项目页面
+Open the guide (GitHub)
+打开贡献指南（GitHub）
+Open the repo page (GitHub)
+打开项目页面（GitHub）
+Nothing was missing that you may put on now.
+目前没有缺少、可以放回的东西。
+Switched off this session
+本次已关闭
+Put back
+已放回
+- Contribute to SCE -
+－ 参与贡献 SCE －
+SCE is open to contributors: new clothes, activities and fixes are welcome.
+SCE 欢迎大家贡献：新服装、新动作与修正都欢迎。
+Everything in SCE is free for everyone, and stays that way.
+SCE 里的一切对所有人都是免费的，而且会一直如此。
+How to take part, the rules and the checklist are in the guide on GitHub.
+参与方式、规则与检查清单都在 GitHub 上的指南里。
+Items that suit the game may join Bondage Club itself, unless you ask otherwise.
+适合游戏风格的道具可能会并入 Bondage Club 本体，除非你特别要求不要。
+AI-assisted work must be labelled, and carries an AI mark in the wardrobe.
+AI 协助完成的作品必须标注，并会在衣柜里带上 AI 标记。
+- Credits -
+－ 制作人员 －
+- To the BC devs -
+－ 给 BC 开发者的话 －
+SCE adds its clothes, activities and slots with the game's own functions.
+SCE 使用游戏自身的函式来加入服装、动作与欄位。
+Every hook goes through bcModSdk and is guarded: a feature that meets
+每个钩子都透过 bcModSdk 并受到保护：当某个功能遇到
+a game it doesn't expect switches itself off, and the game carries on.
+游戏行为与预期不符时会自行关闭，游戏则照常运作。
+It never changes the game's items or groups (ours: Slime..., ..._SCE).
+它从不更动游戏本身的道具或分组（我们的都叫 Slime... 或 ..._SCE）。
+Vanilla-friendly SCE items are meant to be merged into the game down the line.
+适合游戏原生风格的 SCE 道具，未来有意并入游戏本体。
+Each release is tested with Echo, WCE, BCX, MBS and AEE, both load orders.
+每个版本都会与 Echo、WCE、BCX、MBS、AEE 一起测试，并测试两种载入顺序。
+Trouble after a game update? Open a GitHub issue or contact Proudkiller0015.
+游戏更新后出问题？请到 GitHub 开 issue 或联络 Proudkiller0015。
+- Slime Clothing Extension: clothing -
+－ 史莱姆服装扩展：服装 －
+Slime Clothing Extension is made by SlimeQueenSamantha.
+史莱姆服装扩展 由 SlimeQueenSamantha 制作。
