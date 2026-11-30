@@ -2,6 +2,19 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-11 修正 GGC 動作按鈕完全不翻譯
+
+**問題**：GGC 加進 BC 對話框的動作按鈕（`Place yourself at...`、`Step away from the group`、`Skirmish`、`Steal`、`Give Item`、`Look at phone`、內衣 `Raise/Lower …`）全部維持英文，即使 `dialog.json` 已有對應詞條。
+
+**原因**：`modDom.js` 的 `galiaDialog` adapter 以元素 `id` 含 `GGCSkirmish` / `GGCSteal` / `GGCGivePhone` 找根節點，但 BC 的 `ElementButton` 為按鈕自動產生 id（如 `a2i1`），GGC 註冊的動作名稱（`GGCStand_choose`）只在 `name` 屬性裡。選擇器從來沒有命中任何按鈕，adapter 等於沒作用；`dialog-inventory` 觀察器也不涵蓋這些按鈕。
+
+**修正**：
+
+- `src/mods/modDom.js`：`galiaDialog` 的根節點改為 `button[name^="GGC"]`（涵蓋 `GGCStand_*`、`GGCPanties_*`、`GGCSkirmish`、`GGCStealPhone`、`GGCStealItem`、`GGCGivePhone`、`GGCLookPhone`），保留原 id 選擇器作為舊版後備。非 GGC 按鈕不受影響。
+- `scripts/galia.test.js`：新增回歸測試，使用實際按鈕結構（`id="a2i1" name="GGCStand_choose"`）；修正前失敗、修正後通過，並驗證非 GGC 按鈕不翻、卸載後還原。
+
+**限制**：站位選單的狀態列文字（`Choose a position or pose.`）仍需在遊戲內確認；尚未在實際連線遊戲中驗證。
+
 ## 2026-11 SCE 設定頁補譯與撞詞修正
 
 **問題**：
