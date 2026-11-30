@@ -238,3 +238,19 @@ test("GGC phone DOM is translated while GGC is loaded; what players wrote is not
     h.cleanups.forEach(fn => fn());
     assert.equal(body.querySelector("#title").textContent, "Messages");
 });
+
+test("GGC activity buttons in BC's dialog are found by their name attribute (ids are auto-generated)", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "ClubGaming" }] } });
+    const body = h.window.document.body;
+    // Real markup: BC gives the button id "a2i1"; the activity name GGC registered is only in `name`.
+    body.innerHTML = `<button id="a2i1" name="GGCStand_choose" type="button" class="button dialog-grid-button"><div id="a2i1-tooltip" role="tooltip"></div><span id="a2i1-label" class="button-label">Place yourself at...</span></button>
+        <button id="a2i2" name="GGCStealItem" type="button"><span id="a2i2-label">Steal</span></button>
+        <button id="a2i3" name="Kiss" type="button"><span id="a2i3-label">Steal</span></button>`;
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    h.poll(); await h.flush();
+    assert.equal(body.querySelector("#a2i1-label").textContent, "站到……");
+    assert.equal(body.querySelector("#a2i2-label").textContent, "偷取");
+    assert.equal(body.querySelector("#a2i3-label").textContent, "Steal", "non-GGC buttons are left alone");
+    h.cleanups.forEach(fn => fn());
+    assert.equal(body.querySelector("#a2i1-label").textContent, "Place yourself at...");
+});

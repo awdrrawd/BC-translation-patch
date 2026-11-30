@@ -68,7 +68,10 @@ export const MOD_DOM_ADAPTERS = [
         // Labels GALIA gives its activities in BC's own activity dialog (Skirmish, Steal, Give Item).
         scope: "galiaDialog",
         enabled: isGaliaLoaded,
-        roots: document => [...document.querySelectorAll('[id*="GGCSkirmish"], [id*="GGCSteal"], [id*="GGCGivePhone"]')],
+        // BC gives these buttons an auto-generated id (e.g. "a2i1"); the activity name GGC registered
+        // ("GGCStand_choose", "GGCSkirmish", "GGCStealPhone", "GGCLookPhone", "GGCPanties_raise" ...) is the
+        // button's `name` attribute, so match on that. The id match is kept for older BC builds.
+        roots: document => [...document.querySelectorAll('button[name^="GGC"], [id*="GGCSkirmish"], [id*="GGCSteal"], [id*="GGCGivePhone"]')],
     },
 ];
 
