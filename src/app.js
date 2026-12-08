@@ -54,7 +54,7 @@ export async function init(namespace) {
         setupInjection(mod);
         setupMods(mod, scope.add);
         initialized = true;
-        setupReapply(mod, scope.add, () => languages.ensure().catch(error => console.debug("[BCTP] Language download failed", error)));
+        setupReapply(mod, scope.add, () => languages.ensure().catch(error => console.warn("[BCTP] Language download failed; the UI stays untranslated", error)));
         console.log(`🐈‍⬛ [BCTP] v${__BCTP_VERSION__} ready (${activeLang() ?? "inactive"})`);
         return {
             version: __BCTP_VERSION__, lang: activeLang, pathCount: count,

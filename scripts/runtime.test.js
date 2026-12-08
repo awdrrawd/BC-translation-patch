@@ -276,3 +276,27 @@ test("real app rolls back hooks and observers after partial setup, then initiali
     await new Promise(resolve=>setImmediate(resolve));
     assert.equal(downloads.length,2,"switching back reuses the downloaded language");
 });
+
+test("a failing item is reported once at warn level and does not stop the queue", () => {
+    const originalWarn = console.warn, originalDebug = console.debug;
+    const warnings = [], debugs = [];
+    console.warn = (...args) => warnings.push(args);
+    console.debug = (...args) => debugs.push(args);
+    try {
+        const boom = new Error("translate exploded");
+        for (const create of [createIdleBatchProcessor, createFrameBatchProcessor]) {
+            const clock = scheduler(true), seen = [];
+            const queue = create(item => { if (item % 2) throw boom; seen.push(item); }, clock.env);
+            for (let i = 0; i < 6; i++) queue.push(i);
+            while (clock.jobs.size) clock.run({ didTimeout: false, timeRemaining: () => 10 });
+            assert.deepEqual(seen, [0, 2, 4], "failing items are skipped, the rest still run");
+            queue.dispose();
+        }
+    } finally {
+        console.warn = originalWarn;
+        console.debug = originalDebug;
+    }
+    assert.equal(warnings.filter(args => args.includes(Error.prototype) || args.some(a => a instanceof Error && a.message === "translate exploded")).length, 1,
+        "identical failures are reported once across both processors");
+    assert.equal(debugs.length, 0);
+});
