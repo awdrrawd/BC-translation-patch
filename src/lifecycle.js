@@ -12,7 +12,7 @@ export function createScope() {
             if (disposed) return;
             disposed = true;
             for (const cleanup of tasks.reverse()) {
-                try { cleanup(); } catch (error) { console.debug("[BCTP] Cleanup failed", error); }
+                try { cleanup(); } catch (error) { console.warn("[BCTP] Cleanup failed", error); }
             }
             tasks.length = 0;
         },

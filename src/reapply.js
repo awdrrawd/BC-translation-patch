@@ -18,7 +18,7 @@ export function reapply() {
     // Each cache starts from its original CSV, not its previous translated values.
     for (const cache of all) {
         try { cache?.buildCache?.(); }
-        catch (error) { console.debug("[BCTP] Cache rebuild failed", error); }
+        catch (error) { console.warn("[BCTP] Cache rebuild failed; translated text may be stale", error); }
     }
     return injected;
 }
@@ -43,7 +43,7 @@ export function setupReapply(mod, addCleanup, languageChanged = () => {}) {
                 const families = new Set((globalThis.AssetGroup || []).map(group => group.Family));
                 for (const family of families) {
                     globalThis.AssetLoadDescription?.(family)?.catch(error =>
-                        console.debug("[BCTP] Language reload failed", error));
+                        console.warn("[BCTP] Language reload failed", error));
                 }
             }
             lastLanguage = globalThis.TranslationLanguage;

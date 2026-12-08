@@ -1,3 +1,13 @@
+const reported = new Set();
+/** One item failing must not stop the queue, but a real bug must not stay hidden at debug level either. */
+function reportItemFailure(error) {
+    const key = String(error?.message ?? error);
+    if (reported.has(key)) return;
+    if (reported.size >= 50) reported.clear();
+    reported.add(key);
+    console.warn("[BCTP] DOM translation failed (item skipped; further identical errors are not repeated)", error);
+}
+
 /** Time-sliced, deduplicated queue; timed-out idle callbacks must still make progress. */
 export function createIdleBatchProcessor(processOne, env = globalThis) {
     const queue = new Set();
@@ -10,7 +20,7 @@ export function createIdleBatchProcessor(processOne, env = globalThis) {
                 (!deadline || deadline.didTimeout || deadline.timeRemaining() > 1)) {
                 const item = queue.values().next().value;
                 queue.delete(item);
-                try { processOne(item); } catch (error) { console.debug("[BCTP] DOM translation failed", error); }
+                try { processOne(item); } catch (error) { reportItemFailure(error); }
                 count++;
             }
         } finally {
@@ -68,7 +78,7 @@ export function createFrameBatchProcessor(processOne, env = globalThis) {
             queue.clear();
             for (const item of items) {
                 if (disposed) break;
-                try { processOne(item); } catch (error) { console.debug("[BCTP] DOM translation failed", error); }
+                try { processOne(item); } catch (error) { reportItemFailure(error); }
             }
         } finally {
             scheduled = false;
