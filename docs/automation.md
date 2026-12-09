@@ -27,7 +27,7 @@ Workflow：`.github/workflows/build.yml`。依賴更新：`.github/dependabot.ym
 
 `dist/` 不進版控：commit 只含原始碼與翻譯來源，字庫（含雜湊檔名）與入口 bundle 由 `main` 推送後的 CI 建置並部署，避免 PR 之間在產物上衝突。根目錄的 `bc-translation-patch-Loader.user.js` 內容固定（只含網址），仍保留在版控中。
 
-Pages Base URL 已沿用 package.json 的 `https://awdrrawd.github.io/BC-translation-patch/`。若日後 fork 或更名，要更新 bctp.repository／pagesBaseUrl，重新建置。DOCS 不在 dist 中，因此本次不會把架構文件一起發布到 Pages。
+Pages Base URL 已沿用 package.json 的 `https://awdrrawd.github.io/BC-translation-patch/`。若日後 fork 或更名，要更新 bctp.repository／pagesBaseUrl，重新建置。docs 不在 dist 中，因此本次不會把架構文件一起發布到 Pages。
 
 官方設定說明：
 

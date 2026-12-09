@@ -94,6 +94,7 @@ test("concurrent initialization shares a promise; failure cleans up and can retr
     assert.equal(g.Liko.__Sys_VanillaTranslation__.status,"failed");
     const ready=await startOnce(g,async()=>({version:"test"}));
     assert.equal(ready.status,"ready");
+    assert.equal(ready.error,undefined,"a successful retry must not keep the old error");
     assert.equal(g.BCTP,ready);
     await startOnce(g,()=>assert.fail("ready must not reinitialize"));
 });

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildBody, plan, summarize } from "./bc-compat-issue.js";
+import { buildBody, isLabelExistsError, plan, summarize } from "./bc-compat-issue.js";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const drift = (overrides = {}) => ({
@@ -85,4 +85,11 @@ test("the weekly workflow hands the result to the issue script", () => {
     const workflow = fs.readFileSync(path.join(projectRoot, ".github/workflows/bc-compat.yml"), "utf8");
     assert.ok(workflow.includes("scripts/bc-compat-issue.js"));
     assert.ok(workflow.includes("--json"));
+});
+
+test("only an already-existing label is treated as harmless", () => {
+    assert.equal(isLabelExistsError({ stderr: 'label with name "bc-compat" already exists' }), true);
+    assert.equal(isLabelExistsError({ message: "HTTP 403: Resource not accessible by integration" }), false);
+    assert.equal(isLabelExistsError({ message: "gh: not logged in" }), false);
+    assert.equal(isLabelExistsError(undefined), false);
 });

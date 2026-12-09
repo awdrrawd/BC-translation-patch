@@ -25,18 +25,27 @@
 | `scripts/extract-bcplus.js` | 無法解析為 JSON 的字串常值被靜默丟棄，註解說「留待人工檢視」但沒有任何紀錄 | 收集到 `reports/bcplus-coverage.json` 的 `skippedLiterals`，並輸出略過數量 |
 | `scripts/runtime.test.js` | — | 新增測試：單項失敗只警告一次、不使用 debug、其餘項目照常處理 |
 
+## 第二輪已修（catch 過廣、吞掉真實錯誤）
+
+| 位置 | 問題 | 處理 |
+| --- | --- | --- |
+| `scripts/bc-compat-issue.js` | 建立 `bc-compat` label 失敗一律忽略，權限不足或 `gh` 未登入也被吞 | 新增 `isLabelExistsError()`，只忽略「already exists」；其他錯誤以 `console.warn` 輸出（流程仍不中斷，維持「只通知不失敗」） |
+| `scripts/check-bc-compat.js` | script／module 兩種解析都失敗時，只回報 script 模式錯誤 | 兩種錯誤訊息一併記錄 |
+| `scripts/runtime.test.js` | `retry()` 成功後是否清掉舊錯誤未驗證 | 補斷言：重試成功後 `error` 為 `undefined` |
+| `scripts/bc-compat-issue.test.js`、`scripts/bc-compat.test.js` | — | 新增對應測試 |
+
 ## 待辦（未動）
 
 ### 優先序中
 
-1. **`scripts/bc-compat-issue.js:86`。** 建立 `bc-compat` label 失敗一律忽略（註解寫「已存在」），權限不足或 `gh` 未登入也會被吞。建議只忽略「already exists」，其他錯誤輸出。
-2. **`scripts/check-bc-compat.js:108/116`。** 兩種解析都失敗時只回報 script 模式的錯誤，module 模式的錯誤遺失。
+1. ~~`bc-compat-issue.js` label 錯誤被吞~~（已於第二輪修正）。
+2. ~~`check-bc-compat.js` module 模式錯誤遺失~~（已於第二輪修正）。
 3. **`src/mods/idleBatch.js` 的單項失敗目前仍是「略過」。** 若同一個項目每次都失敗，使用者會一直看到原文。可考慮在設定頁或 `BCTP.getMissing()` 附近揭露失敗計數。
 
 ### 優先序低
 
 4. `scripts/check-bc-compat.js:277` 的 `gitCommit` 失敗回傳 `undefined`，報告上會缺少 commit 欄位，但不影響結果。
-5. `src/lifecycle.js:35` 失敗後 `state.error` 保留，但 `BCTP.retry()` 重試成功後是否清除舊錯誤，建議補測試確認。
+5. ~~`BCTP.retry()` 成功後是否清除舊錯誤~~（重試會建立新 state，已補測試確認）。
 
 ### 確認為合理，不需處理
 

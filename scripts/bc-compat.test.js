@@ -72,6 +72,7 @@ test("only top-level BC functions are indexed, in both the mirror and the upstre
         assert.equal(bc.functions.get("Epsilon").file, "Screens/Room/B.js");
         assert.equal(bc.parseErrors.length, 1);
         assert.match(bc.parseErrors[0], /Broken\.js/);
+        assert.match(bc.parseErrors[0], /script: .*module: /, "both parse errors are kept");
         write("upstream/BondageClub/Scripts/Game.js", 'var GameVersion = "R1";\n');
         write("upstream/BondageClub/Scripts/A.js", alpha);
         assert.equal(loadBcFunctions(path.join(workspace, "upstream")).functions.get("Alpha").hash, hashSource(alpha));

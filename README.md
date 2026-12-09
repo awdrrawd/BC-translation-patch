@@ -33,7 +33,7 @@ BC 的翻譯是**分檔、分作用域**的：每個畫面/資料檔各有自己
 
 ## 架構總覽
 
-詳細流程與限制見 [架構檢視](DOCS/architecture-review.md) 和 [互動架構導覽](DOCS/architecture.html)。
+詳細流程與限制見 [架構檢視](docs/architecture-review.md) 和 [互動架構導覽](docs/architecture.html)。
 
 ### 建置期：資料 → 獨立 JSON 字庫 + 輕量 bundle
 
@@ -302,4 +302,4 @@ BCX 房间設定的「更多」與主題房間頁面使用獨立的 roomAdmin �
 
 PR 會執行字庫品質檢查、測試與建置；main 驗證成功後才部署 Pages。每週由 Dependabot 提出依賴更新 PR。本機可執行 `npm run check`。
 
-GitHub 必要設定、既有問題基準與檢查範圍見 [DOCS/automation.md](DOCS/automation.md)。
+GitHub 必要設定、既有問題基準與檢查範圍見 [docs/automation.md](docs/automation.md)。

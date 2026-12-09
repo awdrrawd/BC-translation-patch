@@ -14,7 +14,7 @@ test("every runtime source belongs to the entry import graph", async () => {
 });
 
 test("architecture navigation renders, switches features and links to existing files", () => {
-    const html = fs.readFileSync("DOCS/architecture.html", "utf8");
+    const html = fs.readFileSync("docs/architecture.html", "utf8");
     const { document } = parseHTML(html);
     const script = document.querySelector("script").textContent;
     const context = vm.createContext({ document });
