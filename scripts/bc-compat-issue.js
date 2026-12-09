@@ -28,6 +28,12 @@ export function summarize(report) {
     return { missing, changed, added, stale, problems, sig };
 }
 
+/** Only "the label is already there" is harmless; missing permission, no gh login or network errors are real. */
+export function isLabelExistsError(error) {
+    const text = `${error?.stderr ?? ""}${error?.message ?? ""}`;
+    return /already exists/i.test(text);
+}
+
 /** What to do given the summary and the currently open `bc-compat` issues ({ number, body }). */
 export function plan(summary, openIssues) {
     const [existing] = openIssues;
@@ -83,8 +89,12 @@ function main(argv) {
             `Bondage Club functions hooked by ${project} changed or disappeared`,
             "--force",
         );
-    } catch {
-        // The label already exists or cannot be created; the issue commands below still work without it being new.
+    } catch (error) {
+        // Only "already exists" is expected. Anything else (no permission, gh not logged in) is reported, not hidden;
+        // the issue commands below still run, and fail loudly themselves if the label is truly required.
+        if (!isLabelExistsError(error)) {
+            console.warn(`無法建立 bc-compat label：${String(error?.stderr || error?.message || error).trim()}`);
+        }
     }
     const open = JSON.parse(gh("issue", "list", "--label", "bc-compat", "--state", "open", "--json", "number,body", "--limit", "20"));
     const step = plan(summary, open);

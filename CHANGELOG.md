@@ -2,6 +2,18 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 收斂過廣的 catch，並統一文件目錄
+
+**問題**：`bc-compat-issue.js` 建立 label 的 `catch` 不分原因全部忽略，權限不足或 `gh` 未登入都被吞掉；`check-bc-compat.js` 解析失敗只留下 script 模式的錯誤。另外文件分散在 `DOCS/` 與 `docs/`，在 Windows／macOS 等不分大小寫的檔案系統上會互相衝突。
+
+**修正**：
+
+- `scripts/bc-compat-issue.js`：只忽略「label 已存在」，其他錯誤輸出警告。
+- `scripts/check-bc-compat.js`：script 與 module 兩種解析錯誤都記錄。
+- 補測試：label 錯誤分類、解析錯誤雙訊息、`retry()` 成功後清除舊錯誤。
+- `DOCS/` 內容全部移到 `docs/`，同步更新 README、`architecture.test.js`、`architecture.html`、`automation.md` 的路徑。
+- 稽核文件 `docs/try-catch-audit-2026-12-08.md` 更新處理進度。
+
 ## 2026-11 修正 GGC 動作按鈕完全不翻譯
 
 **問題**：GGC 加進 BC 對話框的動作按鈕（`Place yourself at...`、`Step away from the group`、`Skirmish`、`Steal`、`Give Item`、`Look at phone`、內衣 `Raise/Lower …`）全部維持英文，即使 `dialog.json` 已有對應詞條。

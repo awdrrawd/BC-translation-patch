@@ -113,8 +113,9 @@ export function loadBcFunctions(bcDir) {
                     allowHashBang: true,
                     locations: true,
                 });
-            } catch {
-                parseErrors.push(`${relative}: ${scriptError.message}`);
+            } catch (moduleError) {
+                // Keep both messages: a file that is really a module would otherwise only show the script-mode error.
+                parseErrors.push(`${relative}: script: ${scriptError.message}; module: ${moduleError.message}`);
                 continue;
             }
         }
