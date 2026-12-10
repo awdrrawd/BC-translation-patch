@@ -37,7 +37,7 @@ BC 的翻譯是**分檔、分作用域**的：每個畫面/資料檔各有自己
 
 ### 建置期：資料 → 獨立 JSON 字庫 + 輕量 bundle
 
-`npm run build` 會跑 [`scripts/gen-dict.js`](scripts/gen-dict.js) 把翻譯來源合併成 [`src/generated/dict.json`](src/generated)，輸出 `dist/translations-<CN|TW>-<hash>.json`，再由 esbuild 打包不含字庫的 `dist/bc-translation-patch.js`。
+`npm run build` 會跑 [`scripts/gen-dict.js`](scripts/gen-dict.js) 把翻譯來源合併成 [`src/generated/dict.json`](src/generated)，輸出 `dist/translations-<CN|TW>-<hash>.json`，再由 esbuild 打包不含字庫的 `dist/bc-translation-patch.js`；同時另產生字庫以 data URL 內嵌的單檔版 `dist/bc-translation-patch.console.js`（體積大，目前約 15 MB，不需另外下載字庫 JSON）。
 
 翻譯來源（依優先序，後者覆寫前者）：
 
@@ -83,7 +83,7 @@ BC 的翻譯是**分檔、分作用域**的：每個畫面/資料檔各有自己
 
 載入狀態由 `src/lifecycle.js` 管理：`BCTP.status` 為 `loading → ready / failed`，`BCTP.phase` 為 `starting → downloading → initializing → ready`，失敗時保留出錯階段與 `BCTP.error`。PCM 顯示已載入表示入口已執行；`BCTP.status === "ready"` 才代表翻譯已就緒。字庫下載（含回應本文）有獨立的 180 秒逾時。下載失敗時遊戲繼續使用原翻譯，可執行 `BCTP.retry().catch(console.error)` 或重新執行載入器重試。同時重複載入共用初始化 Promise，成功下載的字庫在本次頁面中沿用。
 
-初始所選語言的字庫完成後才注入快取、初始化翻譯 hooks，並重建既有畫面及資產名稱。非中文也會初始化接口，以便日後切換語言。執行期間切換語言時，`BCTP.loadingLanguage` 表示正在下載的語言；失敗保存在 `BCTP.languageError`，可呼叫 `BCTP.retryLanguage().catch(console.error)` 重試。較晚完成的旧語言請求只保留資料快取，不重畫目前語言。`app.init()` 會等待遊戲函式就緒（最多 30 秒），並沿用已存在的 SDK。若中途失敗，已建立的 hook、observer、計時器與待處理 DOM 工作會清除；已注入的字庫仍保留。
+初始所選語言的字庫完成後才注入快取、初始化翻譯 hooks，並重建既有畫面及資產名稱。非中文也會初始化接口，以便日後切換語言。執行期間切換語言時，`BCTP.loadingLanguage` 表示正在下載的語言；失敗保存在 `BCTP.languageError`，可呼叫 `BCTP.retryLanguage().catch(console.error)` 重試。較晚完成的舊語言請求只保留資料快取，不重畫目前語言。`app.init()` 會等待遊戲函式就緒（最多 30 秒），並沿用已存在的 SDK。若中途失敗，已建立的 hook、observer、計時器與待處理 DOM 工作會清除；已注入的字庫仍保留。
 
 `dist/` **不提交**（已列入 `.gitignore`）：入口 JS 與 `dist/translations-*.json` 由 CI 在 `main` 推送後自行建置並整份部署到 Pages，因此 commit 只需包含原始碼與翻譯來源，不會再因雜湊檔名或建置時間造成合併衝突。字庫檔名含內容雜湊以避免新舊資料混用；Pages 每次整份替換，入口與字庫永遠成對。本機要測試時才跑 `npm run build`。
 
@@ -101,28 +101,40 @@ DOM 分批翻譯會持續排程到佇列清空，去除同一批重複節點，�
 translations/
   cn/                官方 CN 鏡像（seed 生成，勿手改）
   cn-extra/          ★ 補官方缺口/覆寫（鏡像官方路徑）
-  mods/              ★ BCX / LSCG / ECHS / GGC 等 mod 字典 + bcx-help.json
-  compat.json       舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
+  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json
+  ui/surfaces.json   ★ 不經 CSV 的介面文字（分層、搜尋、製作分享、LSCG、房間管理等）
+  compat.json        舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
   official-tw.json   官方已有 _TW.txt 的路徑清單（seed 生成，避免機翻蓋官方繁中）
+  text-keys.json     逐檔 CSV 識別鍵對照（`npm run upstream:keys` 生成，需提交；見 docs/r133-translation.md）
   tw-terms.json      ★ TW 全域詞彙替換（"信息":"訊息"）
   tw-overrides.txt   ★ TW 個別字串覆寫（英文一行、繁中一行）
 src/
   index.js           輕量進入點：建立狀態並背景啟動
+  app.js             初始化流程：等待遊戲就緒、註冊 ModSDK、啟動各層
+  lifecycle.js       BCTP 狀態（status / phase / error）與清理
+  schema.js          字庫欄位契約（gen 與執行期共用）
   dictionary.js      各語言字庫下載、驗證、逾時與快取
   languageLoader.js  語言切換、延遲載入與過時回應防護
   inject.js          TranslationCache 注入 + TranslationAvailable hook
+  data.js / assetDescriptions.js  原生路徑資料與資產描述
   reapply.js         注入後重建動作字典 / 螢幕文字快取（解時序）
   lang.js            語系判斷
   mods/
     index.js         DrawText/動作/聊天 hooks 註冊
     lookup.js        統一查表優先序與相容規則
     displayText.js   共用原文保存與語言還原
+    idleBatch.js     DOM 工作的有界分批排程
+    missing.js       BCTP.missing() 的有界收集
     bcxCanvas.js     BCX 指令詳情與日誌
-    bcplus.js        BC+ 視窗／確認框 adapter
-    domObserver.js   dialog-inventory / 快捷鍵 / dfn 的 DOM 翻譯
     bcxHelp.js       BCX textarea 說明輪詢替換
+    bcplus.js        BC+ 視窗／確認框 adapter（bcplusRooms.js：房間模板通知）
+    domObserver.js   dialog-inventory / 快捷鍵 / dfn 的 DOM 翻譯
+    surfaces.js      分層、搜尋、製作分享、LSCG 的限定 DOM 翻譯
+    roomAdmin.js     BCX 房間設定字典（只在 ChatAdmin 畫面）
+    lscgText.js / lscgMessages.js / necklaceActions.js  LSCG 文字與動作訊息
     html/            聊天記錄 HTML 翻譯
-    modSurfaces.js   ECHS / Littlish Club 字庫查表（精確鍵 + {name}/{#n} 模板）
+    modSurfaces.js   ECHS / Littlish Club / GGC 字庫查表（精確鍵 + {name}/{#n} 模板）
+    preferenceScreen.js  判斷目前開啟的是哪個擴充設定頁
     echsCanvas.js    ECHS 設定頁 fillText / measureText 翻譯（整句、自動換行文字、畫面限定）
     modDom.js        ECHS 彈窗、Littlish Club 子畫面與 GGC 手機視窗的 DOM 翻譯
     galia.js         Galia's Gambling Club：自有 canvas、房間 MainCanvas 文字、聊天通知、偏好設定頁
@@ -131,6 +143,14 @@ scripts/
   gen-dict.js            合併翻譯來源 → dict.json
   build.js               gen-dict + esbuild 打包 + 產生載入器
   diff-upstream.js       列出官方有英文、我方還沒翻的字串
+  validate-translations.js  TXT 品質檢查（對照 translation-quality-baseline.json）
+  check-generated.js     gen / build 產物一致性檢查
+  check-bc-compat.js     BC 函式掛鉤相容性檢查（見 D2）
+  fetch-*.js / extract-*.js  取得上游原始碼、抽取候選字串
+  sync-text-keys.js      更新 text-keys.json
+  *.test.js              測試（`npm test`）
+.github/workflows/       build.yml（CI & Pages）、bc-compat.yml、fetch-upstream.yml
+docs/                    架構檢視、自動化設定、各 mod 維護說明
 ```
 
 ★ = 平常維護會動到的檔。
@@ -210,7 +230,19 @@ mod 自己畫 canvas/DOM，不走官方 CSV，字典放 `translations/mods/`：
   - 只在 ModSDK 登錄了 `ClubGaming` 時啟用（房間動作訊息例外：不論本機是否安裝 GGC 都會翻）。房間內角色的名字與暱稱即使剛好等於字庫鍵也不翻；玩家寫的簡訊、對話預覽與群聊名稱保持原文。
   - **刻意不翻**：GGC 套在角色身上的製作道具名稱與描述（Trade Collar、BJ Ballgag…，屬於 BC 道具資料）、奴隸契約道具的內容、除錯用的預覽與指令、`TIC TAC TOE` 等畫在暫存 canvas 上的標題美術字，以及催眠面罩上玩家自訂的幻覺文字。
 - **SCE**：標籤類詞條在 `translations/mods/sce/sce.txt`，建置後輸出到 `surfaces.<語言>.sce`，不進全域 `modMenu`；只有 `SourceCharacter ...` 聊天句型留在 `modMenu`。鍵可含 `{name}`／`{list}`／`{#n}` 範本（`{list}` 可逐項翻譯逗號清單）。只在 `window.SCELoaded` 存在時啟用，優先序低於其他 mod 字典；僅在 SCE 自己的設定頁與 Preference 以外的畫面，精確詞才優先（避免 `Collar`、`Body` 蓋過 LSCG）。`ToastManager` 通知、tooltip 與 `tv.js` 尚未涵蓋。
-- 尚未涵蓋：ECHS「幫助」分頁（逐行硬換行的長文，整句比對不到）、「已植入」分頁的觸發詞詳情（含玩家輸入的詞與名字的動態句）、ECHS 的敘事／旁白訊息與指令回覆（含玩家名的動態長句）、Littlish Club 寫入記錄與聊天室的動作訊息。這些要等實際遊戲內用 `BCTP.missing()` 收集後再補。
+- 尚未涵蓋：ECHS「幫助」分頁中夾有口說範例或動態值的段落（只翻能整段對應的純說明）、「已植入」分頁的觸發詞詳情（含玩家輸入的詞與名字的動態句）、聊天室中送給別人的旁白與指令回覆（含玩家名的動態長句）、`flavor.ts` 氛圍句庫與嘗試結果提示、Littlish Club 寫入記錄與聊天室的動作訊息。這些要等實際遊戲內用 `BCTP.missing()` 收集後再補。
+
+### B2. DOM 補譯：分層、搜尋、製作分享、LSCG 與 BCX 房間設定
+
+`translations/ui/surfaces.json` 存放不經 CSV 的介面文字，依用途分為 layering、search、craft、lscg，繁中於建置時產生。`src/mods/surfaces.js` 僅處理指定節點的顯示文字、搜尋提示及分享選項的 label；不修改分層 ID／data 屬性、數值、搜尋輸入或製作描述。
+
+LSCG 保留 Chaotic、Evolving、Magic 等效果名稱、詛咒選項與所有功能關鍵字，只翻標題及 17 條說明。Quick 的英文說明誤寫「與 Quick 不相容」，譯文依上游 condition 判斷修正為「與 Slow 不相容」。
+
+製作分享只在收到 Action/Beep 的 msg 時翻譯固定句型。人物名、道具名、使用者描述保持原樣，並複製訊息物件後交給本機顯示，不改動傳送或分享資料。一般 Chat 訊息不受此規則影響。
+
+測試涵蓋分層識別值、搜尋輸入、LSCGShare 選項值、英文效果名稱保留，以及分享文字與原始訊息不被改寫。尚未在實際連線遊戲中驗證。
+
+BCX 房間設定的「更多」與主題房間頁面使用獨立的 roomAdmin 字典，只在 ChatAdmin 畫面翻譯繪製文字（含按鈕與提示）。目前四個範本名稱的繪製位置會略過通用查表，只翻譯 BCX 固定的空白／未命名／自動套用提示，保留自訂名稱。房間分類、限制標籤的儲存值、介紹、歡迎詞與範本資料不變。
 
 ### C. 繁中用語修正
 
@@ -237,6 +269,10 @@ TW 由 CN 機轉，出現不順的詞時：
 
 這與下方的「Fetch upstream texts」不同：後者比對的是翻譯文本缺漏，這裡檢查的是掛鉤的程式碼。
 
+### D3. BCX 指令字典檢查
+
+執行 `node scripts/audit-bcx-commands.js`，以 `BCX_SRC` 或本機 BCX 原始碼比對指令名稱、簡述與長說明各行，輸出 `reports/bcx-command-audit.json`。目前本機 17 個指令的這些字典項目無缺漏；指令語法與動態執行回覆不在此統計內。BCX 詳細說明使用內部 `BCXDrawTextWrap` 直接呼叫 canvas，仍未接入現有文字 hook，因此字典完整不代表詳細頁已顯示中文。
+
 ### E. 官方更新後刷新
 
 在 GitHub 倉庫開啟 **Actions → Fetch upstream texts → Run workflow** 即可抓取，不必在本機執行。預設會抓取 GitHub 鏡像 `bondageclub` 分支的文本，比對目前簡中／繁中缺漏，並在執行摘要顯示來源 commit 與缺漏數量。
@@ -245,7 +281,7 @@ TW 由 CN 機轉，出現不順的詞時：
 - 勾選 **refresh_cn**，會另外產生 **refreshed-official-translations** artifact，包含更新後的 `translations/cn/` 及 `official-tw.json`。
 - 勾選 **all_texts** 可比對全部文本；預設只比對連線及共用介面。
 
-此 Action 僅抓取與產生下載檔，不直接提交翻譯或部署網站。工作流程檔需先推送到預設分支，才會顯示 **Run workflow** 按鈕。
+此 Action 不直接提交翻譯或部署網站；排程（每週二）執行時，若有缺漏會更新一則 `upstream-texts` issue（只改內文），缺漏歸零後自動關閉。工作流程檔需先推送到預設分支，才會顯示 **Run workflow** 按鈕。
 
 以下指令是本機維護的替代方式，也是 Action 使用的相同步驟：
 
@@ -265,7 +301,11 @@ npm run diff     # 列出官方尚未翻譯的字串 → reports/missing-cn.md
 
 `seed` / `diff` 優先使用環境變數 `BC_UPSTREAM_DIR`，其次使用 `upstream:fetch` 的 checkout。也可自行從 [GitGud 官方倉庫](https://gitgud.io/BondageProjects/Bondage-College) 取得原始碼，再將 `BC_UPSTREAM_DIR` 指向其中含 `Scripts/Translation.js` 的 `BondageClub` 目錄。既有 `.upstream/BondageClub` 與本機舊目錄仍可使用。`build` / `gen` 只讀 `translations/`，不需要上游原始碼。
 
-push 到 `main` 後，GitHub Actions 會自動 `build` 並部署 `dist/` 到 Pages。首次啟用：repo **Settings → Pages → Source** 選 **GitHub Actions**，再手動跑一次 **Build & Deploy** workflow。
+push 到 `main` 後，GitHub Actions 會自動 `build` 並部署 `dist/` 到 Pages。首次啟用：repo **Settings → Pages → Source** 選 **GitHub Actions**，再手動跑一次 **CI & Pages** workflow。
+
+### G. 自動化與 CI
+
+PR 會執行字庫品質檢查、測試與建置；`main` 驗證成功後才部署 Pages。每週由 Dependabot 提出依賴更新 PR，並有 BC 掛鉤相容性（D2）與上游文本比對（E）兩個排程。本機可執行 `npm run check`。GitHub 必要設定、既有問題基準與檢查範圍見 [docs/automation.md](docs/automation.md)。
 
 ---
 
@@ -282,24 +322,3 @@ push 到 `main` 後，GitHub Actions 會自動 `build` 並部署 `dist/` 到 Pag
 ## 授權與致謝
 
 翻譯內容衍生自 Bondage Club 官方原始碼（含其社群中文翻譯）；BCX / LSCG 動作字典移植自 [Echo 的动作拓展](https://github.com/SugarChain-Studio/echo-activity-ext)。本專案程式碼採 MIT。
-
-### DOM 補譯：分層、搜尋、製作分享與 LSCG
-
-`translations/ui/surfaces.json` 存放不經 CSV 的介面文字，依用途分為 layering、search、craft、lscg，繁中於建置時產生。`src/mods/surfaces.js` 僅處理指定節點的顯示文字、搜尋提示及分享選項的 label；不修改分層 ID／data 屬性、數值、搜尋輸入或製作描述。
-
-LSCG 保留 Chaotic、Evolving、Magic 等效果名稱、詛咒選项與所有功能關鍵字，只翻標題及 17 條說明。Quick 的英文說明誤寫「與 Quick 不相容」，譯文依上游 condition 判斷修正為「與 Slow 不相容」。
-
-製作分享只在收到 Action/Beep 的 msg 時翻譯固定句型。人物名、道具名、使用者描述保持原樣，並複製訊息物件後交給本機顯示，不改動傳送或分享資料。一般 Chat 訊息不受此規則影響。
-
-測試涵蓋分層識別值、搜尋輸入、LSCGShare 選項值、英文效果名稱保留，以及分享文字與原始訊息不被改寫。尚未在實際連線遊戲中驗證。
-
-BCX 房间設定的「更多」與主題房間頁面使用獨立的 roomAdmin 字典，只在 ChatAdmin 畫面翻譯繪製文字（含按鈕與提示）。目前四個範本名稱的繪製位置會略過通用查表，只翻譯 BCX 固定的空白／未命名／自動套用提示，保留自訂名稱。房間分類、限制標籤的儲存值、介紹、歡迎詞與範本資料不變。
-
-### BCX 指令字典檢查
-
-執行 `node scripts/audit-bcx-commands.js`，以 `BCX_SRC` 或本機 BCX 原始碼比對指令名稱、簡述與長說明各行，輸出 `reports/bcx-command-audit.json`。目前本機 17 個指令的這些字典項目無缺漏；指令語法與動態執行回覆不在此統計內。BCX 詳細說明使用內部 `BCXDrawTextWrap` 直接呼叫 canvas，仍未接入現有文字 hook，因此字典完整不代表詳細頁已顯示中文。
-# 自動化設定
-
-PR 會執行字庫品質檢查、測試與建置；main 驗證成功後才部署 Pages。每週由 Dependabot 提出依賴更新 PR。本機可執行 `npm run check`。
-
-GitHub 必要設定、既有問題基準與檢查範圍見 [docs/automation.md](docs/automation.md)。

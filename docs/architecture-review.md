@@ -1,6 +1,6 @@
 # BC Translation Patch 架構檢視
 
-更新日期：2026-09-25。本文描述目前實作與本次收斂結果，取代 2026-09-12 的建議清單。互動導覽見 [architecture.html](architecture.html)。
+最後核對：2026-12-10。本文描述目前實作與已完成的收斂結果（取代 2026-09-12 的建議清單）。互動導覽見 [architecture.html](architecture.html)。
 
 ## 執行與資料流程
 
@@ -18,6 +18,7 @@ flowchart TD
     Lookup --> Hooks[mods/index.js：Canvas / 動作 / 訊息 hooks]
     Lookup --> Canvas[bcxCanvas：BCX 詳情與日誌]
     Lookup --> DOM[DOM / surface / BC+ / 說明欄位]
+    Lookup --> ModUI[modSurfaces / echsCanvas / modDom / galia：ECHS、Littlish、GGC、SCE]
     State[displayText：每節點每屬性 source / last] --> DOM
     Batch[idleBatch：有界分批排程] --> DOM
 ```
@@ -26,7 +27,7 @@ flowchart TD
 
 建置與執行期共同使用 `src/schema.js` 的欄位契約：paths、surfaces、activity、modRegex、bcxHelp、crafting、base、modMenu、compat。gen 與 build 共用 serializer；開發用 dict.json 保留完整雙語資料；發布分別輸出 CN/TW，建置後檢查每份 JSON 內容、hash 與入口網址一致，並測試兩份合併可還原完整字庫。舊 hash JSON 必須保留，供 PCM 快取舊入口使用。
 
-## 本次完成的收斂
+## 已完成的收斂
 
 | 項目 | 處理與證據 |
 | --- | --- |
@@ -43,7 +44,7 @@ flowchart TD
 
 遷移時先對照舊函式，1,516 個舊字典條目的 CN 查表結果一致；去重後又比較 CN/TW、BCX/LSCG 啟用與停用組合。繁中 fallback 現在會走 OpenCC，而非直接回傳簡中。
 
-上一輪將資料移出入口後，入口約 28 KB、双語字庫 6.42 MB。本輪入口約 31 KB，發布字庫拆為 **CN 2,307,106 bytes／TW 4,112,172 bytes**；首次下載只取所選語言，相對雙語 JSON 分別減少約 **64%／36%**。TW 較大是因為 TW 覆寫 184 個原生檔案，而 CN 多數沿用官方翻譯，只覆寫 37 個。舊 hash 產物仍保留，但不會全部下載。未量測 heap、FPS 或實際耗電。
+資料移出入口後，發布字庫拆為 CN／TW 兩份，首次下載只取所選語言。2026-12-10 的建置：入口 `bc-translation-patch.js` 約 55 KB、CN 字庫 4,445,994 bytes、TW 字庫 6,697,432 bytes，對照開發用雙語 `dict.json`（11,143,319 bytes）分別約減少 **60%／40%**；字庫會隨翻譯增減而變動，數字以 `npm run build` 的輸出為準。TW 較大是因為 TW 覆寫 184 個原生檔案，而 CN 多數沿用官方翻譯，只覆寫 37 個。舊 hash 產物仍保留，但不會全部下載。另有字庫內嵌的單檔 `bc-translation-patch.console.js`（約 15 MB），不屬於一般載入路徑。未量測 heap、FPS 或實際耗電。
 
 ## 查表優先序與作用域
 
@@ -55,6 +56,7 @@ flowchart TD
 | 製作屬性 | crafting → 一般 DOM。 |
 | BC+ | surfaces.bcplus 專用查表與動態模板，TW 可由 mods/bcplus/tw.json 覆寫。 |
 | 聊天 HTML | compat.supplement.html → compat.html，精確匹配。 |
+| ECHS／Littlish／GGC／SCE | 各自的專屬字庫（`surfaces.<語言>.echs`／`littlish`／`galia*`／`sce`）；精確鍵優先，其次是固定文字最長的模板（`{name}`／`{#n}`）。SCE 只在 `window.SCELoaded` 存在時生效，優先序低於其他 mod 字典；ECHS／GGC 只在 ModSDK 登錄了對應插件時啟用。 |
 
 BCX 舊 menu fallback 限 InformationSheet 且 BCX 已載入；LSCG fallback 需 Player.LSCG。PLAYER_NAME regex 保留既有 InformationSheet 限制。非 CN/TW 不進行翻譯，保存原文的 DOM 可還原。
 
@@ -65,16 +67,16 @@ BCX 詳情使用私有 BCXDrawTextWrap：一般 DrawText hook 無法處理。bcx
 ## 維護與品質
 
 - `npm run check`：翻譯品質驗證 → 生成字庫 → 測試 → 建置 → gen/build/hash 一致性檢查。
-- 本次 **55/55 測試通過**，包含 lexical Canvas、初始化回收、下載重試、BC+ Shadow DOM、option machine value、事件與輸入保留、CN/TW/英文切換、compat 規則、原文記錄隔離及架構導覽。
-- 翻譯品質檢查 **0 個新增問題，1,679 個既有 baseline 問題**；本次未擴大 baseline，也不將既有翻譯品質問題當成死碼刪除。
-- CI 的 verify 成功後才可 deploy；不是本次新增的功能，已存在於工作流程。
+- `npm test`（17 個測試檔）2026-12-10 核對為 **141 項全數通過**，包含 lexical Canvas、初始化回收、下載重試、BC+ Shadow DOM、option machine value、事件與輸入保留、CN/TW/英文切換、compat 規則、原文記錄隔離及架構導覽。
+- 翻譯品質檢查 **0 個新增問題，1,679 個既有 baseline 問題**；baseline 未擴大，也不將既有翻譯品質問題當成死碼刪除。
+- CI 的 verify 成功後才可 deploy。
 - 測試證實每個 src JavaScript 檔案都可從入口 import graph 到達。這是檔案層級檢查，不能證明每個分支都在實際遊戲執行。
 - 抽取器產出的是候選；字典命中不等於 UI 已驗證。上游版本更新仍需實際打開相應畫面。
 
-## 本輪效能與下載改善
+## 效能與下載改善
 
 - menu/activity 各快取最多 512 個結果，包含未命中；語言、畫面、模組開關與字庫參照變更會失效。測試同一未命中文字重複 1,000 次不再讀取來源字典。
-- BCX 詳情只保留上一個翻譯排版；相同畫面下一幀不再做中文字寬量測，保留 BCX 自身必要的量測與繪圖。字型、内容、語言、字庫譯文、context 或量測函式改變後重算。
+- BCX 詳情只保留上一個翻譯排版；相同畫面下一幀不再做中文字寬量測，保留 BCX 自身必要的量測與繪圖。字型、內容、語言、字庫譯文、context 或量測函式改變後重算。
 - surfaces 同批 100 筆重複 mutation 只查詢一次最高共同子樹；BC+ 屬性變更只排入該元素，不重掃子樹。
 - readiness 的 AssetGroup family 清單依參照／長度快取。頁面隱藏時略過 readiness 與三個 UI 輪詢工作的主體；計時器仍存在，未承諾零耗電。
 - BCX textarea 僅在 BCX InformationSheet 且字庫就緒時查詢；離開畫面／非中文會還原已處理說明。
@@ -92,4 +94,4 @@ BCX 詳情使用私有 BCXDrawTextWrap：一般 DrawText hook 無法處理。bcx
 6. chat HTML observer 尚未提供歷史訊息的完整語言回復；成功初始化後尚無完整 stop/unload API。不要以停掉 timers 代替快取、DOM 和 hook 的完整還原。
 7. BCX 長日誌收合時會被上游截斷；完整句型未必可命中，展開後才能處理完整文字。未宣稱涵蓋所有日誌類型。
 
-本次未在真實遊戲進行 E2E、長時間效能或 ECHO／其他插件共存測試，未推送或部署。
+尚未在真實遊戲進行 E2E、長時間效能或 ECHO／其他插件共存測試。

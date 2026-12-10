@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCTP 架構與健壯性</title>
 <style>
 :root{color-scheme:dark;--bg:#0d0c12;--side:#121018;--panel:#18151f;--node:#201b2a;--line:#625578;--text:#f5f1fb;--muted:#aaa2b7;--accent:#9864ff;--ui:#45ddc7;--controller:#b991ff;--core:#70a7ff;--hook:#ffb15d;--storage:#e77fba}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,"Segoe UI",sans-serif}.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid #352e42;background:var(--side);overflow:auto}.brand{padding:0 8px 18px}.brand h1{font-size:20px;margin:0 0 5px}.brand p{margin:0;color:var(--muted);font-size:12px}.search{width:100%;margin-bottom:12px;padding:10px 11px;border:1px solid #3b3348;border-radius:7px;background:#0e0c13;color:var(--text)}.group-label{margin:17px 8px 7px;color:var(--muted);font-size:11px;letter-spacing:.08em}.feature-btn{display:block;width:100%;margin:3px 0;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:var(--text);text-align:left;cursor:pointer}.feature-btn:hover{background:#201b2a}.feature-btn[aria-current=true]{background:#2b2040;color:#cdb4ff;box-shadow:inset 3px 0 var(--accent)}.main{min-width:0;padding:24px 28px 46px}.top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:16px}.top h2{margin:0 0 4px;font-size:22px}.top p{margin:0;color:var(--muted)}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}.graph-wrap{position:relative;min-height:560px;border:1px solid #332c3e;border-radius:12px;background:radial-gradient(circle at 20% 20%,#1d1728 0,#121018 48%,#0f0d14 100%);overflow:auto}.graph{position:relative;width:1100px;min-width:1100px;min-height:560px}.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.edge{fill:none;stroke:var(--line);stroke-width:2}.edge.trunk{stroke:var(--accent);stroke-width:3}.node{position:absolute;transform:translateY(-50%);width:190px;min-height:48px;padding:9px 11px;border:1px solid #443952;border-left:4px solid var(--node-color,var(--accent));border-radius:7px;background:var(--node);color:var(--text);text-align:left;cursor:pointer;box-shadow:0 5px 18px #0005}.node:hover,.node:focus-visible{border-color:var(--node-color);background:#2a2335}.node.root{width:165px;background:#342252;border-color:var(--accent);font-weight:650}.node .type{display:block;color:var(--node-color);font-size:10px;letter-spacing:.07em;text-transform:uppercase}.node .label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.detail{display:grid;grid-template-columns:minmax(220px,.7fr) 1.3fr;gap:18px;margin-top:15px;padding:15px 17px;border-left:3px solid var(--detail-color,var(--accent));background:var(--panel)}.detail h3{margin:0 0 4px;font-size:16px}.detail p{margin:0;color:var(--muted)}.files{display:flex;flex-wrap:wrap;gap:7px}.files a{padding:5px 8px;border:1px solid #443952;border-radius:5px;color:#d8c9f4;text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:12px}.files a:hover{border-color:var(--detail-color);color:var(--text)}.mobile-select{display:none;width:100%;padding:10px;background:var(--panel);border:1px solid #443952;color:var(--text);border-radius:7px}@media(max-width:760px){.app{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid #352e42}.sidebar nav,.group-label{display:none}.mobile-select{display:block}.main{padding:18px 12px}.top{display:block}.legend{margin-top:10px}.detail{grid-template-columns:1fr}}
-</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><h1>BCTP 架構與健壯性</h1><p>2026-09-25 · 10 個功能分支 · 重構後架構</p></div><input id="search" class="search" type="search" placeholder="搜尋功能…" aria-label="搜尋功能"><select id="mobile-select" class="mobile-select" aria-label="選擇功能"></select><nav id="feature-list" aria-label="功能列表"></nav></aside><main class="main"><div class="top"><div><h2 id="title"></h2><p id="subtitle"></p></div><div class="legend"><span><i style="--c:var(--ui)"></i>UI</span><span><i style="--c:var(--controller)"></i>Controller</span><span><i style="--c:var(--core)"></i>Core</span><span><i style="--c:var(--hook)"></i>Hook</span><span><i style="--c:var(--storage)"></i>Storage</span><span><i style="--c:#ffd36b"></i>Audit</span></div></div><p style="color:var(--muted)">線條表示功能與檔案的關聯，非完整 import 或執行順序圖。<a style="color:#cdb4ff" href="architecture-review.md">閱讀完整檢視報告</a></p><section class="graph-wrap" aria-label="功能依賴束狀圖"><div id="graph" class="graph"><svg id="edges" class="edges" aria-hidden="true"></svg></div></section><section id="detail" class="detail" aria-live="polite"></section></main></div>
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><h1>BCTP 架構與健壯性</h1><p>2026-12-10 · 11 個功能分支 · 目前架構</p></div><input id="search" class="search" type="search" placeholder="搜尋功能…" aria-label="搜尋功能"><select id="mobile-select" class="mobile-select" aria-label="選擇功能"></select><nav id="feature-list" aria-label="功能列表"></nav></aside><main class="main"><div class="top"><div><h2 id="title"></h2><p id="subtitle"></p></div><div class="legend"><span><i style="--c:var(--ui)"></i>UI</span><span><i style="--c:var(--controller)"></i>Controller</span><span><i style="--c:var(--core)"></i>Core</span><span><i style="--c:var(--hook)"></i>Hook</span><span><i style="--c:var(--storage)"></i>Storage</span><span><i style="--c:#ffd36b"></i>Audit</span></div></div><p style="color:var(--muted)">線條表示功能與檔案的關聯，非完整 import 或執行順序圖。<a style="color:#cdb4ff" href="architecture-review.md">閱讀完整檢視報告</a></p><section class="graph-wrap" aria-label="功能依賴束狀圖"><div id="graph" class="graph"><svg id="edges" class="edges" aria-hidden="true"></svg></div></section><section id="detail" class="detail" aria-live="polite"></section></main></div>
 <script>
 const features=[
   {
@@ -270,6 +270,52 @@ const features=[
     ]
   },
   {
+    "group": "遊戲接口",
+    "id": "modsurfaces",
+    "name": "ECHS／Littlish／GGC／SCE 專屬表面",
+    "desc": "各插件使用專屬字庫與限定畫面：ECHS 設定頁的 fillText/measureText、GGC 自有 canvas 與聊天通知、Littlish 與 GGC 的 DOM 視窗；只在對應插件載入時啟用，精確鍵優先，其次為 {name}/{#n} 模板。",
+    "branches": [
+      [
+        "Hook",
+        "字庫查表與畫面判斷",
+        [
+          "src/mods/modSurfaces.js",
+          "src/mods/preferenceScreen.js"
+        ]
+      ],
+      [
+        "UI",
+        "Canvas 與 DOM adapter",
+        [
+          "src/mods/echsCanvas.js",
+          "src/mods/galia.js",
+          "src/mods/modDom.js",
+          "src/mods/lscgText.js"
+        ]
+      ],
+      [
+        "Storage",
+        "各插件字庫",
+        [
+          "translations/mods/echs/ui.json",
+          "translations/mods/littlish/ui.json",
+          "translations/mods/galia/ui.json",
+          "translations/mods/sce/sce.txt"
+        ]
+      ],
+      [
+        "Audit",
+        "模板、畫面限定與還原測試",
+        [
+          "scripts/modSurfaces.test.js",
+          "scripts/echsCanvas.test.js",
+          "scripts/galia.test.js",
+          "scripts/sce.test.js"
+        ]
+      ]
+    ]
+  },
+  {
     "group": "維護與品質",
     "id": "quality",
     "name": "驗證與發布",
@@ -296,7 +342,9 @@ const features=[
         "Audit",
         "架構連結與執行期可達性",
         [
-          "scripts/architecture.test.js"
+          "scripts/architecture.test.js",
+          "scripts/bc-compat.test.js",
+          "scripts/script-purity.test.js"
         ]
       ]
     ]

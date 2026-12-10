@@ -6,10 +6,11 @@ import { repoRoot } from "./lib/upstream.js";
 const repository = "https://github.com/awdrrawd/Bondage-College-Mirror.git";
 const branch = "bcplus";
 const directory = path.join(repoRoot, ".upstream/bcplus");
-const git = args => execFileSync("git", ["-C", directory, ...args], { encoding: "utf8", timeout: 300000 });
+// core.symlinks=false：上游若含符號連結，只會落地成純文字檔，後續讀檔不會跟隨到倉庫之外。
+const git = args => execFileSync("git", ["-c", "core.symlinks=false", "-C", directory, ...args], { encoding: "utf8", timeout: 300000 });
 if (!fs.existsSync(directory)) {
     fs.mkdirSync(path.dirname(directory), { recursive: true });
-    execFileSync("git", ["clone", "--depth=1", "--single-branch", "--branch", branch, repository, directory], { stdio: "inherit", timeout: 300000 });
+    execFileSync("git", ["clone", "--depth=1", "--single-branch", "--no-recurse-submodules", "--config", "core.symlinks=false", "--branch", branch, repository, directory], { stdio: "inherit", timeout: 300000 });
 } else {
     if (git(["remote", "get-url", "origin"]).trim() !== repository) throw new Error("Unexpected BC+ origin");
     if (git(["status", "--porcelain"]).trim()) throw new Error("BC+ checkout has local edits; preserve them before fetching");

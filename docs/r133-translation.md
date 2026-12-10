@@ -27,7 +27,7 @@ npm run diff -- --tw
 `diff` 現在檢查實際產生的 CN/TW 字庫，未覆寫的檔案則讀上游官方翻譯，對有對照表的檔案檢查識別鍵。
 此檢查以 R133 查表規則為基準。
 
-首次檢查尚有 CN/TW 各 115 筆缺譯，補入三個稱號後各 112 筆。
+2026-10 首次檢查時尚有 CN/TW 各 115 筆缺譯，補入三個稱號後各 112 筆（當時的快照，現況以 `npm run diff` 為準）。
 主要在 ActivityDictionary、聊天對話、FriendList，以及部分 Interface、Preference、Crafting 等字串。
 它們是另外的字庫缺口，未在此次相容性修正中全面翻譯。
 

@@ -2,6 +2,26 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 文件校對與低風險安全加固
+
+**文件**：
+
+- `README.md`：修正 `Build & Deploy` 為實際的 workflow 名稱 `CI & Pages`；補齊目錄結構（`translations/ui`、`text-keys.json`、`src/` 與 `scripts/` 現況、`.github/`、`docs/`）；說明 `bc-translation-patch.console.js`；Fetch upstream 排程會更新 `upstream-texts` issue；ECHS「尚未涵蓋」改為與已補的說明頁／私人旁白一致；原本錯置在「授權與致謝」之後的「DOM 補譯」「BCX 指令字典檢查」與重複的「自動化設定」，移回維護指南（B2／D3／G）。修正混入的簡體字（`旧`、`选项`、`房间`）。
+- `docs/automation.md`：移除過時的「22 項測試」「目前只寫在本機，未替你 commit／push」「尚未在 GitHub runner 執行」；補上 `check-generated.js` 與工作流程名稱。
+- `docs/architecture-review.md`、`docs/architecture.html`：測試數（55→141）、字庫大小、日期更新；補上 ECHS／Littlish／GGC／SCE 的專屬表面層；移除「本次」「本輪」等隨時間失真的說法。
+- `docs/try-catch-audit-2026-12-08.md`：已完成而仍留著刪除線的待辦併入「已修」；修正 `BCTP.getMissing()`（實際為 `BCTP.missing()`）、抓不到的行號與重複計數。
+- `CHANGELOG.md`：補上遺失的 GGC 環形選單條目標題、依時間倒序排列、移除已被後續修正取代的「限制」。
+- `docs/bcplus-translation.md`、`docs/r133-translation.md`：修正簡體字、補上 BC+ 0.14.0 紀錄、標明缺譯數為當時快照。
+
+**安全加固（低風險）**：
+
+- `package-lock.json`：`css-what` 8.0.0 → 8.1.0，修正 `npm audit` 的 1 個中度弱點（僅開發依賴，經由 linkedom；執行期與發布內容不受影響）。
+- `.github/workflows/fetch-upstream.yml`：複製上游文本進可下載 artifact 時略過符號連結。
+- `scripts/fetch-upstream.js`、`fetch-bcplus.js`、`fetch-sce.js`：以 `core.symlinks=false` 取得上游，clone 加 `--no-recurse-submodules`。
+- `.gitignore`：加入 `.env*`、`*.pem`、`*.key`。
+
+**驗證**：`npm run check` 通過（141 項測試）；三支抓取腳本已對實際鏡像執行確認可用。未改動任何執行期程式（`src/`）與翻譯內容。
+
 ## 2026-12 收斂過廣的 catch，並統一文件目錄
 
 **問題**：`bc-compat-issue.js` 建立 label 的 `catch` 不分原因全部忽略，權限不足或 `gh` 未登入都被吞掉；`check-bc-compat.js` 解析失敗只留下 script 模式的錯誤。另外文件分散在 `DOCS/` 與 `docs/`，在 Windows／macOS 等不分大小寫的檔案系統上會互相衝突。
@@ -68,6 +88,8 @@
 **限制**（已於「2026-11 SCE 設定頁補譯與撞詞修正」處理，見上方條目）：SCE 的服裝選項、染色圖層與動作文字是未走遊戲原生 CSV 管線的英文字串。
 
 
+## 2026-11 GGC 環形選單與鎖定畫面日期補譯
+
 **問題**：角色身上的 GGC 環形選單（`GAMES`、`MISC`、`OTHERS`…）與手機鎖定畫面的日期仍是英文。環形選單會先把標籤轉成全大寫，再逐字畫在弧線上，畫布層只看得到單一字母；日期由 `Intl.DateTimeFormat("en-GB")` 產生（例如 `Sunday 22 November`），字庫沒有對應鍵。
 
 **修正**：
@@ -79,7 +101,7 @@
 
 **測試**：`scripts/galia.test.js` 新增全年日期翻譯（CN/TW）、環形選單標籤替換、選單物件更換後重新接上與卸載還原。
 
-**限制**：站位選單（`Choose a position or pose.` 與九個站位選項）與互動動作名稱（`Place yourself at...`、`Step away from the group` 等）是 GGC 改寫 BC 對話框按鈕的 label 與狀態列，接線需確認 BC 原始碼中的元素結構，尚未處理。
+**限制**：站位選單與互動動作名稱的按鈕接線已於「2026-11 修正 GGC 動作按鈕完全不翻譯」處理；站位選單狀態列文字（`Choose a position or pose.`）仍需在遊戲內確認。
 
 ## 2026-11 Galia's Gambling Club（GGC）補譯
 
@@ -96,21 +118,7 @@
 
 **不翻譯**：GGC 套用的製作道具名稱與描述、奴隸契約道具內容、除錯預覽與指令、暫存 canvas 上的 `TIC TAC TOE` 標題字、玩家自訂的催眠面罩文字、玩家寫的簡訊與群聊名稱。
 
-**限制**：未新增任何 BC 函式掛鉤；`MainCanvas` 文字只在聊天室畫面、GGC 已載入時查 `galiaRoom` 字庫。GGC 動作按鈕依元素 id 含 `GGCSkirmish` / `GGCSteal` / `GGCGivePhone` 判斷，尚未在實際遊戲內確認 BC 的按鈕 id 格式。尚未在實際連線遊戲內驗證畫面。
-
-## 2026-09 字庫補齊
-
-以本機 `../BCJS/Bondage-College-master/BondageClub` 的 **R131** 原始碼為基準，新增 **1,419 筆**補充字庫資料：
-
-- 道具設定與動作訊息 668 筆、染色圖層 478 筆、染色群組 75 筆、道具名稱 41 筆。
-- 背景 35 筆，其餘連線／共用介面 105 筆，包括衣櫃、外觀變換、重新著色、牽繩斷開原因及線上遊戲訊息。
-- 另沿用官方 CN 補入 17 筆官方 TW 缺譯，涵蓋重新登入、房間管理及幸運輪盤。
-
-其中 42 筆是保留原文的角色／品牌名稱或圖層代碼，不作音譯。簡中新增來源經 OpenCC 及既有覆寫規則輸出繁中。
-
-驗證結果：43 個 CSV 的 CN 缺口為 0；TW 僅剩角色對話中 2 句 Kinky Dungeon 啟動提示，依本次範圍暫不翻譯。未新增單機劇情翻譯。這是上述本機版本的 CSV 覆蓋檢查，不代表未來版本或未經 CSV 的硬編碼字串也已全部翻譯。
-
-`npm test` 檢查字庫與執行期行為：CSV 欄位解析、預設範圍、翻譯標記、簡繁中輸出、初始化失敗清理與重試、DOM 多批排程、資產晚到及語言切換；`npm run build` 重建發布 bundle。尚未進行實際連線遊戲的畫面驗證。
+**限制**：未新增任何 BC 函式掛鉤；`MainCanvas` 文字只在聊天室畫面、GGC 已載入時查 `galiaRoom` 字庫。GGC 動作按鈕原本依元素 id 判斷、實際不會命中，已於「2026-11 修正 GGC 動作按鈕完全不翻譯」改為依 `name` 屬性。尚未在實際連線遊戲內驗證畫面。
 
 ## 2026-11 ECHS 設定頁補譯
 
@@ -146,7 +154,7 @@
 
 | 類別 | 內容 |
 |------|------|
-| 深度分頁 | 重設與「唤起可觸及」提示（含 `{name}` 樣板）、不彈窗回應的三種說明句 |
+| 深度分頁 | 重設與「喚起可觸及」提示（含 `{name}` 樣板）、不彈窗回應的三種說明句 |
 | ECHS 彈窗 | `Asked {who}'s ECHS …` 狀態列、觸發詞列表的 `word hidden` / `a compulsion`、`missed: …`、`Typed. Finish it (…)` |
 | 私人旁白 | 只有自己看得到的 `[...]` 提示（`tellPlayer`，經 `ChatRoomSendLocal`）：恢復、追隨、持鑰人、被迫動作等 |
 | 說明頁 | 分頁名與說明、各段標題、不含口說用語的純說明段落 |
@@ -161,3 +169,17 @@
 **測試**：`scripts/echsCanvas.test.js` 新增 6 項（共 120 項，`npm run check` 全數通過）——子項目翻譯（CN/TW、`fillText` + `measureText`）、**口說用語／指令／觸發詞一律不翻譯**（含 `Missy, ` 前綴，且字庫鍵不得等於口說用語）、樣板的名字與數字、私人旁白、說明頁整段吞行翻譯與引號範例原樣、TW 逐筆生成。
 
 **限制**：說明頁為手動斷行，且部分段落夾有動態值（`getMaxAttempts()` 等）或口說範例，因此只翻能整段對應的純說明；其餘維持英文。`flavor.ts` 的氛圍句庫（隨機旁白）與 `session.ts` 的嘗試結果提示（開頭是動態英文氛圍句）本次未處理。尚未在實際連線遊戲內驗證畫面。
+
+## 2026-09 字庫補齊
+
+以本機 `../BCJS/Bondage-College-master/BondageClub` 的 **R131** 原始碼為基準，新增 **1,419 筆**補充字庫資料：
+
+- 道具設定與動作訊息 668 筆、染色圖層 478 筆、染色群組 75 筆、道具名稱 41 筆。
+- 背景 35 筆，其餘連線／共用介面 105 筆，包括衣櫃、外觀變換、重新著色、牽繩斷開原因及線上遊戲訊息。
+- 另沿用官方 CN 補入 17 筆官方 TW 缺譯，涵蓋重新登入、房間管理及幸運輪盤。
+
+其中 42 筆是保留原文的角色／品牌名稱或圖層代碼，不作音譯。簡中新增來源經 OpenCC 及既有覆寫規則輸出繁中。
+
+驗證結果：43 個 CSV 的 CN 缺口為 0；TW 僅剩角色對話中 2 句 Kinky Dungeon 啟動提示，依本次範圍暫不翻譯。未新增單機劇情翻譯。這是上述本機版本的 CSV 覆蓋檢查，不代表未來版本或未經 CSV 的硬編碼字串也已全部翻譯。
+
+`npm test` 檢查字庫與執行期行為：CSV 欄位解析、預設範圍、翻譯標記、簡繁中輸出、初始化失敗清理與重試、DOM 多批排程、資產晚到及語言切換；`npm run build` 重建發布 bundle。尚未進行實際連線遊戲的畫面驗證。

@@ -42,7 +42,8 @@ jobs:
         run: |
           mkdir -p reports/upstream-texts
           git -C .upstream/repository ls-files -z | while IFS= read -r -d '' file; do
-            if [ -f ".upstream/repository/$file" ]; then
+            # 跳過符號連結：避免上游倉庫以連結指向 runner 上的其他檔案，並被複製進可下載的 artifact。
+            if [ -f ".upstream/repository/$file" ] && [ ! -L ".upstream/repository/$file" ]; then
               mkdir -p "reports/upstream-texts/$(dirname "$file")"
               cp ".upstream/repository/$file" "reports/upstream-texts/$file"
             fi

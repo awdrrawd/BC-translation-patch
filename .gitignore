@@ -6,3 +6,7 @@ src/generated/
 reports/
 *.log
 .DS_Store
+.env
+.env.*
+*.pem
+*.key
