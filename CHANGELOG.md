@@ -2,6 +2,24 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 補齊 R135 上游文本缺漏（upstream-texts #50）
+
+**背景**：每週的 `Fetch upstream texts` 以鏡像 `bondageclub` 分支（`GameVersion = "R135Alpha3"`）比對，回報 CN／TW 各缺 452 筆、分布在 9 個檔案；目前線上遊戲為 R134，需要確認補入不會讓 R134 顯示錯誤。
+
+**判斷**：翻譯字串以「CSV 識別鍵」查表（R133 起），而 `text-keys.json` 保存的是識別鍵對應的英文。R134 與 R135 之間有 12 個識別鍵的英文被改動（蛾翅選項 6 個、筆記型電腦選單 1 個、資訊頁稱謂 5 個，後者新增 `$name`）。若直接把 `text-keys.json` 整份換成 R135，這些鍵在 R134 會套到別的選項或出現多餘的 `$name`。因此：
+
+- `translations/text-keys.json`：以 R135Alpha3 為基礎補入新增的識別鍵（AssetStrings、LayerNames、ColorGroups、ChatRoom 等共 639 個），同時移除上一輪預覽版殘留、R134／R135 皆不存在的 41 個 LayerNames 鍵；**英文有改動的 12 個鍵維持 R134 的英文**，待 R135 正式版後重新執行 `npm run upstream:keys` 即可轉換。
+- `translations/cn-extra/**`：補入 370 筆新譯文（AssetStrings、LayerNames、Female3DCG、ColorGroups、Text_ChatRoom、Text_InformationSheet、Text_Preference、Text_Title、Text_ChatAdmin、Text_Crafting）。資訊頁的 `$name` 版本稱謂沿用官方 R135 CN，目前不會被 R134 使用，只是預先放好。
+- `translations/tw-overrides.txt`：`Gamepad`、`Connectors`、`Connectors Reflection` 的台灣用語。TW 其餘部分仍由 OpenCC 產生。
+
+**結果**：`npm run diff`／`npm run diff -- --tw` 由 452 筆降到各 1 筆（`Dust & Spiral`，即上述蛾翅選項在 R134 與 R135 的差異，等 R135 正式版同步識別鍵後會消失）。`npm run check` 通過（141 項測試）。
+
+**已知限制**：
+
+- 新的 `HatSalletOptionh0`（英文 `In`）會套用既有的 `In → 阴道`，因為字庫以英文為單位，無法逐鍵區分。目前線上版本沒有此選項；R135 發布前需要逐鍵覆寫機制或改用不同的處理。
+- 官方 CN 檔較舊的 `translations/cn/` 種子未重新匯入（`npm run seed`），本次只用 `cn-extra` 補缺。
+- 以上皆未在實際連線遊戲中驗證畫面。
+
 ## 2026-12 文件校對與低風險安全加固
 
 **文件**：

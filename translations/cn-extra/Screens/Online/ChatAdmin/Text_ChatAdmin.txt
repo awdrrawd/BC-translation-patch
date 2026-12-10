@@ -41,3 +41,6 @@ Game
 游戏
 Click anywhere to exit
 (点击任意位置返回)
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Failed to read room code from clipboard
+无法从剪贴板读取房间代码

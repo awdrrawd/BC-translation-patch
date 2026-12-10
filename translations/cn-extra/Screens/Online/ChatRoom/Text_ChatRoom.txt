@@ -206,3 +206,64 @@ Decal
 贴花
 None
 无
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Examine
+查看
+Change clothes
+更换服装
+Clear whisper target
+清除悄悄话对象
+Admin actions
+管理员操作
+Kick
+踢出
+Kick $target?
+踢出$target？
+Ban
+封禁
+Ban $target?
+封禁$target？
+Promote
+晋升为管理员
+Demote
+撤销管理员
+Whitelist
+加入白名单
+Unwhitelist
+移出白名单
+Move
+移动
+Copy message
+复制消息
+Relations
+关系
+Blacklist
+黑名单
+Ghost and ignore
+加入幽灵名单并忽略
+Friend with notification
+加为好友（通知对方）
+Friend without notification
+加为好友（不通知）
+Unfriend
+取消好友
+Character actions
+角色操作
+Add to focus list
+加入关注列表
+Remove from focus list
+移出关注列表
+Hold leash
+牵起牵绳
+Release leash
+松开牵绳
+Help stand
+帮助站起
+Help kneel
+帮助跪下
+Help struggle free
+帮助挣脱
+Stop struggles
+停止挣扎
+Stop from leaving
+阻止离开

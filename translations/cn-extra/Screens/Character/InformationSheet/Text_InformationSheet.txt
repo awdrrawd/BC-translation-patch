@@ -117,3 +117,12 @@ Playful
 贪玩：
 — Can change again in NumberOfDays day(s)
 — NumberOfDays 天后可再次更改
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Also known as
+昵称：
+ABSVAL
+ABSVAL
+Effect ends in $duration
+效果将在$duration后结束
+Failed to copy to clipboard
+复制到剪贴板失败

@@ -229,3 +229,10 @@ Gradients
 渐变
 Diaper
 尿布
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Hands
+手部
+Strings
+提线
+Effects
+特效
