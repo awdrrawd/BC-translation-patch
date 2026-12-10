@@ -1833,6 +1833,90 @@
       "See item layering for more options"
     ],
     [
+      "BodyMarkingsLowerBodyScarsModulebruise",
+      "Bruise"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsModulecanemark",
+      "Cane Marks"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsModulewhipmark1",
+      "Whip Marks 1"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsModulewhipmark2",
+      "Whip Marks 2"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsModulecrotch",
+      "Crotch"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptiona0",
+      "No"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptiona1",
+      "Yes"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptionb0",
+      "No"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptionb1",
+      "Yes"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptionc0",
+      "No"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptionc1",
+      "Yes"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptiond0",
+      "No"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptiond1",
+      "Yes"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptione0",
+      "No"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsOptione1",
+      "Yes"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectBase",
+      "Select Marks"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectbruise",
+      "Apply"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectcanemark",
+      "Apply"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectwhipmark1",
+      "Apply"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectwhipmark2",
+      "Apply"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarsSelectcrotch",
+      "Apply"
+    ],
+    [
       "BodyUpperFlatMediumDefault",
       "Default"
     ],
@@ -2135,6 +2219,14 @@
     [
       "BraSwimsuit1Shiny",
       "Shiny"
+    ],
+    [
+      "StubbleBeardLengthThin",
+      "Thin"
+    ],
+    [
+      "StubbleBeardLengthThick",
+      "Thick"
     ],
     [
       "BunnyMaskTypeEarless",
@@ -8797,6 +8889,110 @@
       "Select Size"
     ],
     [
+      "HairAccessory1MothAntennaSelect",
+      "Choose the Antenna form"
+    ],
+    [
+      "HairAccessory1MothAntennaHeartAntenna",
+      "Heart Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaSidewaysAntenna",
+      "Sideways Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaHeartAntenna3",
+      "Heart Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaBigHeartAntenna",
+      "Big Heart Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaWideFloppyAntenna",
+      "Wide Floppy Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaFloppyAntenna",
+      "Floppy Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingUpwardsAntenna",
+      "Glowing Upwards Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingSidewaysAntenna",
+      "Glowing Sideways Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingHeartAntenna",
+      "Glowing Heart Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingBigHeartAntenna",
+      "Glowing Big Heart Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingFloppyAntenna",
+      " Glowing Floppy Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowingWideFloppyAntenna",
+      "Glowing Wide Floppy Antenna"
+    ],
+    [
+      "HairAccessory1SeasonPinsSelectBase",
+      "Choose the hairpin models."
+    ],
+    [
+      "HairAccessory1SeasonPinsModuleLeft",
+      "Left pin"
+    ],
+    [
+      "HairAccessory1SeasonPinsSelectLeft",
+      "Select the left pin."
+    ],
+    [
+      "HairAccessory1SeasonPinsModuleRight",
+      "Right pin"
+    ],
+    [
+      "HairAccessory1SeasonPinsSelectRight",
+      "Select the right pin."
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionl0",
+      "Spring Flower"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionl1",
+      "Summer Sun"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionl2",
+      "Autumn Leaf"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionl3",
+      "Winter Flake"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionr0",
+      "Spring Flower"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionr1",
+      "Summer Sun"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionr2",
+      "Autumn Leaf"
+    ],
+    [
+      "HairAccessory1SeasonPinsOptionr3",
+      "Winter Flake"
+    ],
+    [
       "HairAccessory2OnihornsModuleLeftHorn",
       "Left Horn"
     ],
@@ -11593,6 +11789,62 @@
       "Right Only"
     ],
     [
+      "HairBackHairBack86Select",
+      "Select Type."
+    ],
+    [
+      "HairBackHairBack86SetBoth",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86SetLeftOnly",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86SetRightOnly",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86Both",
+      "Both"
+    ],
+    [
+      "HairBackHairBack86LeftOnly",
+      "Left Only"
+    ],
+    [
+      "HairBackHairBack86RightOnly",
+      "Right Only"
+    ],
+    [
+      "HairBackHairBack86bSelect",
+      "Select Type."
+    ],
+    [
+      "HairBackHairBack86bSetBoth",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86bSetLeftOnly",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86bSetRightOnly",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairBackHairBack86bBoth",
+      "Both"
+    ],
+    [
+      "HairBackHairBack86bLeftOnly",
+      "Left Only"
+    ],
+    [
+      "HairBackHairBack86bRightOnly",
+      "Right Only"
+    ],
+    [
       "HandAccessoryLeftRingsModuleIndex",
       "Index"
     ],
@@ -13223,6 +13475,86 @@
     [
       "HatFrogHatSelectTongue",
       "Select Tongue"
+    ],
+    [
+      "HatSalletModuleVisorDark",
+      "Visor slit"
+    ],
+    [
+      "HatSalletModuleCrest",
+      "Crest"
+    ],
+    [
+      "HatSalletModuleTopOrnament",
+      "Ornament"
+    ],
+    [
+      "HatSalletModuleBackHair",
+      "Back hair"
+    ],
+    [
+      "HatSalletSelectBase",
+      "Configure the sallet."
+    ],
+    [
+      "HatSalletSelectVisorDark",
+      "Configure the visor slit."
+    ],
+    [
+      "HatSalletSelectCrest",
+      "Select a crest for the sallet."
+    ],
+    [
+      "HatSalletSelectTopOrnament",
+      "Select an ornament for the top of the sallet."
+    ],
+    [
+      "HatSalletSelectBackHair",
+      "Hide or show the back hair behind the sallet."
+    ],
+    [
+      "HatSalletOptionv0",
+      "Clear"
+    ],
+    [
+      "HatSalletOptionv1",
+      "Obscured"
+    ],
+    [
+      "HatSalletOptionc0",
+      "None"
+    ],
+    [
+      "HatSalletOptionc1",
+      "Fleur de Lys"
+    ],
+    [
+      "HatSalletOptionc2",
+      "Bellflower"
+    ],
+    [
+      "HatSalletOptiona0",
+      "None"
+    ],
+    [
+      "HatSalletOptiona1",
+      "Plume"
+    ],
+    [
+      "HatSalletOptiona2",
+      "Spike (short feathers)"
+    ],
+    [
+      "HatSalletOptiona3",
+      "Spike (long feathers)"
+    ],
+    [
+      "HatSalletOptionh0",
+      "In"
+    ],
+    [
+      "HatSalletOptionh1",
+      "Out"
     ],
     [
       "HeadphoneEarPlugsPoseHeavy",
@@ -17869,12 +18201,72 @@
       "Select the laptop style"
     ],
     [
+      "ItemHandheldLaptopSelectBase",
+      "Customize the laptop"
+    ],
+    [
+      "ItemHandheldLaptopSelectCenter",
+      "Select the middle sticker"
+    ],
+    [
+      "ItemHandheldLaptopSelectLowerLeft",
+      "Select the bottom left sticker"
+    ],
+    [
+      "ItemHandheldLaptopSelectLowerRight",
+      "Select the bottom right sticker"
+    ],
+    [
+      "ItemHandheldLaptopSelectState",
+      "Select the laptop state"
+    ],
+    [
+      "ItemHandheldLaptopSelectUpperLeft",
+      "Select the top left sticker"
+    ],
+    [
+      "ItemHandheldLaptopSelectUpperRight",
+      "Select the top right sticker"
+    ],
+    [
       "ItemHandheldLaptopSetOpen",
       "SourceCharacter opens DestinationCharacter AssetName."
     ],
     [
       "ItemHandheldLaptopSetClosed",
       "SourceCharacter closes DestinationCharacter AssetName."
+    ],
+    [
+      "ItemHandheldLaptopModuleCenter",
+      "Middle Sticker"
+    ],
+    [
+      "ItemHandheldLaptopModuleUpperLeft",
+      "Top Left Sticker"
+    ],
+    [
+      "ItemHandheldLaptopModuleUpperRight",
+      "Top Right Sticker"
+    ],
+    [
+      "ItemHandheldLaptopModuleLowerLeft",
+      "Bottom Left Sticker"
+    ],
+    [
+      "ItemHandheldLaptopModuleLowerRight",
+      "Bottom Right Sticker"
+    ],
+    [
+      "ItemHandheldLaptopModuleState",
+      "State"
+    ],
+    [
+      "ItemHandheldLaptopStickerWhiskers",
+      "Whiskers"
+    ],
+    [
+      "ItemHandheldLaptopStickerBallGag",
+      "Ball Gag"
     ],
     [
       "ItemHandheldChocolateModuleType",
@@ -21283,6 +21675,82 @@
     [
       "ItemHoodZipperHoodZippersOpen",
       "Open"
+    ],
+    [
+      "ItemHoodCT50MaskSelectBase",
+      "Configure the gas mask."
+    ],
+    [
+      "ItemHoodCT50MaskModuleVisor",
+      "Visor"
+    ],
+    [
+      "ItemHoodCT50MaskModuleLeftAccessory",
+      "Left attachment"
+    ],
+    [
+      "ItemHoodCT50MaskModuleRightAccessory",
+      "Right attachment"
+    ],
+    [
+      "ItemHoodCT50MaskSelectVisor",
+      "Change the visor's opacity."
+    ],
+    [
+      "ItemHoodCT50MaskSelectLeftAccessory",
+      "Change the left accessory."
+    ],
+    [
+      "ItemHoodCT50MaskSelectRightAccessory",
+      "Change the right accessory."
+    ],
+    [
+      "ItemHoodCT50MaskOptionv0",
+      "Opaque"
+    ],
+    [
+      "ItemHoodCT50MaskOptionv1",
+      "See-through"
+    ],
+    [
+      "ItemHoodCT50MaskOptionl0",
+      "None"
+    ],
+    [
+      "ItemHoodCT50MaskOptionl1",
+      "Filter"
+    ],
+    [
+      "ItemHoodCT50MaskOptionr0",
+      "None"
+    ],
+    [
+      "ItemHoodCT50MaskOptionr1",
+      "Filter"
+    ],
+    [
+      "ItemHoodCT50MaskSetv0",
+      "SourceCharacter switches DestinationCharacter visor out for an opaque one."
+    ],
+    [
+      "ItemHoodCT50MaskSetv1",
+      "SourceCharacter switches DestinationCharacter visor out for a transparent one."
+    ],
+    [
+      "ItemHoodCT50MaskSetl0",
+      "SourceCharacter removes DestinationCharacter left accessory."
+    ],
+    [
+      "ItemHoodCT50MaskSetl1",
+      "SourceCharacter adds a filter to DestinationCharacter left mask port."
+    ],
+    [
+      "ItemHoodCT50MaskSetr0",
+      "SourceCharacter removes DestinationCharacter right accessory."
+    ],
+    [
+      "ItemHoodCT50MaskSetr1",
+      "SourceCharacter adds a filter to DestinationCharacter right mask port."
     ],
     [
       "ItemLegsLeatherDeluxeLegCuffsChained",
@@ -30153,6 +30621,10 @@
       "Select the bondage position"
     ],
     [
+      "SelectStubbleBeardLength",
+      "Select a beard thickness."
+    ],
+    [
       "SelectBunnyMaskStyle",
       "Select a style."
     ],
@@ -31209,6 +31681,50 @@
       "Tail Nine"
     ],
     [
+      "TailStrapsCableTailModuleMirrored",
+      "Position"
+    ],
+    [
+      "TailStrapsCableTailModuleTailTip",
+      "Tip"
+    ],
+    [
+      "TailStrapsCableTailSelectBase",
+      "Configure the cable."
+    ],
+    [
+      "TailStrapsCableTailSelectMirrored",
+      "Select which side to have the tail on."
+    ],
+    [
+      "TailStrapsCableTailSelectTailTip",
+      "Select the cable's end connection."
+    ],
+    [
+      "TailStrapsCableTailOptionm0",
+      "Regular"
+    ],
+    [
+      "TailStrapsCableTailOptionm1",
+      "Mirrored"
+    ],
+    [
+      "TailStrapsCableTailOptiont0",
+      "USB"
+    ],
+    [
+      "TailStrapsCableTailOptiont1",
+      "Ethernet"
+    ],
+    [
+      "TailStrapsCableTailOptiont2",
+      "TRS"
+    ],
+    [
+      "TailStrapsCableTailOptiont3",
+      "Gamepad"
+    ],
+    [
       "TamperLockSetBy",
       "Locked by:"
     ],
@@ -31665,6 +32181,58 @@
       "Hide"
     ],
     [
+      "WingsMothWingsSelectBase",
+      "Change your Wings"
+    ],
+    [
+      "WingsMothWingsModuleWings",
+      "Wings"
+    ],
+    [
+      "WingsMothWingsSelectWings",
+      "Set Wings"
+    ],
+    [
+      "WingsMothWingsModuleEffects",
+      "Effects"
+    ],
+    [
+      "WingsMothWingsSelectEffects",
+      "Set the Effects"
+    ],
+    [
+      "WingsMothWingsOptionb0",
+      "No Effect"
+    ],
+    [
+      "WingsMothWingsOptiona0",
+      "Dust & Spiral"
+    ],
+    [
+      "WingsMothWingsOptiona1",
+      "Ring Wings"
+    ],
+    [
+      "WingsMothWingsOptiona2",
+      "Ray Wings"
+    ],
+    [
+      "WingsMothWingsOptiona3",
+      "Spiral Wings"
+    ],
+    [
+      "WingsMothWingsOptionb1",
+      "Folded Wings"
+    ],
+    [
+      "WingsMothWingsOptionb2",
+      "Dust & Spiral"
+    ],
+    [
+      "WingsMothWingsOptionb3",
+      "MothWings4"
+    ],
+    [
       "ZipBondageZipFeetFull",
       "Full Binding"
     ],
@@ -31975,6 +32543,18 @@
     [
       "GlovesOperaGlovesLong",
       "Long gloves"
+    ],
+    [
+      "GlovesPuppeteerStringsSelect",
+      "Choose the length of the strings:"
+    ],
+    [
+      "GlovesPuppeteerStringsNone",
+      "Short"
+    ],
+    [
+      "GlovesPuppeteerStringsStrings",
+      "Long"
     ],
     [
       "NecklacePearlNecklace1SelectBase",
@@ -32291,6 +32871,42 @@
     [
       "GlassesPincenezOptiona1",
       "Accessory added"
+    ],
+    [
+      "GlassesEyeGlowModuleLeft",
+      "Left side"
+    ],
+    [
+      "GlassesEyeGlowModuleRight",
+      "Right side"
+    ],
+    [
+      "GlassesEyeGlowSelectBase",
+      "Select which eye to change."
+    ],
+    [
+      "GlassesEyeGlowSelectLeft",
+      "Select which glow shape to apply."
+    ],
+    [
+      "GlassesEyeGlowSelectRight",
+      "Select which glow shape to apply."
+    ],
+    [
+      "GlassesEyeGlowOptionl0",
+      "Circle"
+    ],
+    [
+      "GlassesEyeGlowOptionl1",
+      "Star"
+    ],
+    [
+      "GlassesEyeGlowOptionr0",
+      "Circle"
+    ],
+    [
+      "GlassesEyeGlowOptionr1",
+      "Star"
     ],
     [
       "QualityHarnessGagSetBallGag",
@@ -33659,6 +34275,26 @@
     [
       "HairFrontHairFront56bType_2",
       "Type 2"
+    ],
+    [
+      "HairFrontHairFront57Select",
+      "Select Type."
+    ],
+    [
+      "HairFrontHairFront57SetDefault",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairFrontHairFront57SetLigther",
+      "SourceCharacter changes DestinationCharacter hair."
+    ],
+    [
+      "HairFrontHairFront57Default",
+      "Default"
+    ],
+    [
+      "HairFrontHairFront57Lighter",
+      "Lighter"
     ],
     [
       "HairFrontHairFront60Select",
@@ -37041,6 +37677,38 @@
       "SourceCharacter places a cute Chris plushie in DestinationCharacter hands."
     ],
     [
+      "ItemHandheldPlushieOptionVelvetBunnyCabaret23",
+      "Kara"
+    ],
+    [
+      "ItemHandheldPlushieSetVelvetBunnyCabaret23",
+      "SourceCharacter places a cute Kara plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionVelvetBunnyCabaret24",
+      "Robin"
+    ],
+    [
+      "ItemHandheldPlushieSetVelvetBunnyCabaret24",
+      "SourceCharacter places a cute Robin plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionVelvetBunnyCabaret25",
+      "Blake"
+    ],
+    [
+      "ItemHandheldPlushieSetVelvetBunnyCabaret25",
+      "SourceCharacter places a cute Blake plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionVelvetBunnyCabaret26",
+      "Fosco"
+    ],
+    [
+      "ItemHandheldPlushieSetVelvetBunnyCabaret26",
+      "SourceCharacter places a cute Fosco plushie in DestinationCharacter hands."
+    ],
+    [
       "ItemHandheldPlushieModuleSubbycatsPlace",
       "Subbycat's Place"
     ],
@@ -37473,6 +38141,242 @@
       "SourceCharacter places a cute Felix plushie in DestinationCharacter hands."
     ],
     [
+      "ItemHandheldPlushieOptionFoxDen4",
+      "Lilith"
+    ],
+    [
+      "ItemHandheldPlushieSetFoxDen4",
+      "SourceCharacter places a cute Lilith plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModuleLMF",
+      "LMF"
+    ],
+    [
+      "ItemHandheldPlushieSelectLMF",
+      "LMF"
+    ],
+    [
+      "ItemHandheldPlushieLMFSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF1",
+      "Shari"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF1",
+      "SourceCharacter places a cute Shari plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF2",
+      "Tina"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF2",
+      "SourceCharacter places a cute Tina plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF3",
+      "Becky"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF3",
+      "SourceCharacter places a cute Becky plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF4",
+      "Erica"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF4",
+      "SourceCharacter places a cute Erica plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF5",
+      "Seb"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF5",
+      "SourceCharacter places a cute Seb plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF6",
+      "Rose"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF6",
+      "SourceCharacter places a cute Rose plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF7",
+      "Liri"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF7",
+      "SourceCharacter places a cute Liri plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF8",
+      "Alicia"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF8",
+      "SourceCharacter places a cute Alicia plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF9",
+      "Andrea"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF9",
+      "SourceCharacter places a cute Andrea plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF10",
+      "John"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF10",
+      "SourceCharacter places a cute Andrea plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionLMF11",
+      "Wendle"
+    ],
+    [
+      "ItemHandheldPlushieSetLMF11",
+      "SourceCharacter places a cute Wendle plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModuleACF",
+      "ACF"
+    ],
+    [
+      "ItemHandheldPlushieSelectACF",
+      "ACF"
+    ],
+    [
+      "ItemHandheldPlushieACFSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionACF0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetACF0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionACF1",
+      "Amelia"
+    ],
+    [
+      "ItemHandheldPlushieSetACF1",
+      "SourceCharacter places a cute Amelia plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionACF2",
+      "Fel"
+    ],
+    [
+      "ItemHandheldPlushieSetACF2",
+      "SourceCharacter places a cute Fel plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModuleVagabond",
+      "Vagabond"
+    ],
+    [
+      "ItemHandheldPlushieSelectVagabond",
+      "Vagabond"
+    ],
+    [
+      "ItemHandheldPlushieVagabondSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionVagabond0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetVagabond0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionVagabond1",
+      "Rose"
+    ],
+    [
+      "ItemHandheldPlushieSetVagabond1",
+      "SourceCharacter places a cute Rose plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModuleSnep",
+      "Snep"
+    ],
+    [
+      "ItemHandheldPlushieSelectSnep",
+      "Snep"
+    ],
+    [
+      "ItemHandheldPlushieSnepSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionSnep0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetSnep0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionSnep1",
+      "Haphi"
+    ],
+    [
+      "ItemHandheldPlushieSetSnep1",
+      "SourceCharacter places a cute Haphi plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModuleDataRoom",
+      "Data Room"
+    ],
+    [
+      "ItemHandheldPlushieSelectDataRoom",
+      "Data Room"
+    ],
+    [
+      "ItemHandheldPlushieDataRoomSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionDataRoom0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetDataRoom0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionDataRoom1",
+      "Skye"
+    ],
+    [
+      "ItemHandheldPlushieSetDataRoom1",
+      "SourceCharacter places a cute Skye plushie in DestinationCharacter hands."
+    ],
+    [
       "ItemHandheldPlushieModulePosition",
       "Position"
     ],
@@ -37503,6 +38407,106 @@
     [
       "ItemHandheldPlushieSetPosition2",
       "SourceCharacter sets the plushie down at DestinationCharacter feet."
+    ],
+    [
+      "ItemHandheldPlushieSelectBellflowerConsortium",
+      "Bellflower Consortium:"
+    ],
+    [
+      "ItemHandheldPlushieModuleBellflowerConsortium",
+      "Bellflower Consortium"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium1",
+      "Byrne"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium2",
+      "Byrne (Kitty)"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium3",
+      "Rebeca Shifura"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium4",
+      "Sif"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium5",
+      "Celeste"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium6",
+      "River"
+    ],
+    [
+      "ItemHandheldPlushieOptionBellflowerConsortium7",
+      "Amethyst"
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium1",
+      "SourceCharacter places a cute Byrne plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium2",
+      "SourceCharacter places a cute Byrne Kitty plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium3",
+      "SourceCharacter places a cute Rebeca plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium4",
+      "SourceCharacter places a cute Sif plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium5",
+      "SourceCharacter places a cute Celeste plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium6",
+      "SourceCharacter places a cute River plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieSetBellflowerConsortium7",
+      "SourceCharacter places a cute Amethyst plushie in DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieModulePonyStables",
+      "Pony Stables"
+    ],
+    [
+      "ItemHandheldPlushieSelectPonyStables",
+      "Pony Stables"
+    ],
+    [
+      "ItemHandheldPlushiePonyStablesSelect",
+      "Choose the plushie:"
+    ],
+    [
+      "ItemHandheldPlushieOptionPonyStables0",
+      "None"
+    ],
+    [
+      "ItemHandheldPlushieSetPonyStables0",
+      "SourceCharacter removes a plushie from DestinationCharacter hands."
+    ],
+    [
+      "ItemHandheldPlushieOptionPonyStables1",
+      "Anya"
+    ],
+    [
+      "ItemHandheldPlushieSetPonyStables1",
+      "SourceCharacter places a cute Anya plushie in DestinationCharacter hands."
     ],
     [
       "ItemHandheldCigaretteSelect",
@@ -40121,6 +41125,166 @@
       "SourceCharacter changes the ball to a XL sized one on DestinationCharacter gag."
     ],
     [
+      "ItemMouthHeartRingGagSelect",
+      "Choose the tighness:"
+    ],
+    [
+      "ItemMouthHeartRingGagLoose",
+      "Loose"
+    ],
+    [
+      "ItemMouthHeartRingGagSetLoose",
+      "SourceCharacter loosens DestinationCharacter gag."
+    ],
+    [
+      "ItemMouthHeartRingGagTight",
+      "Tight"
+    ],
+    [
+      "ItemMouthHeartRingGagSetTight",
+      "SourceCharacter tightens DestinationCharacter gag."
+    ],
+    [
+      "ItemMouthHeartGagSelect",
+      "Select the type of gag"
+    ],
+    [
+      "ItemMouthHeartGagShiny",
+      "Shiny"
+    ],
+    [
+      "ItemMouthHeartGagSetShiny",
+      "SourceCharacter uses a shiny AssetName on DestinationCharacter mouth."
+    ],
+    [
+      "ItemMouthHeartGagMatt",
+      "Matt"
+    ],
+    [
+      "ItemMouthHeartGagSetMatt",
+      "SourceCharacter uses a matt AssetName on DestinationCharacter mouth."
+    ],
+    [
+      "ItemMouthHeartGagTightShiny",
+      "Tight Shiny"
+    ],
+    [
+      "ItemMouthHeartGagSetTightShiny",
+      "SourceCharacter uses a tight shiny AssetName on DestinationCharacter mouth."
+    ],
+    [
+      "ItemMouthHeartGagTightMatt",
+      "Tight Matt"
+    ],
+    [
+      "ItemMouthHeartGagSetTightMatt",
+      "SourceCharacter uses a tight matt AssetName on DestinationCharacter mouth."
+    ],
+    [
+      "ItemMouthButterflyGagSelect",
+      "Choose the filling"
+    ],
+    [
+      "ItemMouthButterflyGagEmpty",
+      "Empty"
+    ],
+    [
+      "ItemMouthButterflyGagSmallBall",
+      "Small Ball"
+    ],
+    [
+      "ItemMouthButterflyGagMediumBall",
+      "Medium Ball"
+    ],
+    [
+      "ItemMouthButterflyGagLargeBall",
+      "Large Ball"
+    ],
+    [
+      "ItemMouthButterflyGagDildo",
+      "Dildo"
+    ],
+    [
+      "ItemMouthButterflyGagSetEmptyToSmallBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from emptiness to a small ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetEmptyToMediumBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from emptiness to a medium ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetEmptyToLargeBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from emptiness to a large ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetEmptyToDildo",
+      "SourceCharacter inflates DestinationCharacter AssetName from emptiness to a dildo."
+    ],
+    [
+      "ItemMouthButterflyGagSetSmallBallToEmpty",
+      "SourceCharacter deflates DestinationCharacter AssetName from a small ball to emptiness."
+    ],
+    [
+      "ItemMouthButterflyGagSetSmallBallToMediumBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from a small ball to a medium ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetSmallBallToLargeBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from a small ball to a large ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetSmallBallToDildo",
+      "SourceCharacter inflates DestinationCharacter AssetName from a small ball to a dildo."
+    ],
+    [
+      "ItemMouthButterflyGagSetMediumBallToEmpty",
+      "SourceCharacter deflates DestinationCharacter AssetName from a medium ball to emptiness."
+    ],
+    [
+      "ItemMouthButterflyGagSetMediumBallToSmallBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a medium ball to a small ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetMediumBallToLargeBall",
+      "SourceCharacter inflates DestinationCharacter AssetName from a medium ball to a large ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetMediumBallToDildo",
+      "SourceCharacter inflates DestinationCharacter AssetName from a medium ball to a dildo."
+    ],
+    [
+      "ItemMouthButterflyGagSetLargeBallToEmpty",
+      "SourceCharacter deflates DestinationCharacter AssetName from a large ball to emptiness."
+    ],
+    [
+      "ItemMouthButterflyGagSetLargeBallToSmallBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a large ball to a small ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetLargeBallToMediumBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a large ball to a medium ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetLargeBallToDildo",
+      "SourceCharacter inflates DestinationCharacter AssetName from a large ball to a dildo."
+    ],
+    [
+      "ItemMouthButterflyGagSetDildoToEmpty",
+      "SourceCharacter deflates DestinationCharacter AssetName from a dildo to emptiness."
+    ],
+    [
+      "ItemMouthButterflyGagSetDildoToSmallBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a dildo to a small ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetDildoToMediumBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a dildo to a medium ball."
+    ],
+    [
+      "ItemMouthButterflyGagSetDildoToLargeBall",
+      "SourceCharacter deflates DestinationCharacter AssetName from a dildo to a large ball."
+    ],
+    [
       "ItemNoseExpandingNoseHookA",
       "Single"
     ],
@@ -40527,6 +41691,74 @@
     [
       "ItemNipplesPiercingsPiercingNameBadgeSetLeftNipple",
       "SourceCharacter puts the AssetName on DestinationCharacter left nipple."
+    ],
+    [
+      "BraceletRavenArmOrnamentsSelectBase",
+      "Raven arm ornaments:"
+    ],
+    [
+      "BraceletRavenArmOrnamentsModuleLeftGlove",
+      "Left glove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsSelectLeftGlove",
+      "Left glove:"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionl0",
+      "Wear"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionl1",
+      "Remove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsModuleLeftArm",
+      "Left upper arm"
+    ],
+    [
+      "BraceletRavenArmOrnamentsSelectLeftArm",
+      "Left upper arm:"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptiona0",
+      "Wear"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptiona1",
+      "Remove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsModuleRightGlove",
+      "Right glove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsSelectRightGlove",
+      "Right glove:"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionr0",
+      "Wear"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionr1",
+      "Remove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsModuleRightArm",
+      "Right upper arm"
+    ],
+    [
+      "BraceletRavenArmOrnamentsSelectRightArm",
+      "Right upper arm:"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionb0",
+      "Wear"
+    ],
+    [
+      "BraceletRavenArmOrnamentsOptionb1",
+      "Remove"
     ]
   ],
   "Assets/ColorGroups": [
@@ -40771,6 +42003,14 @@
       "Shadow"
     ],
     [
+      "GlovesPuppeteerStringsHands",
+      "Hands"
+    ],
+    [
+      "GlovesPuppeteerStringsStrings",
+      "Strings"
+    ],
+    [
       "HairAccessory1TongqianHairpinBead",
       "Bead"
     ],
@@ -40781,6 +42021,14 @@
     [
       "HairAccessory1TongqianHairpinChain",
       "Chain"
+    ],
+    [
+      "HairAccessory1SeasonPinsLPin",
+      "Left"
+    ],
+    [
+      "HairAccessory1SeasonPinsRPin",
+      "Right"
     ],
     [
       "ItemArmsArmbinderSuitSuit",
@@ -41327,8 +42575,32 @@
       "Straps"
     ],
     [
+      "ItemMouthHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemMouthHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagReflection",
+      "Reflection"
+    ],
+    [
       "ItemNeckPostureCollarRings",
       "Rings"
+    ],
+    [
+      "ItemNeckHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemNeckHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagReflection",
+      "Reflection"
     ],
     [
       "ItemNipplesTapedVibeEggsEggs",
@@ -41457,6 +42729,10 @@
     [
       "ItemVulvaPiercingsModularVulvaPiercingsFastenings",
       "Fastenings"
+    ],
+    [
+      "ItemVulvaHeartChastityCageReflection",
+      "Reflection"
     ],
     [
       "HairAccessory1AntennaLeft",
@@ -41615,6 +42891,14 @@
       "Claw (Biped)"
     ],
     [
+      "WingsMothWingsReflection",
+      "Reflection"
+    ],
+    [
+      "WingsMothWingsEffects",
+      "Effects"
+    ],
+    [
       "ItemHandheldRattleDetail1",
       "Details"
     ],
@@ -41624,6 +42908,18 @@
     ],
     [
       "ItemHandheldToyHammerReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagReflection",
       "Reflection"
     ],
     [
@@ -41745,6 +43041,26 @@
       "Baby Powder Layer 2"
     ],
     [
+      "BodyMarkingsLowerBodyScarsbruise",
+      "Bruise"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarscanemark",
+      "Cane Marks"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarswhipmark1",
+      "Whip Marks 1"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarswhipmark2",
+      "Whip Marks 2"
+    ],
+    [
+      "BodyMarkingsLowerBodyScarscrotch",
+      "Crotch"
+    ],
+    [
       "BraceletLaceBandsBands",
       "Bands"
     ],
@@ -41767,6 +43083,22 @@
     [
       "BraceletMaidBraceletRightFrill",
       "Right Frill"
+    ],
+    [
+      "BraceletRavenArmOrnamentsLeftArm",
+      "Left upper arm"
+    ],
+    [
+      "BraceletRavenArmOrnamentsLeftGlove",
+      "Left glove"
+    ],
+    [
+      "BraceletRavenArmOrnamentsRightArm",
+      "Right upper arm"
+    ],
+    [
+      "BraceletRavenArmOrnamentsRightGlove",
+      "Right glove"
     ],
     [
       "BraceletSpikeBandsBands",
@@ -41918,7 +43250,7 @@
     ],
     [
       "BraSatinCorsetUpperCenterLine",
-      "Lining  "
+      "Lining"
     ],
     [
       "BraMaidBraBra",
@@ -42298,7 +43630,7 @@
     ],
     [
       "ClothAccessoryWitchShawlLowerHalfShadow",
-      "Lower "
+      "Lower"
     ],
     [
       "ClothAccessoryWitchShawlUpperHalfShadow",
@@ -43861,6 +45193,18 @@
       "Pants Down"
     ],
     [
+      "ClothLowerButtonWaistPleatedSkirtButtons",
+      "Buttons"
+    ],
+    [
+      "ClothLowerButtonWaistPleatedSkirtFabric",
+      "Skirt Fabric"
+    ],
+    [
+      "ClothLowerButtonWaistPleatedSkirtWaistband",
+      "Waistband"
+    ],
+    [
       "ClothLowerCheerleaderSkirtBase",
       "Skirt"
     ],
@@ -44069,6 +45413,22 @@
       "Mermaid detail"
     ],
     [
+      "ClothLowerRavenWrapSkirtBelt",
+      "Belt"
+    ],
+    [
+      "ClothLowerRavenWrapSkirtBeltOrnaments",
+      "Belt Ornaments"
+    ],
+    [
+      "ClothLowerRavenWrapSkirtSeam",
+      "Seam"
+    ],
+    [
+      "ClothLowerRavenWrapSkirtWrap",
+      "Fabric"
+    ],
+    [
       "ClothLowerSkirt2Color",
       "Skirt"
     ],
@@ -44251,6 +45611,14 @@
     [
       "ClothNurseUniformTrim2",
       "Edge Trim"
+    ],
+    [
+      "ClothRavenLeatherTopBase",
+      "Base"
+    ],
+    [
+      "ClothRavenLeatherTopOrnaments",
+      "Ornaments"
     ],
     [
       "ClothRetroGirdleBase",
@@ -44797,6 +46165,14 @@
       "Left lens"
     ],
     [
+      "GlassesEyeGlowBasicL",
+      "Left side"
+    ],
+    [
+      "GlassesEyeGlowBasicR",
+      "Right side"
+    ],
+    [
       "GlovesAnimeGirlGlovesGloves",
       "Gloves"
     ],
@@ -44839,6 +46215,22 @@
     [
       "GlovesWarmGlovesFur",
       "Fur"
+    ],
+    [
+      "GlovesPuppeteerStringsHandLeft",
+      "Left"
+    ],
+    [
+      "GlovesPuppeteerStringsHandRight",
+      "Right"
+    ],
+    [
+      "GlovesPuppeteerStringsStringsLeft",
+      "Left"
+    ],
+    [
+      "GlovesPuppeteerStringsStringsRight",
+      "Right"
     ],
     [
       "HairAccessory1AntennaA1",
@@ -45861,6 +47253,54 @@
       "Button"
     ],
     [
+      "HairAccessory1MothAntennaAntenna",
+      "Antenna"
+    ],
+    [
+      "HairAccessory1MothAntennaAntennaReflection",
+      "Antenna Reflection"
+    ],
+    [
+      "HairAccessory1MothAntennaGlow",
+      "Glow"
+    ],
+    [
+      "HairAccessory1MothAntennaGlowFog",
+      "Glow Fog"
+    ],
+    [
+      "HairAccessory1SeasonPinsFlowerL",
+      "Spring Flower"
+    ],
+    [
+      "HairAccessory1SeasonPinsFlowerR",
+      "Spring Flower"
+    ],
+    [
+      "HairAccessory1SeasonPinsSunL",
+      "Summer Sun"
+    ],
+    [
+      "HairAccessory1SeasonPinsSunR",
+      "Summer Sun"
+    ],
+    [
+      "HairAccessory1SeasonPinsLeafL",
+      "Autumn Leaf"
+    ],
+    [
+      "HairAccessory1SeasonPinsLeafR",
+      "Autumn Leaf"
+    ],
+    [
+      "HairAccessory1SeasonPinsSnowflakeL",
+      "Winter Flake"
+    ],
+    [
+      "HairAccessory1SeasonPinsSnowflakeR",
+      "Winter Flake"
+    ],
+    [
       "HairAccessory2BunnyEars2Inner",
       "Inner"
     ],
@@ -46509,12 +47949,68 @@
       "Right Streak"
     ],
     [
+      "HairBackEmberSweepBase",
+      "Base"
+    ],
+    [
+      "HairBackEmberSweepTips",
+      "Gradient Tips"
+    ],
+    [
+      "HairBackBraidedVikingRealisticBase",
+      "Base"
+    ],
+    [
       "HairBackHairBack85Base",
       "Base"
     ],
     [
       "HairBackHairBack85Clip",
       "Clip"
+    ],
+    [
+      "HairBackHairBack86LeftBraid",
+      "Left Braid"
+    ],
+    [
+      "HairBackHairBack86LeftClip",
+      "Left Clip"
+    ],
+    [
+      "HairBackHairBack86RightBraid",
+      "Right Braid"
+    ],
+    [
+      "HairBackHairBack86RightClip",
+      "Right Clip"
+    ],
+    [
+      "HairBackHairBack86bLeftBraid",
+      "Left Braid"
+    ],
+    [
+      "HairBackHairBack86bLeftClip",
+      "Left Clip"
+    ],
+    [
+      "HairBackHairBack86bRightBraid",
+      "Right Braid"
+    ],
+    [
+      "HairBackHairBack86bRightClip",
+      "Right Clip"
+    ],
+    [
+      "HairFrontEmberSweepBase",
+      "Base"
+    ],
+    [
+      "HairFrontEmberSweepTips",
+      "Gradient Tips"
+    ],
+    [
+      "HairFrontBraidedVikingRealisticBase",
+      "Base"
     ],
     [
       "HairFrontHairFront20Main",
@@ -46897,6 +48393,18 @@
       "Tone2"
     ],
     [
+      "HairFrontHairFront58bMain",
+      "Main"
+    ],
+    [
+      "HairFrontHairFront58bTone1",
+      "Tone1"
+    ],
+    [
+      "HairFrontHairFront58bTone2",
+      "Tone2"
+    ],
+    [
       "HairFrontHairFront60Main",
       "Main"
     ],
@@ -47261,6 +48769,34 @@
       "Tongue Shine"
     ],
     [
+      "HatSalletVisor",
+      "Visor"
+    ],
+    [
+      "HatSalletVisorDark",
+      "Visor darkness"
+    ],
+    [
+      "HatSalletTop",
+      "Top"
+    ],
+    [
+      "HatSalletBottom",
+      "Bottom"
+    ],
+    [
+      "HatSalletCrestFDL",
+      "Crest"
+    ],
+    [
+      "HatSalletPlumeBase",
+      "Top accessory"
+    ],
+    [
+      "HatSalletPlume",
+      "Feathers"
+    ],
+    [
       "HatGatTop",
       "Top"
     ],
@@ -47533,6 +49069,22 @@
       "Strap"
     ],
     [
+      "HatPropellerHatLeft",
+      "Left"
+    ],
+    [
+      "HatPropellerHatRight",
+      "Right"
+    ],
+    [
+      "HatPropellerHatMiddle",
+      "Middle"
+    ],
+    [
+      "HatPropellerHatPropeller",
+      "Propeller"
+    ],
+    [
       "ItemAddonCeilingNeckCuffCuff",
       "Metal cuff"
     ],
@@ -47547,6 +49099,22 @@
     [
       "ItemAddonCoversOuter",
       "Outer"
+    ],
+    [
+      "ItemAddonBedStraps",
+      "Belts"
+    ],
+    [
+      "ItemAddonBedStrapsLock",
+      "Locks"
+    ],
+    [
+      "ItemAddonBedChains",
+      "Chains"
+    ],
+    [
+      "ItemAddonBedChainsLock",
+      "Locks"
     ],
     [
       "ItemArmsArmbinderJacketJacket",
@@ -48501,12 +50069,20 @@
       "Straps"
     ],
     [
+      "ItemBootsLeatherFootMitts1Lock",
+      "Padlocks"
+    ],
+    [
       "ItemBootsLockingBoots1Boots",
       "Boots"
     ],
     [
       "ItemBootsLockingBoots1Straps",
       "Straps"
+    ],
+    [
+      "ItemBootsLockingBoots1Lock",
+      "Padlocks"
     ],
     [
       "ItemBootsMonoHeelBinder",
@@ -48535,6 +50111,10 @@
     [
       "ItemBootsShortPonyBootsU",
       "Horseshoes"
+    ],
+    [
+      "ItemBootsShortPonyBootsLock",
+      "Padlocks"
     ],
     [
       "ItemBootsSlimeOne",
@@ -48625,6 +50205,10 @@
       "Outline"
     ],
     [
+      "ItemBootsStrictPonyBootsLocks",
+      "Padlocks"
+    ],
+    [
       "ItemBootsZipperBBootsBoots",
       "Boots"
     ],
@@ -48642,6 +50226,94 @@
     ],
     [
       "ItemBootsZipperBBootsBLocks",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsPonyBoots",
+      "Boots"
+    ],
+    [
+      "ItemBootsPonyBootsLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsHighThighBoots",
+      "Boots"
+    ],
+    [
+      "ItemBootsHighThighBootsLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsBalletHeels",
+      "Heels"
+    ],
+    [
+      "ItemBootsBalletHeelsLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsBalletHeels1",
+      "Heels"
+    ],
+    [
+      "ItemBootsBalletHeels1Lock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsMetalBallet",
+      "Heels"
+    ],
+    [
+      "ItemBootsMetalBalletLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsBalletWedges",
+      "Heels"
+    ],
+    [
+      "ItemBootsBalletWedgesLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsThighHighLatexHeels",
+      "Heels"
+    ],
+    [
+      "ItemBootsThighHighLatexHeelsLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsLockingHeels",
+      "Heels"
+    ],
+    [
+      "ItemBootsLockingHeelsLock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsLockingHeels2",
+      "Heels"
+    ],
+    [
+      "ItemBootsLockingHeels2Lock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsLockingShoes1",
+      "Heels"
+    ],
+    [
+      "ItemBootsLockingShoes1Lock",
+      "Padlocks"
+    ],
+    [
+      "ItemBootsLockingShoes2",
+      "Heels"
+    ],
+    [
+      "ItemBootsLockingShoes2Lock",
       "Padlocks"
     ],
     [
@@ -48817,6 +50489,10 @@
       "Straps"
     ],
     [
+      "ItemDevicesBondageBenchLock",
+      "Lock"
+    ],
+    [
       "ItemDevicesBoxingBagBack1",
       "Back"
     ],
@@ -48929,6 +50605,66 @@
       "Tint"
     ],
     [
+      "ItemDevicesCageLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesBirdCageFront",
+      "Cage"
+    ],
+    [
+      "ItemDevicesBirdCageLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesLowCage",
+      "Cage"
+    ],
+    [
+      "ItemDevicesLowCageLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesSaddleStand",
+      "Saddle"
+    ],
+    [
+      "ItemDevicesSaddleStandLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesInflatableBodyBag",
+      "Bag"
+    ],
+    [
+      "ItemDevicesInflatableBodyBagLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesTheDisplayFrame",
+      "Display Frame"
+    ],
+    [
+      "ItemDevicesTheDisplayFrameLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesDisplayCase",
+      "Display Case"
+    ],
+    [
+      "ItemDevicesDisplayCaseLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesSmallDisplayCase",
+      "Display Case"
+    ],
+    [
+      "ItemDevicesSmallDisplayCaseLock",
+      "Lock"
+    ],
+    [
       "ItemDevicesCementMainBucket",
       "Bucket"
     ],
@@ -48973,12 +50709,20 @@
       "Lid (open)"
     ],
     [
+      "ItemDevicesCoffinLock",
+      "Locks"
+    ],
+    [
       "ItemDevicesConcealingCloakFront",
       "Cloak"
     ],
     [
       "ItemDevicesConcealingCloakStrap",
       "Straps"
+    ],
+    [
+      "ItemDevicesConcealingCloakLock",
+      "Lock"
     ],
     [
       "ItemDevicesCribFrame",
@@ -49041,6 +50785,42 @@
       "Custom Text"
     ],
     [
+      "ItemDevicesDollBoxLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesWoodenBoxOpenHead",
+      "Box"
+    ],
+    [
+      "ItemDevicesWoodenBoxOpenHeadLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesSmallWoodenBoxOpenHead",
+      "Box"
+    ],
+    [
+      "ItemDevicesSmallWoodenBoxOpenHeadLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesTrolleyMain",
+      "Trolley"
+    ],
+    [
+      "ItemDevicesTrolleyLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesWoodenStocks",
+      "Stocks"
+    ],
+    [
+      "ItemDevicesWoodenStocksLock",
+      "Lock"
+    ],
+    [
       "ItemDevicesFoldingScreenFrame1",
       "Frame"
     ],
@@ -49079,6 +50859,10 @@
     [
       "ItemDevicesFurBlanketWrapBlanket",
       "Blanket"
+    ],
+    [
+      "ItemDevicesFurBlanketWrapLockBelts",
+      "Lock"
     ],
     [
       "ItemDevicesFuturisticCrateBody",
@@ -49237,6 +51021,10 @@
       "Tongue"
     ],
     [
+      "ItemDevicesGlassJarLock",
+      "Lock"
+    ],
+    [
       "ItemDevicesInflatableRestraintBagCanister",
       "Canister"
     ],
@@ -49313,6 +51101,10 @@
       "Tube"
     ],
     [
+      "ItemDevicesInflatableRestraintBagLock",
+      "Locks"
+    ],
+    [
       "ItemDevicesKabeshiriWallCuffsBody",
       "Cuffs"
     ],
@@ -49355,6 +51147,10 @@
     [
       "ItemDevicesKennelPadding",
       "Padding"
+    ],
+    [
+      "ItemDevicesKennelLock",
+      "Lock"
     ],
     [
       "ItemDevicesLatexbeltBedClosedCover",
@@ -49689,10 +51485,6 @@
       "Lock"
     ],
     [
-      "ItemDevicesPersonalCageSuspendedLock",
-      "Lock"
-    ],
-    [
       "ItemDevicesPetBedBed",
       "Bed"
     ],
@@ -49735,6 +51527,14 @@
     [
       "ItemDevicesSeizaisuCushion",
       "Cushion"
+    ],
+    [
+      "ItemDevicesOneBarPrisonBar",
+      "Bar"
+    ],
+    [
+      "ItemDevicesOneBarPrisonLock",
+      "Lock"
     ],
     [
       "ItemDevicesShackledOneBarPrisonBar1",
@@ -49789,6 +51589,10 @@
       "Piston"
     ],
     [
+      "ItemDevicesShackledOneBarPrisonLock",
+      "Locks"
+    ],
+    [
       "ItemDevicesSnowmanButtons",
       "Buttons"
     ],
@@ -49827,6 +51631,10 @@
     [
       "ItemDevicesTransportWoodenBoxWheels",
       "Wheels"
+    ],
+    [
+      "ItemDevicesTransportWoodenBoxLock",
+      "Lock"
     ],
     [
       "ItemDevicesThroneDeco",
@@ -49997,6 +51805,34 @@
       "Text"
     ],
     [
+      "ItemDevicesWoodenBoxLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesSmallWoodenBox",
+      "Box"
+    ],
+    [
+      "ItemDevicesSmallWoodenBoxLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesLockerBack",
+      "Locker"
+    ],
+    [
+      "ItemDevicesLockerLock",
+      "Lock"
+    ],
+    [
+      "ItemDevicesSmallLockerBack",
+      "Locker"
+    ],
+    [
+      "ItemDevicesSmallLockerLock",
+      "Lock"
+    ],
+    [
       "ItemDevicesWoodenHorseFrame",
       "Frame"
     ],
@@ -50043,6 +51879,10 @@
     [
       "ItemDevicesX-CrossPadding",
       "Padding"
+    ],
+    [
+      "ItemDevicesX-CrossLock",
+      "Lock"
     ],
     [
       "ItemDevicesHighchairChair",
@@ -50134,11 +51974,11 @@
     ],
     [
       "ItemDevicesGiftBoxBox",
-      "Box "
+      "Box"
     ],
     [
       "ItemDevicesGiftBoxBoxReflection",
-      "Box Reflection "
+      "Box Reflection"
     ],
     [
       "ItemDevicesGiftBoxRibbon",
@@ -50154,7 +51994,7 @@
     ],
     [
       "ItemDevicesGiftBoxInnerReflection",
-      "Padding Reflection  "
+      "Padding Reflection"
     ],
     [
       "ItemDevicesGiftBoxFrontBox",
@@ -50182,11 +52022,11 @@
     ],
     [
       "ItemDevicesGiftBoxHindBox",
-      "Backside Box "
+      "Backside Box"
     ],
     [
       "ItemDevicesGiftBoxHindBoxReflection",
-      "Backside Box Reflection "
+      "Backside Box Reflection"
     ],
     [
       "ItemDevicesGiftBoxHindRibbon",
@@ -50202,15 +52042,15 @@
     ],
     [
       "ItemDevicesGiftBoxHindInnerReflection",
-      "Backside Padding Reflection  "
+      "Backside Padding Reflection"
     ],
     [
       "ItemDevicesGiftBoxTopBox",
-      "Lid Box "
+      "Lid Box"
     ],
     [
       "ItemDevicesGiftBoxTopBoxReflection",
-      "Lid Box Reflection "
+      "Lid Box Reflection"
     ],
     [
       "ItemDevicesGiftBoxTopRibbon",
@@ -50218,7 +52058,7 @@
     ],
     [
       "ItemDevicesGiftBoxTopRibbonReflection",
-      "Lid Ribbon Reflection "
+      "Lid Ribbon Reflection"
     ],
     [
       "ItemDevicesXFrameFrameBaseFloor",
@@ -50389,47 +52229,7 @@
       "Back Liquid"
     ],
     [
-      "ItemDevicesGiantJarBackLiquid2",
-      "Back Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquid3",
-      "Back Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquid4",
-      "Back Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquid5",
-      "Back Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquid6",
-      "Back Liquid"
-    ],
-    [
       "ItemDevicesGiantJarBackLiquidReflection",
-      "Back Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquidReflection2",
-      "Back Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquidReflection3",
-      "Back Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquidReflection4",
-      "Back Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquidReflection5",
-      "Back Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackLiquidReflection6",
       "Back Liquid Reflection"
     ],
     [
@@ -50437,47 +52237,7 @@
       "Front Liquid"
     ],
     [
-      "ItemDevicesGiantJarFrontLiquid2",
-      "Front Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquid3",
-      "Front Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquid4",
-      "Front Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquid5",
-      "Front Liquid"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquid6",
-      "Front Liquid"
-    ],
-    [
       "ItemDevicesGiantJarFrontLiquidReflection",
-      "Front Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquidReflection2",
-      "Front Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquidReflection3",
-      "Front Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquidReflection4",
-      "Front Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquidReflection5",
-      "Front Liquid Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontLiquidReflection6",
       "Front Liquid Reflection"
     ],
     [
@@ -50485,31 +52245,7 @@
       "Back Bubbles"
     ],
     [
-      "ItemDevicesGiantJarBackBubbles2",
-      "Back Bubbles"
-    ],
-    [
-      "ItemDevicesGiantJarBackBubbles3",
-      "Back Bubbles"
-    ],
-    [
-      "ItemDevicesGiantJarBackBubbles4",
-      "Back Bubbles"
-    ],
-    [
       "ItemDevicesGiantJarBackBubblesReflection",
-      "Back Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackBubblesReflection2",
-      "Back Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackBubblesReflection3",
-      "Back Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarBackBubblesReflection4",
       "Back Bubbles Reflection"
     ],
     [
@@ -50517,31 +52253,7 @@
       "Front Bubbles"
     ],
     [
-      "ItemDevicesGiantJarFrontBubbles2",
-      "Front Bubbles"
-    ],
-    [
-      "ItemDevicesGiantJarFrontBubbles3",
-      "Front Bubbles"
-    ],
-    [
-      "ItemDevicesGiantJarFrontBubbles4",
-      "Front Bubbles"
-    ],
-    [
       "ItemDevicesGiantJarFrontBubblesReflection",
-      "Front Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontBubblesReflection2",
-      "Front Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontBubblesReflection3",
-      "Front Bubbles Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarFrontBubblesReflection4",
       "Front Bubbles Reflection"
     ],
     [
@@ -50549,31 +52261,7 @@
       "Label 1"
     ],
     [
-      "ItemDevicesGiantJarLabel12",
-      "Label 1"
-    ],
-    [
-      "ItemDevicesGiantJarLabel13",
-      "Label 1"
-    ],
-    [
-      "ItemDevicesGiantJarLabel14",
-      "Label 1"
-    ],
-    [
       "ItemDevicesGiantJarLabelReflection",
-      "Label Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarLabelReflection2",
-      "Label Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarLabelReflection3",
-      "Label Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarLabelReflection4",
       "Label Reflection"
     ],
     [
@@ -50581,15 +52269,7 @@
       "Label 2"
     ],
     [
-      "ItemDevicesGiantJarLabel22",
-      "Label 2"
-    ],
-    [
       "ItemDevicesGiantJarExtraLabelReflection",
-      "Extra Label Reflection"
-    ],
-    [
-      "ItemDevicesGiantJarExtraLabelReflection2",
       "Extra Label Reflection"
     ],
     [
@@ -51157,6 +52837,26 @@
       "Main"
     ],
     [
+      "ItemHandheldLaptopSticker1",
+      "Middle Sticker"
+    ],
+    [
+      "ItemHandheldLaptopSticker2",
+      "Top Left Sticker"
+    ],
+    [
+      "ItemHandheldLaptopSticker3",
+      "Top Right Sticker"
+    ],
+    [
+      "ItemHandheldLaptopSticker4",
+      "Bottom Left Sticker"
+    ],
+    [
+      "ItemHandheldLaptopSticker5",
+      "Bottom Right Sticker"
+    ],
+    [
       "ItemHandheldMugFluids",
       "Fluids"
     ],
@@ -51523,6 +53223,114 @@
     [
       "ItemHandheldToyHammerReflection",
       "Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagRing",
+      "Ring"
+    ],
+    [
+      "ItemHandheldHeartRingGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemHandheldHeartRingGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagRings",
+      "Rings"
+    ],
+    [
+      "ItemHandheldHeartRingGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemHandheldHeartRingGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemHandheldHeartRingGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagRing",
+      "Ring"
+    ],
+    [
+      "ItemHandheldHeartGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemHandheldHeartGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagRings",
+      "Rings"
+    ],
+    [
+      "ItemHandheldHeartGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemHandheldHeartGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemHandheldHeartGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagButterfly",
+      "Butterfly"
+    ],
+    [
+      "ItemHandheldButterflyGagButterflyReflection",
+      "Butterfly Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemHandheldButterflyGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagRings",
+      "Rings"
+    ],
+    [
+      "ItemHandheldButterflyGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemHandheldButterflyGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemHandheldButterflyGagStrapReflection",
+      "Strap Reflection"
     ],
     [
       "ItemHandsBalletBootsMittensRight",
@@ -52987,6 +54795,38 @@
     [
       "ItemHoodAccentHoodLock",
       "Lock"
+    ],
+    [
+      "ItemHoodCT50MaskBase",
+      "Base"
+    ],
+    [
+      "ItemHoodCT50MaskTop",
+      "Top"
+    ],
+    [
+      "ItemHoodCT50MaskGlassOpaque",
+      "Visor"
+    ],
+    [
+      "ItemHoodCT50MaskGoggles",
+      "Visor Frame"
+    ],
+    [
+      "ItemHoodCT50MaskAttachmentPorts",
+      "Attachment Points"
+    ],
+    [
+      "ItemHoodCT50MaskFront",
+      "Valve Cover"
+    ],
+    [
+      "ItemHoodCT50MaskFilterLeft",
+      "Left Filter"
+    ],
+    [
+      "ItemHoodCT50MaskFilterRight",
+      "Right Filter"
     ],
     [
       "ItemLegsFrogtieMetalCuffsChain",
@@ -54801,6 +56641,154 @@
       "Lock"
     ],
     [
+      "ItemMouthHeartRingGagRing",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartRingGagRing2",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartRingGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagRingReflection2",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemMouthHeartRingGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagRings",
+      "Rings"
+    ],
+    [
+      "ItemMouthHeartRingGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemMouthHeartRingGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemMouthHeartRingGagMouthLips",
+      "Mouth Lips"
+    ],
+    [
+      "ItemMouthHeartRingGagMouthInner",
+      "Mouth Inner"
+    ],
+    [
+      "ItemMouthHeartGagRing",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartGagRing2",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartGagRing3",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartGagRing4",
+      "Ring"
+    ],
+    [
+      "ItemMouthHeartGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemMouthHeartGagRingReflection2",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartGagRingReflection3",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartGagRingReflection4",
+      "Ring Reflection"
+    ],
+    [
+      "ItemMouthHeartGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemMouthHeartGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemMouthHeartGagRings",
+      "Rings"
+    ],
+    [
+      "ItemMouthHeartGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemMouthHeartGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemMouthHeartGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagButterfly",
+      "Butterfly"
+    ],
+    [
+      "ItemMouthButterflyGagButterflyReflection",
+      "Butterfly Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemMouthButterflyGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagRings",
+      "Rings"
+    ],
+    [
+      "ItemMouthButterflyGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemMouthButterflyGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemMouthButterflyGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
       "ItemNeckAccessoriesCollarButterflyMetal",
       "Metal"
     ],
@@ -55351,6 +57339,142 @@
     [
       "ItemNeckRibbonCollarChain",
       "Chain"
+    ],
+    [
+      "ItemNeckRestrictCollarBase",
+      "Base"
+    ],
+    [
+      "ItemNeckRestrictCollarShadow",
+      "Shadow"
+    ],
+    [
+      "ItemNeckRestrictCollarShine",
+      "Shine"
+    ],
+    [
+      "ItemNeckRestrictCollarRing",
+      "Ring"
+    ],
+    [
+      "ItemNeckPaddedChokerBase",
+      "Base"
+    ],
+    [
+      "ItemNeckPaddedChokerBuckle",
+      "Buckle"
+    ],
+    [
+      "ItemNeckPaddedChokerLock",
+      "Lock"
+    ],
+    [
+      "ItemNeckHeartRingGagRing",
+      "Ring"
+    ],
+    [
+      "ItemNeckHeartRingGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemNeckHeartRingGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemNeckHeartRingGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemNeckHeartRingGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemNeckHeartRingGagRings",
+      "Rings"
+    ],
+    [
+      "ItemNeckHeartRingGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemNeckHeartRingGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemNeckHeartRingGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemNeckHeartGagRing",
+      "Ring"
+    ],
+    [
+      "ItemNeckHeartGagRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemNeckHeartGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemNeckHeartGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemNeckHeartGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemNeckHeartGagRings",
+      "Rings"
+    ],
+    [
+      "ItemNeckHeartGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemNeckHeartGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemNeckHeartGagStrapReflection",
+      "Strap Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagButterfly",
+      "Butterfly"
+    ],
+    [
+      "ItemNeckButterflyGagButterflyReflection",
+      "Butterfly Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagReflection",
+      "Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagConnectors",
+      "Connectors"
+    ],
+    [
+      "ItemNeckButterflyGagConnectorsReflection",
+      "Connectors Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagRings",
+      "Rings"
+    ],
+    [
+      "ItemNeckButterflyGagRingsReflection",
+      "Rings Reflection"
+    ],
+    [
+      "ItemNeckButterflyGagStrap",
+      "Strap"
+    ],
+    [
+      "ItemNeckButterflyGagStrapReflection",
+      "Strap Reflection"
     ],
     [
       "ItemNipplesChainClampChain",
@@ -56857,6 +58981,38 @@
       "Strap"
     ],
     [
+      "ItemVulvaHeartChastityCageCage",
+      "Cage"
+    ],
+    [
+      "ItemVulvaHeartChastityCageCageReflection",
+      "Cage Reflection"
+    ],
+    [
+      "ItemVulvaHeartChastityCageReflection",
+      "Reflection"
+    ],
+    [
+      "ItemVulvaHeartChastityCageRing",
+      "Ring"
+    ],
+    [
+      "ItemVulvaHeartChastityCageRingReflection",
+      "Ring Reflection"
+    ],
+    [
+      "ItemVulvaHeartChastityCageLock",
+      "Lock"
+    ],
+    [
+      "ItemVulvaHeartChastityCageLockReflection",
+      "Lock Reflection"
+    ],
+    [
+      "ItemVulvaHeartChastityCagePenis",
+      "Penis"
+    ],
+    [
       "JewelryAnkletAChain",
       "Chain"
     ],
@@ -56955,6 +59111,14 @@
     [
       "HandAccessoryLeftRingsClawsOutline",
       "Claws Outline"
+    ],
+    [
+      "HandAccessoryLeftPuppeteerStringsHands",
+      "Hand"
+    ],
+    [
+      "HandAccessoryLeftPuppeteerStringsStrings",
+      "Strings"
     ],
     [
       "JewelryTriskelionNecklaceCollar",
@@ -57917,6 +60081,14 @@
       "Claws Outline"
     ],
     [
+      "HandAccessoryRightPuppeteerStringsHands",
+      "Hand"
+    ],
+    [
+      "HandAccessoryRightPuppeteerStringsStrings",
+      "Strings"
+    ],
+    [
       "ShoesAnimeGirlBootsBoots",
       "Boots"
     ],
@@ -58143,6 +60315,18 @@
     [
       "ShoesMaryShoesRear",
       "Rear"
+    ],
+    [
+      "ShoesNordicGoddessBootsLeather",
+      "Leather"
+    ],
+    [
+      "ShoesNordicGoddessBootsOrnaments",
+      "Ornaments"
+    ],
+    [
+      "ShoesNordicGoddessBootsTrim",
+      "Trim"
     ],
     [
       "ShoesPeeptoeHeelsBuckle",
@@ -59241,6 +61425,14 @@
       "Tail"
     ],
     [
+      "TailStrapsCableTailCable",
+      "Cable"
+    ],
+    [
+      "TailStrapsCableTailUsbPlug",
+      "Plug"
+    ],
+    [
       "WesternBoots",
       "Shoes"
     ],
@@ -59439,6 +61631,58 @@
     [
       "WingsSeraphWingsWingTip6",
       "Wing Tip6"
+    ],
+    [
+      "WingsMothWingsWings",
+      "Wings"
+    ],
+    [
+      "WingsMothWingsWingsReflection",
+      "Wings Reflection"
+    ],
+    [
+      "WingsMothWingsWingsEdge",
+      "Wings Edge"
+    ],
+    [
+      "WingsMothWingsWingsEdgeReflection",
+      "Wings Edge Reflection"
+    ],
+    [
+      "WingsMothWingsInnerFakeEye",
+      "Inner Fake Eye"
+    ],
+    [
+      "WingsMothWingsInnerFakeEyeReflection",
+      "Inner Fake Eye Reflection"
+    ],
+    [
+      "WingsMothWingsOuterFakeEye",
+      "Outer Fake Eye"
+    ],
+    [
+      "WingsMothWingsOuterFakeEyeReflection",
+      "Outer Fake Eye Reflection"
+    ],
+    [
+      "WingsMothWingsWingsGlow",
+      "Wings Glow"
+    ],
+    [
+      "WingsMothWingsEffectsGlow",
+      "Effects Glow"
+    ],
+    [
+      "WingsMothWingsEffectsGlowFog",
+      "Effects Glow Fog"
+    ],
+    [
+      "WingsMothWingsReflection",
+      "Reflection"
+    ],
+    [
+      "WingsMothWingsEffects",
+      "Effects"
     ]
   ],
   "Backgrounds/Backgrounds": [
@@ -61002,7 +63246,7 @@
     ],
     [
       "Nickname",
-      "Nickname:"
+      "Also known as"
     ],
     [
       "Title",
@@ -61230,7 +63474,11 @@
     ],
     [
       "SkillModifier",
-      "ABSVAL for DURATION"
+      "ABSVAL"
+    ],
+    [
+      "SkillModifierDuration",
+      "Effect ends in $duration"
     ],
     [
       "SkillRatioBondage",
@@ -61391,6 +63639,10 @@
     [
       "MenuOwnersNotes",
       "Owner's Notes"
+    ],
+    [
+      "CopyFailed",
+      "Failed to copy to clipboard"
     ]
   ],
   "Screens/Character/ItemColor/ItemColor": [
@@ -69083,6 +71335,10 @@
       "Display FPS Counter"
     ],
     [
+      "ShowNameInTitle",
+      "Show name in tab title"
+    ],
+    [
       "ShowFullscreenButton",
       "Show fullscreen button"
     ],
@@ -69733,6 +71989,10 @@
     [
       "TitleCorporis",
       "Witch"
+    ],
+    [
+      "TitleAlcoholic",
+      "Alcoholic"
     ]
   ],
   "Screens/Character/Wardrobe/Text_Wardrobe": [
@@ -72517,184 +74777,6 @@
     [
       "ClickContinue",
       "Click here to continue."
-    ]
-  ],
-  "Screens/MiniGame/ClubCardBuilder/Text_ClubCardBuilder": [
-    [
-      "Exit",
-      "Exit the deck builder"
-    ],
-    [
-      "SelectDeck",
-      "Select the deck to modify"
-    ],
-    [
-      "DeckNumber",
-      "Deck #"
-    ],
-    [
-      "RenameDeck",
-      "Rename"
-    ],
-    [
-      "RenameThisDeck",
-      "Enter a new name for this deck"
-    ],
-    [
-      "Clear",
-      "Clear"
-    ],
-    [
-      "Default",
-      "Default"
-    ],
-    [
-      "SelectCards",
-      "Select the cards for"
-    ],
-    [
-      "ClickCard",
-      "Click on a card to zoom it"
-    ],
-    [
-      "UndoChanges",
-      "Undo changes"
-    ],
-    [
-      "SaveChanges",
-      "Save your deck"
-    ],
-    [
-      "NextCards",
-      "Next 30 cards"
-    ],
-    [
-      "PreviousCards",
-      "Previous 30 cards"
-    ],
-    [
-      "ClearHover",
-      "Unselect all cards"
-    ],
-    [
-      "DefaultHover",
-      "Reset to default deck"
-    ],
-    [
-      "GroupAll",
-      "All Cards"
-    ],
-    [
-      "GroupEvent",
-      "Event Cards"
-    ],
-    [
-      "GroupNoGroup",
-      "Ungrouped"
-    ],
-    [
-      "GroupLiability",
-      "Liability"
-    ],
-    [
-      "GroupStaff",
-      "Staff"
-    ],
-    [
-      "GroupPolice",
-      "Police"
-    ],
-    [
-      "GroupCriminal",
-      "Criminal"
-    ],
-    [
-      "GroupFetishist",
-      "Fetishist"
-    ],
-    [
-      "GroupPornActress",
-      "Porn Actress"
-    ],
-    [
-      "GroupMaid",
-      "Maid"
-    ],
-    [
-      "GroupAsylumPatient",
-      "Asylum Patient"
-    ],
-    [
-      "GroupAsylumNurse",
-      "Asylum Nurse"
-    ],
-    [
-      "GroupDominant",
-      "Dominant"
-    ],
-    [
-      "GroupMistress",
-      "Mistress"
-    ],
-    [
-      "GroupABDLBaby",
-      "ABDL Baby"
-    ],
-    [
-      "GroupABDLMommy",
-      "ABDL Mommy"
-    ],
-    [
-      "GroupCollegeStudent",
-      "College Student"
-    ],
-    [
-      "GroupCollegeTeacher",
-      "College Teacher"
-    ],
-    [
-      "GroupShibari",
-      "Shibari"
-    ],
-    [
-      "GroupKnot",
-      "Knot"
-    ],
-    [
-      "GroupPet",
-      "Pet"
-    ],
-    [
-      "GroupOwner",
-      "Owner"
-    ],
-    [
-      "GroupPlayer",
-      "Online Player"
-    ],
-    [
-      "GroupReward",
-      "Reward Cards"
-    ],
-    [
-      "ChangeCardBack",
-      "Change sleeve"
-    ],
-    [
-      "ChangeCardBackGround",
-      "Change card game background"
-    ],
-    [
-      "SaveCardBack",
-      "Save selected sleeve"
-    ],
-    [
-      "NextCardBacks",
-      "Next 30 sleeves"
-    ],
-    [
-      "PreviousCardBacks",
-      "Previous 30 sleeves"
     ]
   ],
   "Screens/MiniGame/ClubCard/Text_ClubCard": [
@@ -75891,6 +77973,184 @@
       "-1 Money/turn at tier 3+. Ally Leaves To Your Streets: Return them to the deck and leave."
     ]
   ],
+  "Screens/MiniGame/ClubCardBuilder/Text_ClubCardBuilder": [
+    [
+      "Exit",
+      "Exit the deck builder"
+    ],
+    [
+      "SelectDeck",
+      "Select the deck to modify"
+    ],
+    [
+      "DeckNumber",
+      "Deck #"
+    ],
+    [
+      "RenameDeck",
+      "Rename"
+    ],
+    [
+      "RenameThisDeck",
+      "Enter a new name for this deck"
+    ],
+    [
+      "Clear",
+      "Clear"
+    ],
+    [
+      "Default",
+      "Default"
+    ],
+    [
+      "SelectCards",
+      "Select the cards for"
+    ],
+    [
+      "ClickCard",
+      "Click on a card to zoom it"
+    ],
+    [
+      "UndoChanges",
+      "Undo changes"
+    ],
+    [
+      "SaveChanges",
+      "Save your deck"
+    ],
+    [
+      "NextCards",
+      "Next 30 cards"
+    ],
+    [
+      "PreviousCards",
+      "Previous 30 cards"
+    ],
+    [
+      "ClearHover",
+      "Unselect all cards"
+    ],
+    [
+      "DefaultHover",
+      "Reset to default deck"
+    ],
+    [
+      "GroupAll",
+      "All Cards"
+    ],
+    [
+      "GroupEvent",
+      "Event Cards"
+    ],
+    [
+      "GroupNoGroup",
+      "Ungrouped"
+    ],
+    [
+      "GroupLiability",
+      "Liability"
+    ],
+    [
+      "GroupStaff",
+      "Staff"
+    ],
+    [
+      "GroupPolice",
+      "Police"
+    ],
+    [
+      "GroupCriminal",
+      "Criminal"
+    ],
+    [
+      "GroupFetishist",
+      "Fetishist"
+    ],
+    [
+      "GroupPornActress",
+      "Porn Actress"
+    ],
+    [
+      "GroupMaid",
+      "Maid"
+    ],
+    [
+      "GroupAsylumPatient",
+      "Asylum Patient"
+    ],
+    [
+      "GroupAsylumNurse",
+      "Asylum Nurse"
+    ],
+    [
+      "GroupDominant",
+      "Dominant"
+    ],
+    [
+      "GroupMistress",
+      "Mistress"
+    ],
+    [
+      "GroupABDLBaby",
+      "ABDL Baby"
+    ],
+    [
+      "GroupABDLMommy",
+      "ABDL Mommy"
+    ],
+    [
+      "GroupCollegeStudent",
+      "College Student"
+    ],
+    [
+      "GroupCollegeTeacher",
+      "College Teacher"
+    ],
+    [
+      "GroupShibari",
+      "Shibari"
+    ],
+    [
+      "GroupKnot",
+      "Knot"
+    ],
+    [
+      "GroupPet",
+      "Pet"
+    ],
+    [
+      "GroupOwner",
+      "Owner"
+    ],
+    [
+      "GroupPlayer",
+      "Online Player"
+    ],
+    [
+      "GroupReward",
+      "Reward Cards"
+    ],
+    [
+      "ChangeCardBack",
+      "Change sleeve"
+    ],
+    [
+      "ChangeCardBackGround",
+      "Change card game background"
+    ],
+    [
+      "SaveCardBack",
+      "Save selected sleeve"
+    ],
+    [
+      "NextCardBacks",
+      "Next 30 sleeves"
+    ],
+    [
+      "PreviousCardBacks",
+      "Previous 30 sleeves"
+    ]
+  ],
   "Screens/MiniGame/DojoStruggle/Text_DojoStruggle": [
     [
       "Intro",
@@ -77271,6 +79531,300 @@
       "Club Card Lounge"
     ]
   ],
+  "Screens/Online/ChatAdmin/Text_ChatAdmin": [
+    [
+      "RoomName",
+      "Room Name"
+    ],
+    [
+      "RoomNamePlaceholder",
+      "The name of the chat room"
+    ],
+    [
+      "RoomLanguage",
+      "Language"
+    ],
+    [
+      "RoomDescription",
+      "Description"
+    ],
+    [
+      "InputDescriptionPlaceholder",
+      "Description of the room"
+    ],
+    [
+      "RoomBanList",
+      "Ban List"
+    ],
+    [
+      "RoomAdminList",
+      "Administrator List"
+    ],
+    [
+      "RoomWhitelist",
+      "Whitelist"
+    ],
+    [
+      "RoomSize",
+      "Size (2-20)"
+    ],
+    [
+      "MemberNumbersFormatPlaceholder",
+      "Member numbers separated by commas (ex: 123, ...)"
+    ],
+    [
+      "QuickaddExplanation",
+      "Use the above buttons to quickadd to the respective lists"
+    ],
+    [
+      "QuickaddAdminHeader",
+      "Quick Add"
+    ],
+    [
+      "QuickaddAdminOwner",
+      "Owner"
+    ],
+    [
+      "QuickaddAdminLovers",
+      "Lovers"
+    ],
+    [
+      "QuickaddWhitelistHeader",
+      "Quick Add"
+    ],
+    [
+      "QuickaddWhitelistOwner",
+      "Owner"
+    ],
+    [
+      "QuickaddWhitelistLovers",
+      "Lovers"
+    ],
+    [
+      "QuickaddWhitelistFriends",
+      "Friends"
+    ],
+    [
+      "QuickaddWhitelistWhitelist",
+      "Whitelist"
+    ],
+    [
+      "QuickaddBanHeader",
+      "Quick Ban"
+    ],
+    [
+      "QuickaddBanBlacklist",
+      "Blacklist"
+    ],
+    [
+      "QuickaddBanGhostlist",
+      "Ghostlist"
+    ],
+    [
+      "AdminOnly",
+      "Room settings can only be updated by administrators"
+    ],
+    [
+      "Background",
+      "Background"
+    ],
+    [
+      "VisibilityModeHeader",
+      "Visibility"
+    ],
+    [
+      "VisibilityModePUBLIC",
+      "Public"
+    ],
+    [
+      "VisibilityModeADMIN_WHITELIST",
+      "Admin + Whitelist"
+    ],
+    [
+      "VisibilityModeADMIN",
+      "Admin"
+    ],
+    [
+      "VisibilityModeUNLISTED",
+      "Unlisted"
+    ],
+    [
+      "AccessModeHeader",
+      "Access"
+    ],
+    [
+      "AccessModePUBLIC",
+      "Public"
+    ],
+    [
+      "AccessModeADMIN_WHITELIST",
+      "Admin + Whitelist"
+    ],
+    [
+      "AccessModeADMIN",
+      "Admin"
+    ],
+    [
+      "UploadTooltip",
+      "Import room code"
+    ],
+    [
+      "UploadPrompt",
+      "Please paste the room code. Importing room codes will overwrite existing settings. Are you sure?"
+    ],
+    [
+      "UploadInvalidCode",
+      "Failed to parse the passed room code (incomplete? invalid? outdated?)"
+    ],
+    [
+      "UploadFailed",
+      "Failed to read room code from clipboard"
+    ],
+    [
+      "UploadSuccess",
+      "Successfully imported room code"
+    ],
+    [
+      "DownloadTooltip",
+      "Export room code"
+    ],
+    [
+      "DownloadFailed",
+      "Failed to copy room code to clipboard"
+    ],
+    [
+      "DownloadSuccess",
+      "Room code copied to clipboard"
+    ],
+    [
+      "Create",
+      "Create"
+    ],
+    [
+      "Save",
+      "Save"
+    ],
+    [
+      "TitleCreate",
+      "Create Room"
+    ],
+    [
+      "TitleEdit",
+      "Room Settings"
+    ],
+    [
+      "Exit",
+      "Exit"
+    ],
+    [
+      "Cancel",
+      "Cancel"
+    ],
+    [
+      "CreatingRoom",
+      "Creating the chat room…"
+    ],
+    [
+      "UpdatingRoom",
+      "Updating the chat room..."
+    ],
+    [
+      "ResponseRoomAlreadyExist",
+      "This room name is already taken"
+    ],
+    [
+      "ResponseAccountError",
+      "Account error, please try to relog"
+    ],
+    [
+      "ResponseInvalidRoomData",
+      "Invalid chat room data detected"
+    ],
+    [
+      "ResponseChatRoomCreated",
+      "Room created, joining it..."
+    ],
+    [
+      "BlockCategory",
+      "Block Categories"
+    ],
+    [
+      "RoomCustomization",
+      "Customization"
+    ],
+    [
+      "ReturnMenu",
+      "Click anywhere to exit"
+    ],
+    [
+      "BackgroundPrevious",
+      "Previous background"
+    ],
+    [
+      "BackgroundNext",
+      "Next background"
+    ],
+    [
+      "MapModeHeader",
+      "Map"
+    ],
+    [
+      "MapNever",
+      "Don't use maps"
+    ],
+    [
+      "MapNeverTooltip",
+      "Never use the map exploration"
+    ],
+    [
+      "MapHybrid",
+      "Allow on and off"
+    ],
+    [
+      "MapHybridTooltip",
+      "Hybrid map, can go on and off"
+    ],
+    [
+      "MapAlways",
+      "Only use maps"
+    ],
+    [
+      "MapAlwaysTooltip",
+      "Only use the map, no regular chat"
+    ],
+    [
+      "GameModeHeader",
+      "Game"
+    ],
+    [
+      "Game",
+      "No Game"
+    ],
+    [
+      "GameClubCard",
+      "Club Card"
+    ],
+    [
+      "GameLARP",
+      "LARP"
+    ],
+    [
+      "GameMagicBattle",
+      "Magic Battle"
+    ],
+    [
+      "GameGGTS",
+      "GGTS"
+    ],
+    [
+      "GamePrison",
+      "Pandora"
+    ],
+    [
+      "LanguageES",
+      "Spanish"
+    ]
+  ],
   "Screens/Online/ChatAdminRoomCustomization/Text_ChatAdminRoomCustomization": [
     [
       "Title",
@@ -77427,296 +79981,6 @@
     [
       "MusicSource",
       "Source"
-    ]
-  ],
-  "Screens/Online/ChatAdmin/Text_ChatAdmin": [
-    [
-      "RoomName",
-      "Room Name"
-    ],
-    [
-      "RoomNamePlaceholder",
-      "The name of the chat room"
-    ],
-    [
-      "RoomLanguage",
-      "Language"
-    ],
-    [
-      "RoomDescription",
-      "Description"
-    ],
-    [
-      "InputDescriptionPlaceholder",
-      "Description of the room"
-    ],
-    [
-      "RoomBanList",
-      "Ban List"
-    ],
-    [
-      "RoomAdminList",
-      "Administrator List"
-    ],
-    [
-      "RoomWhitelist",
-      "Whitelist"
-    ],
-    [
-      "RoomSize",
-      "Size (2-20)"
-    ],
-    [
-      "MemberNumbersFormatPlaceholder",
-      "Member numbers separated by commas (ex: 123, ...)"
-    ],
-    [
-      "QuickaddExplanation",
-      "Use the above buttons to quickadd to the respective lists"
-    ],
-    [
-      "QuickaddAdminHeader",
-      "Quick Add"
-    ],
-    [
-      "QuickaddAdminOwner",
-      "Owner"
-    ],
-    [
-      "QuickaddAdminLovers",
-      "Lovers"
-    ],
-    [
-      "QuickaddWhitelistHeader",
-      "Quick Add"
-    ],
-    [
-      "QuickaddWhitelistOwner",
-      "Owner"
-    ],
-    [
-      "QuickaddWhitelistLovers",
-      "Lovers"
-    ],
-    [
-      "QuickaddWhitelistFriends",
-      "Friends"
-    ],
-    [
-      "QuickaddWhitelistWhitelist",
-      "Whitelist"
-    ],
-    [
-      "QuickaddBanHeader",
-      "Quick Ban"
-    ],
-    [
-      "QuickaddBanBlacklist",
-      "Blacklist"
-    ],
-    [
-      "QuickaddBanGhostlist",
-      "Ghostlist"
-    ],
-    [
-      "AdminOnly",
-      "Room settings can only be updated by administrators"
-    ],
-    [
-      "Background",
-      "Background"
-    ],
-    [
-      "VisibilityModeHeader",
-      "Visibility"
-    ],
-    [
-      "VisibilityModePUBLIC",
-      "Public"
-    ],
-    [
-      "VisibilityModeADMIN_WHITELIST",
-      "Admin + Whitelist"
-    ],
-    [
-      "VisibilityModeADMIN",
-      "Admin"
-    ],
-    [
-      "VisibilityModeUNLISTED",
-      "Unlisted"
-    ],
-    [
-      "AccessModeHeader",
-      "Access"
-    ],
-    [
-      "AccessModePUBLIC",
-      "Public"
-    ],
-    [
-      "AccessModeADMIN_WHITELIST",
-      "Admin + Whitelist"
-    ],
-    [
-      "AccessModeADMIN",
-      "Admin"
-    ],
-    [
-      "UploadTooltip",
-      "Import room code"
-    ],
-    [
-      "UploadPrompt",
-      "Please paste the room code. Importing room codes will overwrite existing settings. Are you sure?"
-    ],
-    [
-      "UploadInvalidCode",
-      "Failed to parse the passed room code (incomplete? invalid? outdated?)"
-    ],
-    [
-      "UploadSuccess",
-      "Successfully imported room code"
-    ],
-    [
-      "DownloadTooltip",
-      "Export room code"
-    ],
-    [
-      "DownloadFailed",
-      "Failed to copy room code to clipboard"
-    ],
-    [
-      "DownloadSuccess",
-      "Room code copied to clipboard"
-    ],
-    [
-      "Create",
-      "Create"
-    ],
-    [
-      "Save",
-      "Save"
-    ],
-    [
-      "TitleCreate",
-      "Create Room"
-    ],
-    [
-      "TitleEdit",
-      "Room Settings"
-    ],
-    [
-      "Exit",
-      "Exit"
-    ],
-    [
-      "Cancel",
-      "Cancel"
-    ],
-    [
-      "CreatingRoom",
-      "Creating the chat room…"
-    ],
-    [
-      "UpdatingRoom",
-      "Updating the chat room..."
-    ],
-    [
-      "ResponseRoomAlreadyExist",
-      "This room name is already taken"
-    ],
-    [
-      "ResponseAccountError",
-      "Account error, please try to relog"
-    ],
-    [
-      "ResponseInvalidRoomData",
-      "Invalid chat room data detected"
-    ],
-    [
-      "ResponseChatRoomCreated",
-      "Room created, joining it..."
-    ],
-    [
-      "BlockCategory",
-      "Block Categories"
-    ],
-    [
-      "RoomCustomization",
-      "Customization"
-    ],
-    [
-      "ReturnMenu",
-      "Click anywhere to exit"
-    ],
-    [
-      "BackgroundPrevious",
-      "Previous background"
-    ],
-    [
-      "BackgroundNext",
-      "Next background"
-    ],
-    [
-      "MapModeHeader",
-      "Map"
-    ],
-    [
-      "MapNever",
-      "Don't use maps"
-    ],
-    [
-      "MapNeverTooltip",
-      "Never use the map exploration"
-    ],
-    [
-      "MapHybrid",
-      "Allow on and off"
-    ],
-    [
-      "MapHybridTooltip",
-      "Hybrid map, can go on and off"
-    ],
-    [
-      "MapAlways",
-      "Only use maps"
-    ],
-    [
-      "MapAlwaysTooltip",
-      "Only use the map, no regular chat"
-    ],
-    [
-      "GameModeHeader",
-      "Game"
-    ],
-    [
-      "Game",
-      "No Game"
-    ],
-    [
-      "GameClubCard",
-      "Club Card"
-    ],
-    [
-      "GameLARP",
-      "LARP"
-    ],
-    [
-      "GameMagicBattle",
-      "Magic Battle"
-    ],
-    [
-      "GameGGTS",
-      "GGTS"
-    ],
-    [
-      "GamePrison",
-      "Pandora"
-    ],
-    [
-      "LanguageES",
-      "Spanish"
     ]
   ],
   "Screens/Online/ChatBlockItem/Text_ChatBlockItem": [
@@ -78589,6 +80853,130 @@
     [
       "ObjectSettingsDecalNone",
       "None"
+    ],
+    [
+      "Examine",
+      "Examine"
+    ],
+    [
+      "ChangeClothes",
+      "Change clothes"
+    ],
+    [
+      "WhisperTarget",
+      "Whisper to"
+    ],
+    [
+      "UnwhisperTarget",
+      "Clear whisper target"
+    ],
+    [
+      "AdminActions",
+      "Admin actions"
+    ],
+    [
+      "Kick",
+      "Kick"
+    ],
+    [
+      "KickConfirm",
+      "Kick $target?"
+    ],
+    [
+      "Ban",
+      "Ban"
+    ],
+    [
+      "BanConfirm",
+      "Ban $target?"
+    ],
+    [
+      "Promote",
+      "Promote"
+    ],
+    [
+      "Demote",
+      "Demote"
+    ],
+    [
+      "Whitelist",
+      "Whitelist"
+    ],
+    [
+      "Unwhitelist",
+      "Unwhitelist"
+    ],
+    [
+      "Move",
+      "Move"
+    ],
+    [
+      "CopyMessage",
+      "Copy message"
+    ],
+    [
+      "Relations",
+      "Relations"
+    ],
+    [
+      "Blacklist",
+      "Blacklist"
+    ],
+    [
+      "Ghost",
+      "Ghost and ignore"
+    ],
+    [
+      "FriendNotification",
+      "Friend with notification"
+    ],
+    [
+      "FriendNoNotification",
+      "Friend without notification"
+    ],
+    [
+      "Unfriend",
+      "Unfriend"
+    ],
+    [
+      "CharacterActions",
+      "Character actions"
+    ],
+    [
+      "AddFocuslist",
+      "Add to focus list"
+    ],
+    [
+      "RemoveFocuslist",
+      "Remove from focus list"
+    ],
+    [
+      "HoldLeash",
+      "Hold leash"
+    ],
+    [
+      "ReleaseLeash",
+      "Release leash"
+    ],
+    [
+      "HelpStand",
+      "Help stand"
+    ],
+    [
+      "HelpKneel",
+      "Help kneel"
+    ],
+    [
+      "HelpStruggle",
+      "Help struggle free"
+    ],
+    [
+      "StopStruggles",
+      "Stop struggles"
+    ],
+    [
+      "StopLeaving",
+      "Stop from leaving"
     ]
   ],
   "Screens/Online/ChatRoom/Text_Commands": [
@@ -79443,228 +81831,6 @@
       "Add"
     ]
   ],
-  "Screens/Online/GameClubCard/Text_GameClubCard": [
-    [
-      "Title",
-      "Online Club Card Configuration"
-    ],
-    [
-      "SelectPlayerSlot",
-      "Your player slot:"
-    ],
-    [
-      "PlayerSlot0",
-      "Not playing"
-    ],
-    [
-      "PlayerSlot1",
-      "First player"
-    ],
-    [
-      "PlayerSlot2",
-      "Second player"
-    ],
-    [
-      "StartCondition",
-      "A room administrator can start the game when two players are selected."
-    ],
-    [
-      "RunningGame",
-      "The Club Card game is running, you cannot change settings."
-    ],
-    [
-      "StartGame",
-      "Start the game"
-    ],
-    [
-      "JoinGame",
-      "Join the game"
-    ],
-    [
-      "CannotJoinDetails",
-      "Cannot join the game, the room administrator isn't in it."
-    ],
-    [
-      "ResetGame",
-      "Reset Game"
-    ],
-    [
-      "IsAnimation",
-      "Club Card Animation"
-    ],
-    [
-      "AutoSpectate",
-      "Auto Spectate"
-    ]
-  ],
-  "Screens/Online/GameLARP/Text_GameLARP": [
-    [
-      "Title",
-      "LARP Battle Team Selection"
-    ],
-    [
-      "SelectClass",
-      "Select your class:"
-    ],
-    [
-      "SelectTeam",
-      "Select your team:"
-    ],
-    [
-      "LevelProgress",
-      "Level (progress %):"
-    ],
-    [
-      "ClassMatron",
-      "Matron"
-    ],
-    [
-      "ClassSeducer",
-      "Seducer"
-    ],
-    [
-      "ClassTrickster",
-      "Trickster"
-    ],
-    [
-      "ClassServant",
-      "Servant"
-    ],
-    [
-      "ClassArtist",
-      "Artist"
-    ],
-    [
-      "ClassProtector",
-      "Protector"
-    ],
-    [
-      "ColorNone",
-      "Not playing"
-    ],
-    [
-      "ColorRed",
-      "Red"
-    ],
-    [
-      "ColorGreen",
-      "Green"
-    ],
-    [
-      "ColorBlue",
-      "Blue"
-    ],
-    [
-      "ColorYellow",
-      "Yellow"
-    ],
-    [
-      "ColorCyan",
-      "Cyan"
-    ],
-    [
-      "ColorPurple",
-      "Purple"
-    ],
-    [
-      "ColorOrange",
-      "Orange"
-    ],
-    [
-      "ColorWhite",
-      "White"
-    ],
-    [
-      "ColorGray",
-      "Gray"
-    ],
-    [
-      "ColorBlack",
-      "Black"
-    ],
-    [
-      "StartCondition",
-      "A room administrator can start the game if two teams or more are selected."
-    ],
-    [
-      "RunningGame",
-      "The LARP game is running, you cannot change your class or team."
-    ],
-    [
-      "StartGame",
-      "Start the game"
-    ],
-    [
-      "TimerDelay20",
-      "20 seconds turns"
-    ],
-    [
-      "TimerDelay60",
-      "60 seconds turns"
-    ]
-  ],
-  "Screens/Online/GameMagicBattle/Text_GameMagicBattle": [
-    [
-      "Title",
-      "Magic Battle Configuration"
-    ],
-    [
-      "StartConditionHouse",
-      "A room administrator can start the battle if two houses or more are represented."
-    ],
-    [
-      "StartConditionFreeForAll",
-      "A room administrator can start the battle if two players or more are present."
-    ],
-    [
-      "RunningGame",
-      "A magic battle is already in progress."
-    ],
-    [
-      "TeamType",
-      "Teaming:"
-    ],
-    [
-      "House",
-      "By houses"
-    ],
-    [
-      "FreeForAll",
-      "Free for all"
-    ],
-    [
-      "StartGame",
-      "Start the battle"
-    ],
-    [
-      "StopGame",
-      "Stop the battle"
-    ],
-    [
-      "PlayTypeNotPlaying",
-      "Not playing"
-    ],
-    [
-      "PlayTypeIndependent",
-      "Playing as Independent"
-    ],
-    [
-      "PlayTypeHouseMaiestas",
-      "Representing House Maiestas"
-    ],
-    [
-      "PlayTypeHouseVincula",
-      "Representing House Vincula"
-    ],
-    [
-      "PlayTypeHouseAmplector",
-      "Representing House Amplector"
-    ],
-    [
-      "PlayTypeHouseCorporis",
-      "Representing House Corporis"
-    ]
-  ],
   "Screens/Online/Game/OnlineGameDictionary": [
     [
       "LARPItemSelect",
@@ -80037,6 +82203,228 @@
     [
       "MagicBattleGameOver",
       "The battle is over!  Enjoy your spoils of war."
+    ]
+  ],
+  "Screens/Online/GameClubCard/Text_GameClubCard": [
+    [
+      "Title",
+      "Online Club Card Configuration"
+    ],
+    [
+      "SelectPlayerSlot",
+      "Your player slot:"
+    ],
+    [
+      "PlayerSlot0",
+      "Not playing"
+    ],
+    [
+      "PlayerSlot1",
+      "First player"
+    ],
+    [
+      "PlayerSlot2",
+      "Second player"
+    ],
+    [
+      "StartCondition",
+      "A room administrator can start the game when two players are selected."
+    ],
+    [
+      "RunningGame",
+      "The Club Card game is running, you cannot change settings."
+    ],
+    [
+      "StartGame",
+      "Start the game"
+    ],
+    [
+      "JoinGame",
+      "Join the game"
+    ],
+    [
+      "CannotJoinDetails",
+      "Cannot join the game, the room administrator isn't in it."
+    ],
+    [
+      "ResetGame",
+      "Reset Game"
+    ],
+    [
+      "IsAnimation",
+      "Club Card Animation"
+    ],
+    [
+      "AutoSpectate",
+      "Auto Spectate"
+    ]
+  ],
+  "Screens/Online/GameLARP/Text_GameLARP": [
+    [
+      "Title",
+      "LARP Battle Team Selection"
+    ],
+    [
+      "SelectClass",
+      "Select your class:"
+    ],
+    [
+      "SelectTeam",
+      "Select your team:"
+    ],
+    [
+      "LevelProgress",
+      "Level (progress %):"
+    ],
+    [
+      "ClassMatron",
+      "Matron"
+    ],
+    [
+      "ClassSeducer",
+      "Seducer"
+    ],
+    [
+      "ClassTrickster",
+      "Trickster"
+    ],
+    [
+      "ClassServant",
+      "Servant"
+    ],
+    [
+      "ClassArtist",
+      "Artist"
+    ],
+    [
+      "ClassProtector",
+      "Protector"
+    ],
+    [
+      "ColorNone",
+      "Not playing"
+    ],
+    [
+      "ColorRed",
+      "Red"
+    ],
+    [
+      "ColorGreen",
+      "Green"
+    ],
+    [
+      "ColorBlue",
+      "Blue"
+    ],
+    [
+      "ColorYellow",
+      "Yellow"
+    ],
+    [
+      "ColorCyan",
+      "Cyan"
+    ],
+    [
+      "ColorPurple",
+      "Purple"
+    ],
+    [
+      "ColorOrange",
+      "Orange"
+    ],
+    [
+      "ColorWhite",
+      "White"
+    ],
+    [
+      "ColorGray",
+      "Gray"
+    ],
+    [
+      "ColorBlack",
+      "Black"
+    ],
+    [
+      "StartCondition",
+      "A room administrator can start the game if two teams or more are selected."
+    ],
+    [
+      "RunningGame",
+      "The LARP game is running, you cannot change your class or team."
+    ],
+    [
+      "StartGame",
+      "Start the game"
+    ],
+    [
+      "TimerDelay20",
+      "20 seconds turns"
+    ],
+    [
+      "TimerDelay60",
+      "60 seconds turns"
+    ]
+  ],
+  "Screens/Online/GameMagicBattle/Text_GameMagicBattle": [
+    [
+      "Title",
+      "Magic Battle Configuration"
+    ],
+    [
+      "StartConditionHouse",
+      "A room administrator can start the battle if two houses or more are represented."
+    ],
+    [
+      "StartConditionFreeForAll",
+      "A room administrator can start the battle if two players or more are present."
+    ],
+    [
+      "RunningGame",
+      "A magic battle is already in progress."
+    ],
+    [
+      "TeamType",
+      "Teaming:"
+    ],
+    [
+      "House",
+      "By houses"
+    ],
+    [
+      "FreeForAll",
+      "Free for all"
+    ],
+    [
+      "StartGame",
+      "Start the battle"
+    ],
+    [
+      "StopGame",
+      "Stop the battle"
+    ],
+    [
+      "PlayTypeNotPlaying",
+      "Not playing"
+    ],
+    [
+      "PlayTypeIndependent",
+      "Playing as Independent"
+    ],
+    [
+      "PlayTypeHouseMaiestas",
+      "Representing House Maiestas"
+    ],
+    [
+      "PlayTypeHouseVincula",
+      "Representing House Vincula"
+    ],
+    [
+      "PlayTypeHouseAmplector",
+      "Representing House Amplector"
+    ],
+    [
+      "PlayTypeHouseCorporis",
+      "Representing House Corporis"
     ]
   ],
   "Screens/Online/NicknameManagement/Text_NicknameManagement": [
@@ -81723,6 +84111,10 @@
     [
       "UploadSuccess",
       "Crafting code successfully parsed"
+    ],
+    [
+      "NoItem",
+      "Nothing equipped"
     ]
   ],
   "Screens/Room/Gambling/Text_Gambling": [
@@ -81733,6 +84125,20 @@
     [
       "SuccessStolen",
       "You have successfully stolen the dice."
+    ]
+  ],
+  "Screens/Room/Infiltration/Text_Infiltration": [
+    [
+      "Exit",
+      "Main Hall"
+    ],
+    [
+      "Profile",
+      "Your Profile"
+    ],
+    [
+      "Perks",
+      "Select your Perks"
     ]
   ],
   "Screens/Room/InfiltrationPerks/Text_InfiltrationPerks": [
@@ -81811,20 +84217,6 @@
     [
       "Detector",
       "Detector: Shows the number of chests left"
-    ]
-  ],
-  "Screens/Room/Infiltration/Text_Infiltration": [
-    [
-      "Exit",
-      "Main Hall"
-    ],
-    [
-      "Profile",
-      "Your Profile"
-    ],
-    [
-      "Perks",
-      "Select your Perks"
     ]
   ],
   "Screens/Room/LARP/Text_LARP": [
@@ -82433,32 +84825,6 @@
       "You try to open the lock, struggling in your bondage. The vibrator distracts you, making you moan loudly and let the mechanism slip shut again.   Click on Escape if you want to try again."
     ]
   ],
-  "Screens/Room/PandoraPrison/Text_PandoraPrison": [
-    [
-      "Sentence",
-      "Sentence: "
-    ],
-    [
-      "Minutes",
-      "minutes"
-    ],
-    [
-      "Leave",
-      "Leave the cell"
-    ],
-    [
-      "Profile",
-      "Character profile"
-    ],
-    [
-      "Kneel",
-      "Kneel / Stand"
-    ],
-    [
-      "EndsIn",
-      "Ends in:"
-    ]
-  ],
   "Screens/Room/Pandora/Text_Pandora": [
     [
       "PathExit",
@@ -82601,6 +84967,32 @@
       "BDSM 4 EVER"
     ]
   ],
+  "Screens/Room/PandoraPrison/Text_PandoraPrison": [
+    [
+      "Sentence",
+      "Sentence: "
+    ],
+    [
+      "Minutes",
+      "minutes"
+    ],
+    [
+      "Leave",
+      "Leave the cell"
+    ],
+    [
+      "Profile",
+      "Character profile"
+    ],
+    [
+      "Kneel",
+      "Kneel / Stand"
+    ],
+    [
+      "EndsIn",
+      "Ends in:"
+    ]
+  ],
   "Screens/Room/Photographic/Text_Photographic": [
     [
       "SelectItemUse",
@@ -82613,6 +85005,120 @@
     [
       "MoreItem",
       "Can I use anything else to you?"
+    ]
+  ],
+  "Screens/Room/Platform/Text_Platform": [
+    [
+      "Exit",
+      "Exit Bondage Brawl"
+    ],
+    [
+      "Save",
+      "Save your progress"
+    ],
+    [
+      "SelectSave",
+      "Select a slot to save your progress"
+    ],
+    [
+      "SaveOn",
+      "Save on slot #"
+    ],
+    [
+      "Character",
+      "Character details"
+    ],
+    [
+      "ChangeCharacter",
+      "Change active character"
+    ],
+    [
+      "AudioToggle",
+      "Turn audio on/off"
+    ],
+    [
+      "GameOver",
+      "Game over.  Use the exit button to try again."
+    ],
+    [
+      "LevelUp",
+      "CharacterName gained a level!"
+    ],
+    [
+      "ButtonGift",
+      "Give her an item"
+    ],
+    [
+      "ButtonOliviaLover1Start",
+      "Start dating Olivia"
+    ],
+    [
+      "ButtonOliviaLover1End",
+      "Break-up with Olivia"
+    ],
+    [
+      "ButtonOliviaDomination1Start",
+      "Dominate Olivia"
+    ],
+    [
+      "ButtonOliviaDomination1End",
+      "Release Olivia"
+    ],
+    [
+      "ButtonOliviaSubmission1Start",
+      "Submit to Olivia"
+    ],
+    [
+      "ButtonOliviaSubmission1End",
+      "Get free from Olivia"
+    ],
+    [
+      "ButtonEdlaranLover1Start",
+      "Start dating Edlaran"
+    ],
+    [
+      "ButtonEdlaranLover1End",
+      "Break-up with Edlaran"
+    ],
+    [
+      "ButtonEdlaranDomination1Start",
+      "Dominate Edlaran"
+    ],
+    [
+      "ButtonEdlaranDomination1End",
+      "Release Edlaran"
+    ],
+    [
+      "ButtonEdlaranSubmission1Start",
+      "Submit to Edlaran"
+    ],
+    [
+      "ButtonEdlaranSubmission1End",
+      "Get free from Edlaran"
+    ],
+    [
+      "ButtonLynLover1Start",
+      "Start dating Lyn"
+    ],
+    [
+      "ButtonLynLover1End",
+      "Break-up with Lyn"
+    ],
+    [
+      "ButtonLynDomination1Start",
+      "Dominate Lyn"
+    ],
+    [
+      "ButtonLynDomination1End",
+      "Release Lyn"
+    ],
+    [
+      "ButtonLynSubmission1Start",
+      "Submit to Lyn"
+    ],
+    [
+      "ButtonLynSubmission1End",
+      "Get free from Lyn"
     ]
   ],
   "Screens/Room/PlatformDialog/Text_PlatformDialog": [
@@ -83127,120 +85633,6 @@
     [
       "PerkDescLyn9",
       "Knives go both ways"
-    ]
-  ],
-  "Screens/Room/Platform/Text_Platform": [
-    [
-      "Exit",
-      "Exit Bondage Brawl"
-    ],
-    [
-      "Save",
-      "Save your progress"
-    ],
-    [
-      "SelectSave",
-      "Select a slot to save your progress"
-    ],
-    [
-      "SaveOn",
-      "Save on slot #"
-    ],
-    [
-      "Character",
-      "Character details"
-    ],
-    [
-      "ChangeCharacter",
-      "Change active character"
-    ],
-    [
-      "AudioToggle",
-      "Turn audio on/off"
-    ],
-    [
-      "GameOver",
-      "Game over.  Use the exit button to try again."
-    ],
-    [
-      "LevelUp",
-      "CharacterName gained a level!"
-    ],
-    [
-      "ButtonGift",
-      "Give her an item"
-    ],
-    [
-      "ButtonOliviaLover1Start",
-      "Start dating Olivia"
-    ],
-    [
-      "ButtonOliviaLover1End",
-      "Break-up with Olivia"
-    ],
-    [
-      "ButtonOliviaDomination1Start",
-      "Dominate Olivia"
-    ],
-    [
-      "ButtonOliviaDomination1End",
-      "Release Olivia"
-    ],
-    [
-      "ButtonOliviaSubmission1Start",
-      "Submit to Olivia"
-    ],
-    [
-      "ButtonOliviaSubmission1End",
-      "Get free from Olivia"
-    ],
-    [
-      "ButtonEdlaranLover1Start",
-      "Start dating Edlaran"
-    ],
-    [
-      "ButtonEdlaranLover1End",
-      "Break-up with Edlaran"
-    ],
-    [
-      "ButtonEdlaranDomination1Start",
-      "Dominate Edlaran"
-    ],
-    [
-      "ButtonEdlaranDomination1End",
-      "Release Edlaran"
-    ],
-    [
-      "ButtonEdlaranSubmission1Start",
-      "Submit to Edlaran"
-    ],
-    [
-      "ButtonEdlaranSubmission1End",
-      "Get free from Edlaran"
-    ],
-    [
-      "ButtonLynLover1Start",
-      "Start dating Lyn"
-    ],
-    [
-      "ButtonLynLover1End",
-      "Break-up with Lyn"
-    ],
-    [
-      "ButtonLynDomination1Start",
-      "Dominate Lyn"
-    ],
-    [
-      "ButtonLynDomination1End",
-      "Release Lyn"
-    ],
-    [
-      "ButtonLynSubmission1Start",
-      "Submit to Lyn"
-    ],
-    [
-      "ButtonLynSubmission1End",
-      "Get free from Lyn"
     ]
   ],
   "Screens/Room/Poker/Akira/Data": [
@@ -105409,6 +107801,80 @@
       "(You have to guard the room.)"
     ]
   ],
+  "Screens/Room/Private/Text_Private": [
+    [
+      "RentalDay",
+      "On rental for a day"
+    ],
+    [
+      "AsylumDay",
+      "At the asylum for a day"
+    ],
+    [
+      "Brainwash3Day",
+      "Being interrogated"
+    ],
+    [
+      "InBed",
+      "Is in your bed"
+    ],
+    [
+      "OrgasmComing",
+      "An orgasm is coming!"
+    ],
+    [
+      "OrgasmResist",
+      "Resist!"
+    ],
+    [
+      "OrgasmTryResist",
+      "Try to resist"
+    ],
+    [
+      "OrgasmSurrender",
+      "Surrender"
+    ],
+    [
+      "OrgasmRecovering",
+      "Recovering from an orgasm..."
+    ],
+    [
+      "Exit",
+      "Return to the main hall"
+    ],
+    [
+      "Kneel",
+      "Kneel / Stand"
+    ],
+    [
+      "Shop",
+      "Private room vendor"
+    ],
+    [
+      "Dress",
+      "Change your clothes"
+    ],
+    [
+      "Wardrobe",
+      "Your wardrobe"
+    ],
+    [
+      "Bed",
+      "Lay on your bed"
+    ],
+    [
+      "Next",
+      "Next four friends"
+    ],
+    [
+      "MainHallBackground",
+      " Select main hall background"
+    ],
+    [
+      "PrivateRoomBackground",
+      " Select private room background"
+    ]
+  ],
   "Screens/Room/PrivateBed/Text_PrivateBed": [
     [
       "Exit",
@@ -105485,78 +107951,42 @@
       "Hello Comrade!  Is there something troubling you?"
     ]
   ],
-  "Screens/Room/Private/Text_Private": [
+  "Screens/Room/Shop/Text_Shop": [
     [
-      "RentalDay",
-      "On rental for a day"
+      "MoreShopping",
+      "Can I interest you in anything else?"
     ],
     [
-      "AsylumDay",
-      "At the asylum for a day"
+      "SelectItemBuy",
+      "Select or search for an item to buy."
     ],
     [
-      "Brainwash3Day",
-      "Being interrogated"
+      "SelectItemSell",
+      "Select the item to sell it for half price."
     ],
     [
-      "InBed",
-      "Is in your bed"
+      "EmptyCategory",
+      "There are no items to sell for this category."
     ],
     [
-      "OrgasmComing",
-      "An orgasm is coming!"
+      "AlreadyOwned",
+      "You already own this item."
     ],
     [
-      "OrgasmResist",
-      "Resist!"
+      "NotEnoughMoney",
+      "You don't have enough money."
     ],
     [
-      "OrgasmTryResist",
-      "Try to resist"
+      "CannotSellKey",
+      "Sorry, I cannot sell you keys."
     ],
     [
-      "OrgasmSurrender",
-      "Surrender"
+      "CannotSellRemote",
+      "Sorry, I cannot sell you remotes."
     ],
     [
-      "OrgasmRecovering",
-      "Recovering from an orgasm..."
-    ],
-    [
-      "Exit",
-      "Return to the main hall"
-    ],
-    [
-      "Kneel",
-      "Kneel / Stand"
-    ],
-    [
-      "Shop",
-      "Private room vendor"
-    ],
-    [
-      "Dress",
-      "Change your clothes"
-    ],
-    [
-      "Wardrobe",
-      "Your wardrobe"
-    ],
-    [
-      "Bed",
-      "Lay on your bed"
-    ],
-    [
-      "Next",
-      "Next four friends"
-    ],
-    [
-      "MainHallBackground",
-      " Select main hall background"
-    ],
-    [
-      "PrivateRoomBackground",
-      " Select private room background"
+      "ThankYou",
+      "Thank you!  Anything else?"
     ]
   ],
   "Screens/Room/Shop2/Text_Shop2": [
@@ -105699,44 +108129,6 @@
     [
       "PoseSelectReset",
       "Reset pose"
-    ]
-  ],
-  "Screens/Room/Shop/Text_Shop": [
-    [
-      "MoreShopping",
-      "Can I interest you in anything else?"
-    ],
-    [
-      "SelectItemBuy",
-      "Select or search for an item to buy."
-    ],
-    [
-      "SelectItemSell",
-      "Select the item to sell it for half price."
-    ],
-    [
-      "EmptyCategory",
-      "There are no items to sell for this category."
-    ],
-    [
-      "AlreadyOwned",
-      "You already own this item."
-    ],
-    [
-      "NotEnoughMoney",
-      "You don't have enough money."
-    ],
-    [
-      "CannotSellKey",
-      "Sorry, I cannot sell you keys."
-    ],
-    [
-      "CannotSellRemote",
-      "Sorry, I cannot sell you remotes."
-    ],
-    [
-      "ThankYou",
-      "Thank you!  Anything else?"
     ]
   ],
   "Screens/Room/Stable/Text_Stable": [

@@ -12,3 +12,10 @@ House Corporis
 科爾波利斯家族
 — Can change again in NumberOfDays day(s)
 — 須等 NumberOfDays 天才能再次更改
+### 2026-12：R135 新增字串中 OpenCC 轉出不符台灣用語者
+Gamepad
+遊戲手把
+Connectors
+連接件
+Connectors Reflection
+連接件反光

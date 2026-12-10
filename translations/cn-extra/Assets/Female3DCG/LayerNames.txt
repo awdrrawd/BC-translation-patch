@@ -1275,3 +1275,138 @@ Tail shine
 尾部高光
 Gradient Front
 前层渐变
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Bruise
+淤青
+Cane Marks
+藤条痕迹
+Whip Marks 1
+鞭痕 1
+Whip Marks 2
+鞭痕 2
+Left upper arm
+左上臂
+Left glove
+左手套
+Right upper arm
+右上臂
+Right glove
+右手套
+Skirt Fabric
+裙子布料
+Belt Ornaments
+皮带装饰
+Seam
+接缝
+Left side
+左侧
+Right side
+右侧
+Antenna
+触角
+Antenna Reflection
+触角反光
+Glow Fog
+发光雾气
+Spring Flower
+春之花
+Summer Sun
+夏之阳
+Autumn Leaf
+秋之叶
+Winter Flake
+冬之雪花
+Gradient Tips
+渐变尖端
+Visor darkness
+护目镜暗度
+Crest
+盔饰
+Top accessory
+顶部配饰
+Feathers
+羽毛
+Propeller
+螺旋桨
+Saddle
+马鞍
+Display Frame
+展示架
+Display Case
+展示柜
+Trolley
+手推车
+Stocks
+木枷
+Locker
+储物柜
+Middle Sticker
+中间贴纸
+Top Left Sticker
+左上贴纸
+Top Right Sticker
+右上贴纸
+Bottom Left Sticker
+左下贴纸
+Bottom Right Sticker
+右下贴纸
+Ring Reflection
+环圈反光
+Connectors
+连接件
+Connectors Reflection
+连接件反光
+Rings Reflection
+环圈反光
+Strap Reflection
+束带反光
+Butterfly
+蝴蝶
+Butterfly Reflection
+蝴蝶反光
+Visor Frame
+护目镜框架
+Attachment Points
+连接点
+Valve Cover
+阀门盖
+Left Filter
+左侧滤罐
+Right Filter
+右侧滤罐
+Mouth Lips
+嘴唇
+Mouth Inner
+口腔内部
+Cage Reflection
+笼子反光
+Lock Reflection
+锁反光
+Hand
+手
+Strings
+提线
+Cable
+线缆
+Wings Reflection
+翅膀反光
+Wings Edge
+翅膀边缘
+Wings Edge Reflection
+翅膀边缘反光
+Inner Fake Eye
+内侧假眼
+Inner Fake Eye Reflection
+内侧假眼反光
+Outer Fake Eye
+外侧假眼
+Outer Fake Eye Reflection
+外侧假眼反光
+Wings Glow
+翅膀发光
+Effects Glow
+特效发光
+Effects Glow Fog
+特效发光雾气
+Effects
+特效

@@ -2768,3 +2768,400 @@ Diagonal Text Labels
 斜向文字标签组
 SourceCharacter adds diagonal text labels to DestinationCharacter AssetName.
 SourceCharacter在DestinationCharacter的AssetName上斜贴了多张文字标签。
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Bruise
+淤青
+Cane Marks
+藤条痕迹
+Whip Marks 1
+鞭痕 1
+Whip Marks 2
+鞭痕 2
+Crotch
+胯部
+Select Marks
+选择痕迹
+Choose the Antenna form
+选择触角形状
+Heart Antenna
+爱心触角
+Sideways Antenna
+侧向触角
+Big Heart Antenna
+大爱心触角
+Wide Floppy Antenna
+宽垂触角
+Floppy Antenna
+下垂触角
+Glowing Upwards Antenna
+发光向上触角
+Glowing Sideways Antenna
+发光侧向触角
+Glowing Heart Antenna
+发光爱心触角
+Glowing Big Heart Antenna
+发光大爱心触角
+Glowing Floppy Antenna
+发光下垂触角
+Glowing Wide Floppy Antenna
+发光宽垂触角
+Choose the hairpin models.
+选择发夹款式。
+Left pin
+左发夹
+Select the left pin.
+选择左发夹。
+Right pin
+右发夹
+Select the right pin.
+选择右发夹。
+Spring Flower
+春之花
+Summer Sun
+夏之阳
+Autumn Leaf
+秋之叶
+Winter Flake
+冬之雪花
+Visor slit
+面甲缝隙
+Crest
+盔饰
+Ornament
+装饰
+Back hair
+后发
+Configure the sallet.
+配置萨雷特盔。
+Configure the visor slit.
+配置面甲缝隙。
+Select a crest for the sallet.
+为萨雷特盔选择盔饰。
+Select an ornament for the top of the sallet.
+为萨雷特盔顶部选择装饰。
+Hide or show the back hair behind the sallet.
+隐藏或显示萨雷特盔后方的头发。
+Clear
+通透
+Obscured
+遮蔽
+Fleur de Lys
+百合花饰
+Spike (short feathers)
+尖刺（短羽毛）
+Spike (long feathers)
+尖刺（长羽毛）
+Out
+露出
+Customize the laptop
+自定义笔记本电脑
+Select the middle sticker
+选择中间贴纸
+Select the bottom left sticker
+选择左下贴纸
+Select the bottom right sticker
+选择右下贴纸
+Select the laptop state
+选择笔记本电脑状态
+Select the top left sticker
+选择左上贴纸
+Select the top right sticker
+选择右上贴纸
+Middle Sticker
+中间贴纸
+Top Left Sticker
+左上贴纸
+Top Right Sticker
+右上贴纸
+Bottom Left Sticker
+左下贴纸
+Bottom Right Sticker
+右下贴纸
+State
+状态
+Configure the gas mask.
+配置防毒面具。
+Left attachment
+左侧配件
+Right attachment
+右侧配件
+Change the visor's opacity.
+更改护目镜的不透明度。
+Change the left accessory.
+更改左侧配件。
+Change the right accessory.
+更改右侧配件。
+SourceCharacter switches DestinationCharacter visor out for an opaque one.
+SourceCharacter将DestinationCharacter护目镜换成了不透明的。
+SourceCharacter switches DestinationCharacter visor out for a transparent one.
+SourceCharacter将DestinationCharacter护目镜换成了透明的。
+SourceCharacter removes DestinationCharacter left accessory.
+SourceCharacter取下了DestinationCharacter左侧配件。
+SourceCharacter adds a filter to DestinationCharacter left mask port.
+SourceCharacter为DestinationCharacter左侧面罩接口装上了滤罐。
+SourceCharacter removes DestinationCharacter right accessory.
+SourceCharacter取下了DestinationCharacter右侧配件。
+SourceCharacter adds a filter to DestinationCharacter right mask port.
+SourceCharacter为DestinationCharacter右侧面罩接口装上了滤罐。
+Select a beard thickness.
+选择胡须的浓密程度。
+Tip
+末端
+Configure the cable.
+配置线缆。
+Select which side to have the tail on.
+选择尾巴位于哪一侧。
+Select the cable's end connection.
+选择线缆的末端接口。
+Mirrored
+镜像
+USB
+USB
+Ethernet
+以太网
+TRS
+TRS
+Gamepad
+游戏手柄
+Change your Wings
+更改你的翅膀
+Set Wings
+设置翅膀
+Effects
+特效
+Set the Effects
+设置特效
+No Effect
+无特效
+Folded Wings
+折叠翅膀
+Ray Wings
+射线翅膀
+Ring Wings
+环形翅膀
+Spiral Wings
+螺旋翅膀
+Dust
+尘埃
+Spiral
+螺旋
+Dust & Spiral
+尘埃与螺旋
+Choose the length of the strings:
+选择提线的长度：
+Select which eye to change.
+选择要更改的眼睛。
+Select which glow shape to apply.
+选择要应用的发光形状。
+Star
+星星
+Lighter
+较浅
+Kara
+Kara
+SourceCharacter places a cute Kara plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Kara毛绒玩具。
+Blake
+Blake
+SourceCharacter places a cute Blake plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Blake毛绒玩具。
+Fosco
+Fosco
+SourceCharacter places a cute Fosco plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Fosco毛绒玩具。
+Lilith
+Lilith
+SourceCharacter places a cute Lilith plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Lilith毛绒玩具。
+LMF
+LMF
+Shari
+Shari
+SourceCharacter places a cute Shari plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Shari毛绒玩具。
+Tina
+Tina
+SourceCharacter places a cute Tina plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Tina毛绒玩具。
+Becky
+Becky
+SourceCharacter places a cute Becky plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Becky毛绒玩具。
+Erica
+Erica
+SourceCharacter places a cute Erica plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Erica毛绒玩具。
+Seb
+Seb
+SourceCharacter places a cute Seb plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Seb毛绒玩具。
+Rose
+Rose
+SourceCharacter places a cute Rose plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Rose毛绒玩具。
+Liri
+Liri
+SourceCharacter places a cute Liri plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Liri毛绒玩具。
+Alicia
+Alicia
+SourceCharacter places a cute Alicia plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Alicia毛绒玩具。
+Andrea
+Andrea
+SourceCharacter places a cute Andrea plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Andrea毛绒玩具。
+John
+John
+Wendle
+Wendle
+SourceCharacter places a cute Wendle plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Wendle毛绒玩具。
+ACF
+ACF
+Amelia
+Amelia
+SourceCharacter places a cute Amelia plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Amelia毛绒玩具。
+Fel
+Fel
+SourceCharacter places a cute Fel plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Fel毛绒玩具。
+Vagabond
+Vagabond
+Snep
+Snep
+Haphi
+Haphi
+SourceCharacter places a cute Haphi plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Haphi毛绒玩具。
+Data Room
+数据室
+Skye
+Skye
+SourceCharacter places a cute Skye plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Skye毛绒玩具。
+Bellflower Consortium:
+风铃草联盟：
+Bellflower Consortium
+风铃草联盟
+Byrne
+Byrne
+Byrne (Kitty)
+Byrne (Kitty)
+Rebeca Shifura
+Rebeca Shifura
+Sif
+Sif
+Celeste
+Celeste
+River
+River
+Amethyst
+Amethyst
+SourceCharacter places a cute Byrne plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Byrne毛绒玩具。
+SourceCharacter places a cute Byrne Kitty plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Byrne Kitty毛绒玩具。
+SourceCharacter places a cute Rebeca plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Rebeca毛绒玩具。
+SourceCharacter places a cute Sif plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Sif毛绒玩具。
+SourceCharacter places a cute Celeste plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Celeste毛绒玩具。
+SourceCharacter places a cute River plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的River毛绒玩具。
+SourceCharacter places a cute Amethyst plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Amethyst毛绒玩具。
+Pony Stables
+小马马厩
+Anya
+Anya
+SourceCharacter places a cute Anya plushie in DestinationCharacter hands.
+SourceCharacter往DestinationCharacter手中放置了一个可爱的Anya毛绒玩具。
+Choose the tighness:
+选择松紧程度：
+SourceCharacter loosens DestinationCharacter gag.
+SourceCharacter调松了DestinationCharacter口塞。
+SourceCharacter tightens DestinationCharacter gag.
+SourceCharacter调紧了DestinationCharacter口塞。
+SourceCharacter uses a shiny AssetName on DestinationCharacter mouth.
+SourceCharacter在DestinationCharacter嘴上使用了亮面的AssetName。
+Matt
+哑光
+SourceCharacter uses a matt AssetName on DestinationCharacter mouth.
+SourceCharacter在DestinationCharacter嘴上使用了哑光的AssetName。
+Tight Shiny
+紧绷亮面
+SourceCharacter uses a tight shiny AssetName on DestinationCharacter mouth.
+SourceCharacter在DestinationCharacter嘴上使用了紧绷亮面的AssetName。
+Tight Matt
+紧绷哑光
+SourceCharacter uses a tight matt AssetName on DestinationCharacter mouth.
+SourceCharacter在DestinationCharacter嘴上使用了紧绷哑光的AssetName。
+Choose the filling
+选择填充程度
+Small Ball
+小球
+Medium Ball
+中球
+SourceCharacter inflates DestinationCharacter AssetName from emptiness to a small ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从空瘪状态充到小球。
+SourceCharacter inflates DestinationCharacter AssetName from emptiness to a medium ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从空瘪状态充到中球。
+SourceCharacter inflates DestinationCharacter AssetName from emptiness to a large ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从空瘪状态充到大球。
+SourceCharacter inflates DestinationCharacter AssetName from emptiness to a dildo.
+SourceCharacter对DestinationCharacter的AssetName充气，从空瘪状态充到假阳具形状。
+SourceCharacter deflates DestinationCharacter AssetName from a small ball to emptiness.
+SourceCharacter对DestinationCharacter的AssetName放气，从小球放到空瘪状态。
+SourceCharacter inflates DestinationCharacter AssetName from a small ball to a medium ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从小球充到中球。
+SourceCharacter inflates DestinationCharacter AssetName from a small ball to a large ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从小球充到大球。
+SourceCharacter inflates DestinationCharacter AssetName from a small ball to a dildo.
+SourceCharacter对DestinationCharacter的AssetName充气，从小球充到假阳具形状。
+SourceCharacter deflates DestinationCharacter AssetName from a medium ball to emptiness.
+SourceCharacter对DestinationCharacter的AssetName放气，从中球放到空瘪状态。
+SourceCharacter deflates DestinationCharacter AssetName from a medium ball to a small ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从中球放到小球。
+SourceCharacter inflates DestinationCharacter AssetName from a medium ball to a large ball.
+SourceCharacter对DestinationCharacter的AssetName充气，从中球充到大球。
+SourceCharacter inflates DestinationCharacter AssetName from a medium ball to a dildo.
+SourceCharacter对DestinationCharacter的AssetName充气，从中球充到假阳具形状。
+SourceCharacter deflates DestinationCharacter AssetName from a large ball to emptiness.
+SourceCharacter对DestinationCharacter的AssetName放气，从大球放到空瘪状态。
+SourceCharacter deflates DestinationCharacter AssetName from a large ball to a small ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从大球放到小球。
+SourceCharacter deflates DestinationCharacter AssetName from a large ball to a medium ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从大球放到中球。
+SourceCharacter inflates DestinationCharacter AssetName from a large ball to a dildo.
+SourceCharacter对DestinationCharacter的AssetName充气，从大球充到假阳具形状。
+SourceCharacter deflates DestinationCharacter AssetName from a dildo to emptiness.
+SourceCharacter对DestinationCharacter的AssetName放气，从假阳具形状放到空瘪状态。
+SourceCharacter deflates DestinationCharacter AssetName from a dildo to a small ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从假阳具形状放到小球。
+SourceCharacter deflates DestinationCharacter AssetName from a dildo to a medium ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从假阳具形状放到中球。
+SourceCharacter deflates DestinationCharacter AssetName from a dildo to a large ball.
+SourceCharacter对DestinationCharacter的AssetName放气，从假阳具形状放到大球。
+Raven arm ornaments:
+Raven臂饰：
+Left glove
+左手套
+Left glove:
+左手套：
+Wear
+穿戴
+Left upper arm
+左上臂
+Left upper arm:
+左上臂：
+Right glove
+右手套
+Right glove:
+右手套：
+Right upper arm
+右上臂
+Right upper arm:
+右上臂：

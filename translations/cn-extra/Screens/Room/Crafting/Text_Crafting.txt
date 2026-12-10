@@ -53,3 +53,6 @@ Sound amplifying
 扩音
 Deafening
 隔音
+### 2026-12：補 R135 上游文本缺漏（upstream-texts issue #50；依 Bondage-College-Mirror bondageclub 分支）
+Nothing equipped
+未装备任何物品
