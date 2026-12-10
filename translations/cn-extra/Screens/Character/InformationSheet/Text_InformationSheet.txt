@@ -126,3 +126,14 @@ Effect ends in $duration
 效果将在$duration后结束
 Failed to copy to clipboard
 复制到剪贴板失败
+### R135 資訊頁稱謂改為含 $name 的整句（沿用官方 CN；R134 仍使用舊英文鍵，不受影響）
+On trial by $name
+正在被$name试用
+Collared by $name
+被$name拥有
+Dating $name
+正在和$name约会
+Engaged to $name
+与$name订婚
+Married to $name
+与$name结婚

@@ -49,6 +49,8 @@ jobs:
             fi
           done
           cp .upstream/source.json reports/upstream-source.json
+      - name: Refresh CSV identifiers from upstream (runner only, not committed)
+        run: npm run upstream:keys
       - name: Compare current CN and TW translations
         env:
           ALL_TEXTS: ${{ inputs.all_texts }}

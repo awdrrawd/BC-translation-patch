@@ -14,10 +14,13 @@
 
 **結果**：`npm run diff`／`npm run diff -- --tw` 由 452 筆降到各 1 筆（`Dust & Spiral`，即上述蛾翅選項在 R134 與 R135 的差異，等 R135 正式版同步識別鍵後會消失）。`npm run check` 通過（141 項測試）。
 
+- `.github/workflows/fetch-upstream.yml`：比對前先在 runner 上執行 `npm run upstream:keys`（不 commit），避免新識別鍵被誤報為缺漏，英文被上游改動的鍵也會以新英文檢查。
+
 **已知限制**：
 
 - 新的 `HatSalletOptionh0`（英文 `In`）會套用既有的 `In → 阴道`，因為字庫以英文為單位，無法逐鍵區分。目前線上版本沒有此選項；R135 發布前需要逐鍵覆寫機制或改用不同的處理。
 - 官方 CN 檔較舊的 `translations/cn/` 種子未重新匯入（`npm run seed`），本次只用 `cn-extra` 補缺。
+- R135 正式版同步識別鍵（`npm run upstream:keys`）後，`scripts/coverage.test.js` 中 InformationSheet 稱謂（`TrialBy` 等）的預期值要改成含 `$name` 的新譯文，否則該測試會失敗。
 - 以上皆未在實際連線遊戲中驗證畫面。
 
 ## 2026-12 文件校對與低風險安全加固
