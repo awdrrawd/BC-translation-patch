@@ -47,7 +47,7 @@ Light 在配色選單譯為「淺色」，在強度選單譯為「輕度」。
 上游搜尋仍依英文資料搜尋；本層只翻譯顯示，不改寫搜尋演算法。
 
 自動測試以 DOM fixture 驗證 CN→TW→英文、延遲載入、重開、Vue 更新、清理、
-輸入值與選项值保留、事件保留、字庫作用域及變數一致性。
+輸入值與選項值保留、事件保留、字庫作用域及變數一致性。
 這不取代在實際遊戲中對版面、搜尋與遠端管理流程的人工驗證。
 
 ## 2026-09-27：BC+ 0.13.0 房間模板
@@ -64,3 +64,9 @@ BC 建房畫面的 `BC+ room templates` 提示使用 ChatAdmin 限定字庫。
 新增 DOM fixture 與本地通知測試，驗證簡繁／英文切換、狀態更新、日期、名稱、
 指令及按鈕事件保留。抽取器新增 Vue 綁定提示候選，但其餘模組仍有未翻候選，
 不能將房間功能補譯視為整個 BC+ 完全覆蓋。未進行真實遊戲 E2E。
+
+## 2026-09-29：BC+ 0.14.0 紀錄
+
+`translations/mods/bcplus/source.json` 的 `reviewedVersion` 為 0.14.0（鏡像快照 2026-09-29，**未記錄 commit hash**；`reviewedMirrorCommit` 仍是上節 0.13.0 的 `ffac5d65…`）。該筆記錄列出的項目：輸入中提示（Typing indicator）模組、Require detailed speech 規則、浮動 BC+ 按鈕、sex-pet 選項、身體詛咒與 migration／stat 的 hover 文字。
+
+`ui.json` 已含 `Typing indicator`、`Require detailed speech` 與 `Sex pet: …` 條目；其餘項目未在此逐一核對，覆蓋情況以 `npm run extract:bcplus` 的報告為準。下次更新來源時，請一併把實際 commit hash 寫入 `source.json`。

@@ -9,7 +9,7 @@ const branch = "bondageclub";
 const checkout = path.join(repoRoot, ".upstream", "repository");
 fs.mkdirSync(checkout, { recursive: true });
 const git = (args, input) => execFileSync("git", ["-c", `safe.directory=${checkout.replaceAll("\\", "/")}`,
-    "-C", checkout, ...args], {
+    "-c", "core.symlinks=false", "-C", checkout, ...args], {
     encoding: "utf8", timeout: 300000, maxBuffer: 10 * 1024 * 1024,
     stdio: ["pipe", "pipe", "inherit"], input,
 });
