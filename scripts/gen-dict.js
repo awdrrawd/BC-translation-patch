@@ -237,6 +237,8 @@ export function generateDict() {
     surfaceRaw.galiaDialog = readJsonOptional(path.join(trRoot, "mods", "galia", "dialog.json"), {});
     // SCE (Slime Clothing Extension): exact keys plus {name}/{list}/{#n} templates, used only while SCE is loaded.
     surfaceRaw.sce = sceRaw;
+    // Chat-room action messages whose source mod is not identified yet; kept apart from known mods (translations/mods/unknown/README.md).
+    surfaceRaw.unknownActions = readJsonOptional(path.join(trRoot, "mods", "unknown", "actions.json"), {});
     const surfaces = { CN: surfaceRaw, TW: {} };
     for (const [scope, entries] of Object.entries(surfaceRaw)) {
         surfaces.TW[scope] = Object.fromEntries(Object.entries(entries).map(([en, zh]) =>
