@@ -1,4 +1,5 @@
 import { translateLscgMessage } from "./lscgMessages.js";
+import { translateEbcMessage } from "./ebcMessages.js";
 import { translateNecklaceAction } from "./necklaceActions.js";
 import { roomAdminText, isRoomTemplateName, translateRoomTemplateName } from "./roomAdmin.js";
 import { setupSurfaceObserver, translateCraftShare } from "./surfaces.js";
@@ -87,6 +88,9 @@ export function setupMods(mod, addCleanup) {
     // 動作/動作訊息在聊天室：翻 Dictionary 裡的英文模板（替換名字前），涵蓋 base 與 LSCG/mod
     mod.hookFunction("ChatRoomMessage", 0, (args, next) => {
         const data = args[0];
+        // EmeryBC interactions: Action (name inside Content) and Emote lines.
+        const ebc = on() ? translateEbcMessage(data, GEN.surfaces?.[activeLang()], activeLang()) : undefined;
+        if (ebc) return next([ebc, ...args.slice(1)]);
         if (on() && data && ["Action", "Activity"].includes(data.Type) && data.Content && Array.isArray(data.Dictionary)) {
             const tag = data.Type === "Activity"
                 ? `MISSING ACTIVITY DESCRIPTION FOR KEYWORD ${data.Content}`

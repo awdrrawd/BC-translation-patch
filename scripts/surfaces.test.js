@@ -172,7 +172,7 @@ test("unknown-source action messages translate from their own dictionary, apart 
  // Player IDs are runtime values: never hardcode them. Use arbitrary IDs, including a simplified-Chinese one
  // to prove captured names are inserted as-is and never pass through OpenCC.
  const self="Alice", other="爱丽丝";
- const fill=(text,pronoun="her")=>text.replace(/%NAME%/g,self).replace(/%OPP_NAME%/g,other).replace(/%OPP_POSSESSIVE%/g,pronoun);
+ const fill=(text,pronoun="her")=>text.replace(/%NAME%/g,self).replace(/%OPP_NAME%/g,other).replace(/%OPP_POSSESSIVE%/g,pronoun).replace(/%POSSESSIVE%/g,pronoun);
  for(const lang of ["CN","TW"]) {
   const dict=all[lang].unknownActions;
   assert.ok(Object.keys(dict).length>0);
@@ -193,6 +193,12 @@ test("unknown-source action messages translate from their own dictionary, apart 
   }
  }
  assert.equal(t(fill("%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear."),all.TW.unknownActions,"EN"),undefined);
+ // Real chat lines (wrapped in the Action parentheses): any player ID works, names are inserted as-is.
+ for(const other of ["HimeKamiHane","莉柯莉絲"]) {
+  assert.equal(t(`(Lucy twitches her ears in delight as ${other} smooths out tangles in her hair.)`,all.TW.unknownActions,"TW"),`(${other}理順著Lucy頭髮上的纏結，Lucy開心地抖動著耳朵。)`);
+  assert.equal(t(`(Lucy leans into ${other}'s hand, enjoying the gentle petting on her head.)`,all.TW.unknownActions,"TW"),`(Lucy朝${other}的手靠了過去，享受著頭頂被輕柔撫摸的感覺。)`);
+ }
+ assert.equal(t("(Lucy leans into 莉柯莉絲's hand, enjoying the gentle petting on her head.)",all.CN.unknownActions,"CN"),"(Lucy朝莉柯莉絲的手靠了过去，享受着头顶被轻柔抚摸的感觉。)");
 });
 
 test("LSCG DomSettingsHost and outfit overlays translate before paint; non-display text stays intact", t => {
