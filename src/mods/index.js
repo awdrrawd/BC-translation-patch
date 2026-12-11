@@ -94,7 +94,7 @@ export function setupMods(mod, addCleanup) {
             const target = data.Dictionary.find((it) => it && it.Tag === tag);
             if (target && typeof target.Text === "string") {
                 const shared = data.Type === "Action" && data.Content === "Beep"
-                    ? translateCraftShare(target.Text, activeLang()) || translateNecklaceAction(target.Text, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.lscgMessages, activeLang()) || galiaRoomText(target.Text) : undefined;
+                    ? translateCraftShare(target.Text, activeLang()) || translateNecklaceAction(target.Text, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.lscgMessages, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.unknownActions, activeLang()) || galiaRoomText(target.Text) : undefined;
                 // GGC also sends contract results as its own Action ("GGC_Action").
                 const galia = data.Type === "Action" && data.Content === "GGC_Action" ? galiaRoomText(target.Text) : undefined;
                 const t = shared || galia || tryActivity(target.Text);

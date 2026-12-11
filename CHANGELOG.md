@@ -2,6 +2,21 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 新增「來源不明動作」專區，補上舔耳反應訊息兩句
+
+**背景**：聊天室出現 `%NAME% nuzzles closer to %OPP_NAME%, savoring the ear lick.` 與 `%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear.` 兩句未翻譯（`%NAME%`／`%OPP_NAME%` 為執行期才填入的玩家 ID，`%OPP_POSSESSIVE%` 為 her／his／their／its）。
+
+**查證**：
+- 兩句不在 R134 原始碼（`ActivityDictionary.csv` 只有 `ChatOther-ItemEars-Lick` = `SourceCharacter licks TargetCharacter's ear.`，CN／TW 皆已有譯文；`diff-upstream --all` 對 ActivityDictionary 回報 0 缺漏），也不在 LSCG、SCE 或本專案任何字庫，所以不是遊戲改版沒抓到，而是來源 mod 的反應訊息一直沒被收錄。
+- 訊息內的玩家 ID 已被替換成實際名稱（對應 `%NAME%`／`%OPP_NAME%`，每場聊天都不同，不可寫死），無法走 `SourceCharacter`／`TargetCharacter` 模板查表；現有 `ChatRoomMessage` hook 對這類已填名訊息只有 `%NAME%`／`%OPP_NAME%` 轉正規式一條路。
+- 結論：**漏收錄字串**，不是翻譯管線的做法錯誤。
+
+**修正**：
+- 新增 `translations/mods/unknown/actions.json`（附 `README.md`）專放來源未確認的動作訊息，不與 LSCG／BCX 等已確認來源的字典混雜；`gen-dict` 併入字庫的 `surfaces.unknownActions`，TW 由 OpenCC 產生。
+- `src/mods/index.js` 的 `Action`／`Beep` 路徑在 `lscgMessages` 之後查 `unknownActions`。
+- 查出來源後，把條目搬到該 mod 的字典並從 `unknown/actions.json` 刪除即可。
+- `scripts/surfaces.test.js` 新增專區測試（用任意玩家 ID（含簡體字 ID，確認名稱不經 OpenCC）與四種代名詞逐條驗證，確認字典只含佔位符、未混入 `lscgMessages`）。
+
 ## 2026-12 補齊 R135 上游文本缺漏（upstream-texts #50）
 
 **背景**：每週的 `Fetch upstream texts` 以鏡像 `bondageclub` 分支（`GameVersion = "R135Alpha3"`）比對，回報 CN／TW 各缺 452 筆、分布在 9 個檔案；目前線上遊戲為 R134，需要確認補入不會讓 R134 顯示錯誤。

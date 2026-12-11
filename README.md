@@ -101,7 +101,7 @@ DOM 分批翻譯會持續排程到佇列清空，去除同一批重複節點，�
 translations/
   cn/                官方 CN 鏡像（seed 生成，勿手改）
   cn-extra/          ★ 補官方缺口/覆寫（鏡像官方路徑）
-  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json
+  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json、unknown/（來源不明的動作訊息，查出來源後再搬走）
   ui/surfaces.json   ★ 不經 CSV 的介面文字（分層、搜尋、製作分享、LSCG、房間管理等）
   compat.json        舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
   official-tw.json   官方已有 _TW.txt 的路徑清單（seed 生成，避免機翻蓋官方繁中）

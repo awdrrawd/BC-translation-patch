@@ -166,6 +166,35 @@ test("LSCG substituted messages cover every added template and blank departure t
 });
 import { setupDomObserver } from "../src/mods/domObserver.js";
 
+test("unknown-source action messages translate from their own dictionary, apart from lscgMessages", async()=>{
+ const {translateLscgMessage:t}=await import("../src/mods/lscgMessages.js");
+ const all=generateDict().surfaces;
+ // Player IDs are runtime values: never hardcode them. Use arbitrary IDs, including a simplified-Chinese one
+ // to prove captured names are inserted as-is and never pass through OpenCC.
+ const self="Alice", other="爱丽丝";
+ const fill=(text,pronoun="her")=>text.replace(/%NAME%/g,self).replace(/%OPP_NAME%/g,other).replace(/%OPP_POSSESSIVE%/g,pronoun);
+ for(const lang of ["CN","TW"]) {
+  const dict=all[lang].unknownActions;
+  assert.ok(Object.keys(dict).length>0);
+  // Dictionaries must stay template-only: no filled-in player IDs.
+  for(const [source,target] of Object.entries(dict)) {
+   assert.ok(/%NAME%/.test(source)&&/%NAME%/.test(target),source);
+   assert.equal(all[lang].lscgMessages[source],undefined,source);
+  }
+  const cnDict=all.CN.unknownActions;
+  for(const source of Object.keys(dict)) {
+   for(const pronoun of ["her","his","their","its"]) {
+    const result=t(fill(source,pronoun),dict,lang);
+    assert.equal(result,fill(dict[source]),`${lang}: ${source} (${pronoun})`);
+    assert.ok(result.includes(self)&&result.includes(other),source);
+    assert.ok(!/%[A-Z_]+%/.test(result),source);
+   }
+   assert.ok(cnDict[source],source);
+  }
+ }
+ assert.equal(t(fill("%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear."),all.TW.unknownActions,"EN"),undefined);
+});
+
 test("LSCG DomSettingsHost and outfit overlays translate before paint; non-display text stays intact", t => {
     const { document } = parseHTML(`<html><body>
         <section id="lscg-test-settings"><div><span>Label</span></div><script>Label</script><textarea>Label</textarea><dfn>Label</dfn></section>
