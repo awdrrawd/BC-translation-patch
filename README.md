@@ -17,6 +17,7 @@
 | Littlish Club | [FurryZoi/Littlish-Club](https://github.com/FurryZoi/Littlish-Club) | 子畫面 DOM 選單 |
 | ECHS（Erotic Chat Hypnosis Suite） | [Dwfreegethub/HypnosisAddon](https://github.com/Dwfreegethub/HypnosisAddon) | 設定頁、設定精靈、彈窗、私人旁白、說明頁 |
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
+| EBC（EmeryBC） | [NekoEmery/EmeryBC](https://github.com/NekoEmery/EmeryBC) | 送進聊天室的固定互動訊息（快速動作、站位、玩具控制、安全詞、Kitty 互動與反應）。玩家自訂文字不翻 |
 | SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁（勾選項、按鈕、狀態列、服裝／動作列表、衣櫃列）。字典只在 SCE 載入時生效，優先序低於其他 mod |
 
 更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。
@@ -101,7 +102,7 @@ DOM 分批翻譯會持續排程到佇列清空，去除同一批重複節點，�
 translations/
   cn/                官方 CN 鏡像（seed 生成，勿手改）
   cn-extra/          ★ 補官方缺口/覆寫（鏡像官方路徑）
-  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json、unknown/（來源不明的動作訊息，查出來源後再搬走）
+  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json、ebc/（actions／emotes，EBC 互動訊息）、unknown/（來源不明的動作訊息，查出來源後再搬走）
   ui/surfaces.json   ★ 不經 CSV 的介面文字（分層、搜尋、製作分享、LSCG、房間管理等）
   compat.json        舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
   official-tw.json   官方已有 _TW.txt 的路徑清單（seed 生成，避免機翻蓋官方繁中）

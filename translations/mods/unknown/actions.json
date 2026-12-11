@@ -1,4 +1,6 @@
 {
   "%NAME% nuzzles closer to %OPP_NAME%, savoring the ear lick.": "%NAME% 朝%OPP_NAME%身边蹭得更近，享受着这次舔耳。",
-  "%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear.": "%OPP_NAME%舔着耳朵，%NAME%的耳朵因喜悦而轻轻抖动。"
+  "%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear.": "%OPP_NAME%舔着耳朵，%NAME%的耳朵因喜悦而轻轻抖动。",
+  "%NAME% twitches %POSSESSIVE% ears in delight as %OPP_NAME% smooths out tangles in %POSSESSIVE% hair.": "%OPP_NAME%理顺着%NAME%头发上的缠结，%NAME%开心地抖动着耳朵。",
+  "%NAME% leans into %OPP_NAME%'s hand, enjoying the gentle petting on %POSSESSIVE% head.": "%NAME%朝%OPP_NAME%的手靠了过去，享受着头顶被轻柔抚摸的感觉。"
 }

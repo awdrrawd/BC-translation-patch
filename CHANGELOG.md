@@ -2,6 +2,22 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 補兩句來源不明動作、新增 EBC（EmeryBC）互動訊息翻譯
+
+**來源不明動作**：`translations/mods/unknown/actions.json` 新增兩句梳理頭髮／摸頭的反應訊息，玩家 ID 一律以佔位符表示（`Lucy` → `%NAME%`、對象 → `%OPP_NAME%`、`her` → `%POSSESSIVE%`），來源確認前不歸入任何 mod：
+
+- `%NAME% twitches %POSSESSIVE% ears in delight as %OPP_NAME% smooths out tangles in %POSSESSIVE% hair.`
+- `%NAME% leans into %OPP_NAME%'s hand, enjoying the gentle petting on %POSSESSIVE% head.`
+
+聊天記錄中的外層括號是遊戲替 Action 加的，不屬於字串，字典鍵不含括號。`scripts/surfaces.test.js` 的 `fill` 補上 `%POSSESSIVE%`，並新增含括號原句、不同玩家 ID（含繁中 ID）的斷言。
+
+**EBC 互動訊息**：
+- EBC 的 `Action` 把「玩家名＋句子」整串放在 `Content`，Dictionary 只有固定的 `MISSING TEXT IN "Interface.csv": ` tag，現有 `ChatRoomMessage` 路徑（以 tag＋`Content` 找模板）對不上，因此新增 `src/mods/ebcMessages.js`：只在收到時複製訊息並翻成本機顯示，送出內容不變；整句完全相符才翻，沒有 EBC tag 的 Action 與一般 Chat 不處理。
+- 新增 `translations/mods/ebc/actions.json`（26 條：快速動作 Spank／Pat／Kiss…、站位、玩具控制、黃／紅安全詞、防束縛預設句、預設按鈕）與 `emotes.json`（75 條：Kitty 互動、姿勢、懲罰、反應、牽繩、抗拒與預設離場）；EBC 寫死的對象名 `Emery` 以 `%OPP_NAME%` 比對。`gen-dict` 併入 `surfaces.ebcActions`／`ebcEmotes`，TW 由 OpenCC 產生。
+- 新增 `scripts/ebc.test.js`（併入 `npm test`）：佔位符保留、任意玩家 ID、不修改原訊息、語言與 tag 限定、近似句不翻。
+- **刻意不翻**：玩家自訂的按鈕 emote、announce、場景／姿勢組合文字、含動態姿勢名的 `guides … .`、本機 `[EBC]` 記錄與 UI。
+- 尚未在實際連線遊戲中驗證畫面；Emote 的內容格式依 EBC 原始碼註解判斷（BC 自行加上送出者名字）。
+
 ## 2026-12 新增「來源不明動作」專區，補上舔耳反應訊息兩句
 
 **背景**：聊天室出現 `%NAME% nuzzles closer to %OPP_NAME%, savoring the ear lick.` 與 `%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear.` 兩句未翻譯（`%NAME%`／`%OPP_NAME%` 為執行期才填入的玩家 ID，`%OPP_POSSESSIVE%` 為 her／his／their／its）。

@@ -239,6 +239,9 @@ export function generateDict() {
     surfaceRaw.sce = sceRaw;
     // Chat-room action messages whose source mod is not identified yet; kept apart from known mods (translations/mods/unknown/README.md).
     surfaceRaw.unknownActions = readJsonOptional(path.join(trRoot, "mods", "unknown", "actions.json"), {});
+    // EmeryBC chat-room interactions: Action lines (name inside Content) and Emote lines (translations/mods/ebc/README.md).
+    surfaceRaw.ebcActions = readJsonOptional(path.join(trRoot, "mods", "ebc", "actions.json"), {});
+    surfaceRaw.ebcEmotes = readJsonOptional(path.join(trRoot, "mods", "ebc", "emotes.json"), {});
     const surfaces = { CN: surfaceRaw, TW: {} };
     for (const [scope, entries] of Object.entries(surfaceRaw)) {
         surfaces.TW[scope] = Object.fromEntries(Object.entries(entries).map(([en, zh]) =>
