@@ -281,3 +281,34 @@ test("LSCG DomSettingsHost and outfit overlays translate before paint; non-displ
     assert.equal(optionGroup.getAttribute("label"), "Label");
     assert.equal(child.textContent, "Label");
 });
+
+test("dialog item buttons are found by class: BC auto-generates their ids (ax8), so dialog-inventory no longer exists", t => {
+    // Real markup of an SCE item in the item dialog (id \"ax8\" is generated; the asset name lives in `name`).
+    const { document } = parseHTML(`<html><body>
+        <button id="ax8" name="SlimeGohei" type="button" class="blank-button button button-styling HideOnPopup dialog-grid-button">
+            <div id="ax8-tooltip" role="tooltip"><span>Status:</span><ul><li id="ax8-icon-li-SCE" class="button-icon-tooltip-li">Slime Clothing Extension</li></ul></div>
+            <span id="ax8-label" class="button-label button-label-bottom">Gohei</span>
+        </button>
+        <span id="other-label" class="button-label">Gohei</span>
+    </body></html>`);
+    const idle = [], cleanups = [];
+    const globals = { document, NodeFilter: { SHOW_TEXT: 4 },
+        MutationObserver: class { constructor() {} observe() {} disconnect() {} },
+        requestAnimationFrame: () => 1, cancelAnimationFrame() {},
+        requestIdleCallback: fn => { idle.push(fn); return idle.length; }, cancelIdleCallback() {},
+        setTimeout: () => 1, clearTimeout() {} };
+    const previous = Object.fromEntries(Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+    Object.assign(globalThis, globals);
+    t.after(() => {
+        cleanups.forEach(fn => fn());
+        for (const [key, descriptor] of Object.entries(previous)) {
+            if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+        }
+    });
+    const map = { Gohei: "御币", "Slime Clothing Extension": "史莱姆服装扩展" };
+    setupDomObserver(text => map[text], undefined, fn => cleanups.push(fn));
+    while (idle.length) idle.shift()({ didTimeout: true, timeRemaining: () => 0 });
+    assert.equal(document.querySelector("#ax8-label").textContent, "御币");
+    assert.equal(document.querySelector("#ax8-icon-li-SCE").textContent, "史莱姆服装扩展");
+    assert.equal(document.querySelector("#other-label").textContent, "Gohei", "labels outside the item grid stay untouched");
+});

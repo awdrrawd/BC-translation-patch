@@ -156,7 +156,9 @@ export function setupDomObserver(translate, translateDfn, addCleanup, translateL
 
     // 只翻道具名(dialog-inventory)與快捷鍵。動作選單改由 ActivityDictionaryText hook 處理，
     // 不再用寬鬆的 [id^="dialog-"]（會誤傷製作/詛咒等 BC 會讀回 textContent 的 UI）。
-    const SEL = '[id^="dialog-inventory"], [id^="key-name-"], .keybind-name, .keybind-action';
+    // 新版 BC 的 ElementButton 會自動產生 id（如 "ax8"、"ax8-label"），道具名在 .dialog-grid-button 內的
+    // .button-label、圖示提示在 .button-icon-tooltip-li，舊的 dialog-inventory id 已不存在，所以改認 class。
+    const SEL = '[id^="dialog-inventory"], .dialog-grid-button .button-label, .dialog-grid-button .button-icon-tooltip-li, [id^="key-name-"], .keybind-name, .keybind-action';
     const match = (el) => el.matches?.(SEL);
 
     const processor = createIdleBatchProcessor((el) => translateTextNodes(el, translate));
