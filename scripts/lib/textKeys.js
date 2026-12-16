@@ -17,3 +17,24 @@ export function withTextKeys(pairs, rows = []) {
     const keys = new Set(keyed.map(([key]) => key));
     return [...keyed, ...pairs.filter(([key]) => !keys.has(key))];
 }
+
+/**
+ * Per-identifier overrides for the few keys whose English collides with a different meaning elsewhere
+ * (the dictionary is keyed by English, so `In` for a hat's back-hair option would otherwise reuse `In` -> vagina).
+ * `overrides` is `{ identifier: { CN, TW } }` for one CSV scope; `pairs` is the output of `withTextKeys`.
+ * An override only applies to identifiers that exist in that scope's `rows`, so a stale entry never leaks into
+ * another game version, and it wins over the English-keyed translation.
+ */
+export function applyKeyOverrides(pairs, overrides, language, rows = []) {
+    if (!overrides) return pairs;
+    const known = new Set(rows.map(([key]) => key));
+    const out = pairs.map(pair => [...pair]);
+    for (const [key, values] of Object.entries(overrides)) {
+        const value = values?.[language];
+        if (!value || !known.has(key)) continue;
+        const hit = out.find(pair => pair[0] === key);
+        if (hit) hit[1] = value;
+        else out.unshift([key, value]);
+    }
+    return out;
+}

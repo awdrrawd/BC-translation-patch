@@ -221,6 +221,13 @@ test("real app rolls back hooks and observers after partial setup, then initiali
     assert.equal(timers.size,count);
     ctx.CurrentScreen="ChatAdmin";
     assert.equal(hooks.get("DrawText")(["Back",169,95],args=>args[0]),"返回");
+    // R135 added a 6th `canvas` parameter to DrawText: the hook must translate arg 0 and forward every other argument as is.
+    const portrait={};
+    let forwarded;
+    hooks.get("DrawText")(["Back",169,95,"black","white",portrait],args=>(forwarded=args));
+    assert.equal(forwarded[0],"返回");
+    assert.equal(forwarded.length,6);
+    assert.equal(forwarded[5],portrait);
     assert.equal(hooks.get("DrawTextFit")(["    Save",449,868,146],args=>args[0]),"    儲存");
     assert.equal(hooks.get("DrawTextFit")(["Load",294,734,325],args=>args[0]),"Load");
     assert.equal(hooks.get("DrawTextFit")(["- empty template slot -",294,734,325],args=>args[0]),"- 空模板欄位 -");

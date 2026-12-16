@@ -2,6 +2,25 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 對齊 R135：識別鍵英文、掛鉤基準與頭盔選項逐鍵覆寫
+
+**背景**：以鏡像 `bondageclub` 分支（`GameVersion = "R135Beta2"`）對照 R134 逐項檢查外掛依賴的遊戲內部。上一輪（upstream-texts #50）刻意讓 12 個英文被改動的識別鍵維持 R134 的英文，等 R135 正式版再轉換；本次即為該轉換，並處理當時記下的已知限制。
+
+**掛鉤（hook）檢查**：10 個 hook 目標在 R135 全部存在、簽名相容，`npm run check:bc` 回報 2 項雜湊變動，逐一比對 R134 原始碼後皆不需改程式：
+- `DrawText`：新增第 6 個參數 `canvas = MainCanvas`（可畫到其他 canvas），行為對 `MainCanvas` 不變。外掛只改 `args[0]` 並把整個 `args` 原樣交給 `next`，第 6 個參數會被保留；`scripts/runtime.test.js` 新增斷言鎖住這點。`DrawTextFit`／`DrawTextWrap`／`DynamicDrawText` 雜湊未變。
+- `InformationSheetRun`：R134 起就是 DOM 版畫面，這次只有內部 `DrawCharacter(C, 0, 0, 1, true, ctx)` 改成 options 物件。`bcxCanvas.js` 以最外層（優先序 1000）包住它、只在 BCX 子畫面時暫換 `MainCanvas.fillText`，語意不變。
+- 另外比對外掛直接讀取的其他 BC 全域（`AssetLoadDescription` 等 17 個），只有 `AssetLoadDescription` 的 `CommonFetch` 呼叫換行，無影響。
+- `scripts/bc-compat-baseline.json` 由 R134 更新為 R135Beta2。
+
+**修正**：
+- `translations/text-keys.json`：重新執行 `npm run upstream:keys`。12 個鍵轉為 R135 英文——資訊頁稱謂 5 個（`TrialBy`／`CollaredBy`／`DatingWith`／`EngagedWith`／`MarriedWith` 變成帶 `$name`）、蛾翅選項 6 個、筆記型電腦選單 1 個。**不同步的後果**：R135 以 `TextSubstitute("TrialBy", { $name })` 顯示，舊快照會讓這些鍵對到不含 `$name` 的舊譯文（`试用期，主人是`），畫面上主人／對象的名字會直接消失；官方 TW 的 `試用由`／`頸圈由` 也有同樣缺陷，本外掛的 `cn-extra`（`正在被$name试用` 等）才是正確的。
+- 新增 `translations/key-overrides.json` 與 `applyKeyOverrides()`（`scripts/lib/textKeys.js`、`scripts/gen-dict.js`）：逐識別鍵指定 CN／TW 譯文，只作用於該 CSV 範圍內存在的鍵，優先於以英文查表的結果。首條：`HatSalletOptionh0`（頭盔「後方頭髮」選項 `In`，與 `Out`＝露出成對）譯為「收入」，不再套用共用英文 `In` → 「阴道／陰道」。這解決了上一輪「已知限制」的第一項；DOM 全域字典（`base`）的 `In` 仍維持原樣。
+- 測試：`scripts/coverage.test.js` 的稱謂預期改為含 `$name` 的新英文並斷言譯文保留 `$name`（上一輪已預告）；新增「text-keys 與 R135 CSV 佔位符一致」「逐鍵覆寫」「Sallet 選項」三項。`npm run check` 通過（149 項測試）。
+
+**結果**：`npm run diff`／`npm run diff -- --tw` 皆為 0 缺漏（上一輪殘留的 `Dust & Spiral` 隨識別鍵轉換消失）。
+
+**注意**：此轉換之後，**R134 客戶端**會對到帶 `$name` 的稱謂譯文而顯示字面 `$name`，且蛾翅選項會錯位；僅在線上版本已是 R135 時合併。若仍需同時支援 R134，需要依 `GameVersion` 分流的字典（本次未做）。以上皆未在實際連線遊戲中驗證畫面。
+
 ## 2026-12 補兩句來源不明動作、新增 EBC（EmeryBC）互動訊息翻譯
 
 **來源不明動作**：`translations/mods/unknown/actions.json` 新增兩句梳理頭髮／摸頭的反應訊息，玩家 ID 一律以佔位符表示（`Lucy` → `%NAME%`、對象 → `%OPP_NAME%`、`her` → `%POSSESSIVE%`），來源確認前不歸入任何 mod：
