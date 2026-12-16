@@ -17,6 +17,7 @@
 | Littlish Club | [FurryZoi/Littlish-Club](https://github.com/FurryZoi/Littlish-Club) | 子畫面 DOM 選單 |
 | ECHS（Erotic Chat Hypnosis Suite） | [Dwfreegethub/HypnosisAddon](https://github.com/Dwfreegethub/HypnosisAddon) | 設定頁、設定精靈、彈窗、私人旁白、說明頁 |
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
+| SYNAPSE（Behavioral Compliance Initiative） | [sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc) | 同意頁、主面板（單元／房間／連接／入侵／信號）、日誌、指南、調教與模擬器、挑戰與故障提示、世系與整合面板、聊天室本機通知。架構師專用面板與玩家要照打的台詞不翻 |
 | EBC（EmeryBC） | [NekoEmery/EmeryBC](https://github.com/NekoEmery/EmeryBC) | 送進聊天室的固定互動訊息（快速動作、站位、玩具控制、安全詞、Kitty 互動與反應）。玩家自訂文字不翻 |
 | SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁（勾選項、按鈕、狀態列、服裝／動作列表、衣櫃列）。字典只在 SCE 載入時生效，優先序低於其他 mod |
 
@@ -102,7 +103,7 @@ DOM 分批翻譯會持續排程到佇列清空，去除同一批重複節點，�
 translations/
   cn/                官方 CN 鏡像（seed 生成，勿手改）
   cn-extra/          ★ 補官方缺口/覆寫（鏡像官方路徑）
-  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/（json）、bcx-help.json、ebc/（actions／emotes，EBC 互動訊息）、unknown/（來源不明的動作訊息，查出來源後再搬走）
+  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/ synapse/（json）、bcx-help.json、ebc/（actions／emotes，EBC 互動訊息）、unknown/（來源不明的動作訊息，查出來源後再搬走）
   ui/surfaces.json   ★ 不經 CSV 的介面文字（分層、搜尋、製作分享、LSCG、房間管理等）
   compat.json        舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
   official-tw.json   官方已有 _TW.txt 的路徑清單（seed 生成，避免機翻蓋官方繁中）
@@ -224,6 +225,7 @@ mod 自己畫 canvas/DOM，不走官方 CSV，字典放 `translations/mods/`：
 - 鍵可含佔位符：`{name}` 為任意文字（字庫已有的詞會被一併翻譯，例如 `Toy mode: {value}` 的 `On`/`Off`）、`{#n}` 只比對數字。精確鍵優先，其次是固定文字最長的模板。譯文必須原樣保留相同的佔位符（`npm test` 會檢查）。
 - **ECHS**：設定頁、設定精靈與提示框是 canvas。按鈕與置中文字（分頁、`Hide advanced` 等）經現有 `DrawText` 系列 hook 翻譯；**勾選項、分組標題、說明列、提示框等用 `fillText` 直繪的文字改由 `src/mods/echsCanvas.js` 翻譯**。`[…]` 私人提示經 `ChatRoomSendLocal`；彈窗（`#echs-popup`）與下拉選單由 `src/mods/modDom.js` 翻譯。只在 ModSDK 登錄了 `ECHS` 時才啟用。點擊後會打進聊天框的催眠語句（`sink deeper`、`wake up` 等）**刻意不翻**，因為 ECHS 靠英文原文比對。
 - **Littlish Club**：用 zois-core 建立 DOM 選單，只在 `window.LITTLISH_CLUB.inModSubscreen()` 為真（子畫面開啟）時掃描，並跳過聊天記錄、輸入框與 textarea。含標記的段落（如 `<b>Creator:</b> …`）以整段 HTML 比對。
+- **SYNAPSE**：簡中來源為 `translations/mods/synapse/ui.json`（約 1,400 條，`surfaces.<語言>.synapse`），原始碼為 TypeScript，字串由 `src/` 以 AST 抽出後逐條對照翻譯，詳見該目錄的 `README.md`。SYNAPSE 全部以 DOM 面板呈現，`modDom.js` 的 `synapse` 配接器只掃它自己建立的容器（`#synapse-hub`、`.synapse-modal`、`#synapse-consent`、`.synapse-choice` 等），跳過聊天記錄與輸入框；聊天室的 `[BCI] …` 本機通知由 `src/mods/synapse.js` 辨識外層 `<span>` 後翻譯內文並重新跳脫。只在 ModSDK 登錄了 `SYNAPSE` 時啟用。**刻意不翻**：玩家必須照打的注意力檢測短語、服從／意志台詞與命令詞；SYNAPSE 送進聊天室的動作旁白（`faults.ts` 的 emote 與強制短語，屬於玩家對外內容）；架構師（Architect）專用面板與指令；簽章驗證的內部錯誤原因。含多段組合（如已識別信號清單的各欄位）的句子只有整段完全吻合才會翻。
 - **Galia's Gambling Club（GGC）**：作者未公開原始碼，字串由 `club-gaming.js` 逐段抽出。字庫分三份，簡中來源在 `translations/mods/galia/`，繁中由建置流程生成：
   - `ui.json`（`galia`）：GGC 自己的 canvas（手機、遊戲、銀行、契約、群聊 App、環形選單）、DOM（通話／簡訊視窗、群聊分頁、輸入框提示）、偏好設定頁、聊天記錄通知與 `ChatRoomSendLocal` 提示。
   - `room.json`（`galiaRoom`）：聊天室 `MainCanvas` 上的對決、物品文字與音效字、骰子／硬幣，以及 GGC 玩家送出的 `Action` 訊息（擲骰、拿出手機、站位移動、對決結果、契約執行）。**只在收到時翻成本機顯示**，送出的內容不變，沒裝本插件的人看到的仍是原文，作法與 LSCG 動作訊息相同。代名詞（her/his/their）與 `Name's` 以逐一列舉的句型處理。
