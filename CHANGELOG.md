@@ -2,6 +2,21 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 新增 SYNAPSE（Behavioral Compliance Initiative）翻譯
+
+**來源**：[sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc)（核對版本 0.2.42，ModSDK 登錄名稱 `SYNAPSE`）。SYNAPSE 是以 TypeScript 寫成的 RPG 插件，介面全是自建 DOM 面板，聊天室內只有 `[BCI] …` 本機通知。
+
+**新增**：
+- `translations/mods/synapse/ui.json`：1,400 餘條簡中來源（同意頁、主面板各分頁、指南、日誌與傳訊、調教程式與模擬器、挑戰／入侵／世系／整合流程、故障提示、固件、指令說明），繁中由 OpenCC 與既有詞彙表生成。含 `{name}` 佔位符的模板；英文複數後綴（`signal{x1}`）展開為單／複數兩條鍵。
+- `scripts/gen-dict.js`：`synapse` 併入專屬字庫 `surfaces.<語言>.synapse`，不進全域 `modMenu`。
+- `src/mods/modDom.js`：新增 `isSynapseLoaded` 與 `synapse` DOM 配接器，只觀察 SYNAPSE 自己建立的面板，跳過聊天記錄與輸入框。
+- `src/mods/synapse.js`、`src/mods/index.js`：`ChatRoomSendLocal` 的 `[BCI]` 通知與耳語行，保留外層標記並重新跳脫。
+- `scripts/modSurfaces.test.js`：字庫唯一鍵／佔位符／TW 檢查納入 synapse；新增面板僅在 SYNAPSE 載入時翻譯、輸入值與聊天不動、語言切換與還原、通知包裝測試。
+
+**刻意不翻**：需要玩家照打的檢測短語與台詞、送進聊天室的動作旁白與強制短語、架構師專用面板、證書驗證錯誤原因。
+
+**限制**：未在實際連線遊戲中驗證畫面。部分句子由多個片段組成（例如已識別信號清單），整段不吻合時保持原文；SYNAPSE 的 Toast 通知（非聊天室畫面）尚未涵蓋。上游改版後需重新抽取並比對。
+
 ## 2026-12 補兩句來源不明動作、新增 EBC（EmeryBC）互動訊息翻譯
 
 **來源不明動作**：`translations/mods/unknown/actions.json` 新增兩句梳理頭髮／摸頭的反應訊息，玩家 ID 一律以佔位符表示（`Lucy` → `%NAME%`、對象 → `%OPP_NAME%`、`her` → `%POSSESSIVE%`），來源確認前不歸入任何 mod：

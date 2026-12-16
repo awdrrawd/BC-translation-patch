@@ -1,0 +1,7 @@
+{
+  "upstream": "https://gitlab.com/sm-studios-group/synapse-bc",
+  "reviewedVersion": "0.2.42",
+  "sdkName": "SYNAPSE",
+  "scope": "SYNAPSE-owned DOM panels and [BCI] local chat notices; no upstream execution",
+  "notTranslated": ["typed attention-check and line phrases", "emotes and forced phrases sent to the room", "Architect-only panel and commands", "certificate verification reasons"]
+}

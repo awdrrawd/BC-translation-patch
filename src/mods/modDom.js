@@ -16,6 +16,8 @@ export function isModLoaded(name, env = globalThis) {
 
 /** Name the BC mod SDK registers ECHS under. */
 export const isEchsLoaded = (env = globalThis) => isModLoaded("ECHS", env);
+/** SYNAPSE (Behavioral Compliance Initiative) registers as "SYNAPSE". */
+export const isSynapseLoaded = (env = globalThis) => isModLoaded("SYNAPSE", env);
 /** Galia's Gambling Club registers as "ClubGaming". */
 export const isGaliaLoaded = (env = globalThis) => isModLoaded("ClubGaming", env);
 
@@ -24,6 +26,13 @@ const GALIA_PLAYER_TEXT = [
     '[aria-label="Text message"]',
     '[aria-label="Phone messages"] button > div > div + div', // last message shown under each conversation
     '[data-ggc-chat-id]:not([data-ggc-chat-id="__club__"])',   // group chat tabs are named by players
+].join(", ");
+
+// Every top-level element SYNAPSE creates: ids of its panels and the classes of its shared windows.
+const SYNAPSE_ROOTS = [
+    "#synapse-consent", "#synapse-hub", "#synapse-launcher", "#synapse-fault", "#synapse-sleep", "#synapse-solo",
+    "#synapse-solo-run", "#synapse-integ-panel", "#synapse-arch-view", "#synapse-journal", "#synapse-guide",
+    ".synapse-modal", ".synapse-sysw", ".synapse-choice", ".synapse-cmd", ".synapse-cmdwarn", ".synapse-stats", ".synapse-blood",
 ].join(", ");
 
 /**
@@ -41,6 +50,19 @@ export const MOD_DOM_ADAPTERS = [
         ].filter(Boolean),
         // Chat-box chat log and the player's own text must stay as typed.
         skip: "#TextAreaChatLog, #InputChat",
+    },
+    {
+        // SYNAPSE draws everything as its own DOM panels: consent page, hub, journal, guide, challenge/fault prompts,
+        // the stat boxes and the system window. Roots are only those panels, never the chat log or the game DOM.
+        scope: "synapse",
+        enabled: isSynapseLoaded,
+        roots: document => {
+            const found = [...document.querySelectorAll(SYNAPSE_ROOTS)];
+            // Nested panels are covered by their outer root.
+            return found.filter(root => !found.some(other => other !== root && other.contains(root)));
+        },
+        // Member numbers and messages typed into SYNAPSE inputs, and the chat box, keep what the player wrote.
+        skip: "#TextAreaChatLog, #InputChat, #ChatRoomChatLog",
     },
     {
         scope: "littlish",
