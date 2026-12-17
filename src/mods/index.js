@@ -14,7 +14,7 @@ import { translateBcplusRoomNotice } from "./bcplusRooms.js";
 import { setupBcxCanvas, translateBcxLog } from "./bcxCanvas.js";
 import { translateModText } from "./modSurfaces.js";
 import { setupModDomObserver, isEchsLoaded, isSynapseLoaded } from "./modDom.js";
-import { translateSynapseNotice } from "./synapse.js";
+import { translateSynapseNotice, translateSynapseEmote } from "./synapse.js";
 import { setupEchsCanvas } from "./echsCanvas.js";
 import { isGaliaLoaded, galiaPreferenceText, setupGaliaCanvas, setupGaliaChat, setupGaliaRadialMenu } from "./galia.js";
 
@@ -99,6 +99,9 @@ export function setupMods(mod, addCleanup) {
         // EmeryBC interactions: Action (name inside Content) and Emote lines.
         const ebc = on() ? translateEbcMessage(data, GEN.surfaces?.[activeLang()], activeLang()) : undefined;
         if (ebc) return next([ebc, ...args.slice(1)]);
+        // SYNAPSE forced emotes; the viewer need not run SYNAPSE.
+        const synapseEmote = on() ? translateSynapseEmote(data, surface("synapseEmotes")) : undefined;
+        if (synapseEmote) return next([synapseEmote, ...args.slice(1)]);
         if (on() && data && ["Action", "Activity"].includes(data.Type) && data.Content && Array.isArray(data.Dictionary)) {
             const tag = data.Type === "Activity"
                 ? `MISSING ACTIVITY DESCRIPTION FOR KEYWORD ${data.Content}`

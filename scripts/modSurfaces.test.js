@@ -5,7 +5,7 @@ import { parseHTML } from "linkedom";
 import { generateDict } from "./gen-dict.js";
 import { translateModText, allowPartialLists } from "../src/mods/modSurfaces.js";
 import { setupModDomObserver, isEchsLoaded, isSynapseLoaded } from "../src/mods/modDom.js";
-import { translateSynapseNotice, SYNAPSE_LIST_SEPARATORS } from "../src/mods/synapse.js";
+import { translateSynapseNotice, translateSynapseEmote, SYNAPSE_LIST_SEPARATORS } from "../src/mods/synapse.js";
 
 const generated = generateDict();
 const dictionaries = generated.surfaces;
@@ -20,6 +20,8 @@ test("ECHS, Littlish and SYNAPSE dictionaries have unique keys, matching placeho
         for (const [source, target] of Object.entries(read(mod))) {
             assert.ok(source.trim() && target.trim(), source);
             assert.deepEqual(placeholders(target), placeholders(source), `${mod}: ${source}`);
+            // A repeated name keeps only the last captured value ("99/99 notes collected").
+            assert.equal(new Set(placeholders(source)).size, placeholders(source).length, `${mod}: repeated placeholder in ${source}`);
             assert.ok(dictionaries.TW[mod][source], `${mod}: no TW for ${source}`);
             assert.notEqual(dictionaries.CN[mod][source], source, `${mod}: untranslated ${source}`);
         }
@@ -233,3 +235,17 @@ test("SYNAPSE composed text: marks, lists and whole guide paragraphs", () => {
     assert.equal(cn("TS-07 Warden (standard)"), "TS-07 典狱长（标准）");
 });
 
+
+test("SYNAPSE journal counts, typed lines, multi-line notices and forced emotes", () => {
+    const tw = allowPartialLists(dictionaries.TW.synapse, SYNAPSE_LIST_SEPARATORS);
+    assert.match(translateModText("1 of 99 notes collected. Notes arrive every so often while you play; everyone's journal is different, so compare with others.", tw), /^已收集 1\/99 /);
+    assert.equal(translateModText("FRAGMENT · 1/44", tw), "碎片 · 1/44");
+    assert.equal(translateModText("“I am listening.”", tw), "“I am listening.”（我在聆聽。）", "the English to type stays");
+    assert.equal(translateModText("Your new limits take effect: 2 items removed, 1 cyberlock opened.", tw), "你的新限制已生效：已移除 2 件道具，已開啟 1 個賽博鎖。");
+    const list = translateSynapseNotice("<span style=\"a\">[BCI] Identified signals:\n  Rei (123) — 5m ago — signal faded</span>", tw);
+    assert.match(list, /已識別的訊號：\n\s+Rei（123）— 5 分鐘前 — 訊號已淡去/);
+    const sent = { Type: "Emote", Content: "bites their lip and goes quiet." };
+    assert.equal(translateSynapseEmote(sent, dictionaries.TW.synapseEmotes).Content, "咬著嘴唇安靜了下來。");
+    assert.equal(sent.Content, "bites their lip and goes quiet.");
+    assert.equal(translateSynapseEmote({ ...sent, Type: "Chat" }, dictionaries.TW.synapseEmotes), undefined);
+});
