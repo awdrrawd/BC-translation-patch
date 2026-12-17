@@ -66,6 +66,7 @@ function harness(extra = {}) {
         document: window.document, MutationObserver: window.MutationObserver,
         setInterval(fn) { poll = fn; return 1; }, clearInterval() { poll = null; },
         requestIdleCallback(fn) { work.set(++id, fn); return id; }, cancelIdleCallback(key) { work.delete(key); },
+        requestAnimationFrame(fn) { work.set(++id, fn); return id; }, cancelAnimationFrame(key) { work.delete(key); },
         ...extra,
     };
     const flush = async () => {
@@ -75,7 +76,14 @@ function harness(extra = {}) {
         }
         assert.equal(work.size, 0, "observer must settle, not loop on its translations");
     };
-    return { window, env, flush, cleanups, setLang: value => { lang = value; }, getLang: () => lang, poll: () => poll() };
+    // One animation frame: what the browser would run before its next paint.
+    const frame = async () => {
+        await Promise.resolve();
+        const jobs = [...work];
+        for (const [key, fn] of jobs) { work.delete(key); fn({ didTimeout: false, timeRemaining: () => 10 }); }
+        return jobs.length;
+    };
+    return { window, env, flush, frame, pending: () => work.size, cleanups, setLang: value => { lang = value; }, getLang: () => lang, poll: () => poll() };
 }
 
 test("Littlish Club DOM translates only while its subscreen is open and leaves typed text and chat alone", async () => {
@@ -208,6 +216,65 @@ test("SYNAPSE panels are translated only for the real add-on; typed text, inputs
     h.cleanups.forEach(fn => fn());
     assert.equal(body.querySelector("#synapse-hub h3").textContent, "BEHAVIORAL COMPLIANCE UNIT");
     assert.equal(body.querySelector("dt").textContent, "Willpower");
+});
+
+test("SYNAPSE hub re-renders are translated in the next frame (before paint) and never queue a second pass", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "SYNAPSE" }] } });
+    const doc = h.window.document, body = doc.body;
+    body.innerHTML = `<div id=\"synapse-hub\"><div class=\"tabs\"></div><div class=\"body\"></div></div>`;
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    await h.flush();
+    const rebuild = () => {
+        const hub = doc.getElementById("synapse-hub");
+        const tabs = hub.querySelector(".tabs"), content = hub.querySelector(".body");
+        tabs.replaceChildren(); content.replaceChildren();
+        const tab = doc.createElement("button"); tab.textContent = "Connections"; tabs.append(tab);
+        const h4 = doc.createElement("h4"); h4.textContent = "JOURNAL";
+        const row = doc.createElement("span"); row.textContent = "3 min left";
+        const field = doc.createElement("input"); field.setAttribute("placeholder", "member number");
+        content.append(h4, row, field);
+    };
+    for (let round = 0; round < 3; round++) {
+        rebuild();
+        // The browser's next step after the script that rebuilt the panel: exactly one frame job, no idle wait.
+        assert.equal(await h.frame(), 1, "one frame job covers the whole rebuilt panel");
+        const hub = doc.getElementById("synapse-hub");
+        assert.equal(hub.querySelector("button").textContent, "连接");
+        assert.equal(hub.querySelector("span").textContent, "剩余 3 分钟");
+        assert.equal(hub.querySelector("h4").textContent, "日志");
+        assert.equal(hub.querySelector("input").getAttribute("placeholder"), "member number");
+        await Promise.resolve();
+        assert.equal(h.pending(), 0, "our own writes must not schedule another pass");
+    }
+    h.cleanups.forEach(fn => fn());
+});
+
+test("SYNAPSE panels without an id or class (Intuition, Leash) and new top-level panels are found at once, not on the next poll", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "SYNAPSE" }] } });
+    const doc = h.window.document, body = doc.body;
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    await h.flush();
+    const prompt = doc.createElement("div");
+    prompt.setAttribute("style", "position: fixed; right: 16px; bottom: 16px; z-index: 99996; width: min(340px, calc(100vw - 32px))");
+    const title = doc.createElement("div"); title.textContent = "Intuition"; prompt.append(title);
+    const leash = doc.createElement("div");
+    leash.setAttribute("style", "position:fixed;left:50%;bottom:12%;z-index:99999");
+    const label = doc.createElement("div"); label.textContent = "BCU // LEASH"; leash.append(label);
+    const stranger = doc.createElement("div");
+    stranger.setAttribute("style", "position:fixed;z-index:5");
+    const other = doc.createElement("div"); other.textContent = "Intuition"; stranger.append(other);
+    body.append(prompt, leash, stranger);
+    await h.frame(); // no h.poll(): the <body> observer found them
+    assert.equal(title.textContent, translateModText("Intuition", dictionaries.CN.synapse));
+    assert.equal(label.textContent, translateModText("BCU // LEASH", dictionaries.CN.synapse));
+    assert.equal(other.textContent, "Intuition", "unrelated fixed elements are not SYNAPSE's");
+    prompt.remove();
+    await h.frame(); // closing a panel releases its observer
+    title.textContent = "Intuition";
+    await h.flush();
+    assert.equal(title.textContent, "Intuition", "a closed panel is no longer watched");
+    h.cleanups.forEach(fn => fn());
+    assert.equal(label.textContent, "BCU // LEASH");
 });
 
 test("SYNAPSE chat notices keep their wrapper, are re-escaped and only translate known text", () => {
