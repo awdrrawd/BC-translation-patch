@@ -2,6 +2,24 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 完善 SYNAPSE 翻譯（指南、數值說明、組合字串）
+
+**背景**：實機畫面仍有大量英文：指南與數值說明整段未翻、特質效果只翻到前綴、上鎖按鈕（🔒）與按鈕／標題缺詞。核對版本仍為 0.2.42。
+
+**原因**：
+- 指南與數值說明把「是什麼／提升／降低／作用」串成單一文字節點，字典只有分句。
+- `{stat}: {value}` 之類的寬鬆模板比對到整段 innerHTML，吞掉 `<b>Raised by: </b>…`。
+- 模板先於前綴標記比對，`🔒 …`、`▸ …` 被當成擷取值的一部分。
+- `a; b`、`a · b` 清單沒有逐項翻譯。
+
+**修正**：
+- `translations/mods/synapse/ui.json`：補按鈕、全大寫標題、等級／層級／測試信號名稱、稱號、特質名稱（顏色）、指南整段與組合字串；特質效果模板改用 `{#n}`。
+- `src/mods/modSurfaces.js`：`🔒` 列為前綴標記；帶標記且其餘部分是完整詞條時優先於模板；`allowPartialLists` 可指定分隔符；全為已知詞條的清單優先於模板。
+- `src/mods/modDom.js`、`src/mods/synapse.js`：SYNAPSE 只以 `; `、` · ` 拆清單（避免拆壞含逗號的長句），且不做 innerHTML 整段比對。
+- `scripts/modSurfaces.test.js`：新增組合字串回歸測試。
+
+**限制**：以模擬遊戲環境渲染面板驗證，未在實際連線遊戲中驗證；調教程式執行中視窗、接觸（Reach）選單與挑戰流程未逐一渲染。刻意不翻的項目不變。
+
 ## 2026-12 新增 SYNAPSE（Behavioral Compliance Initiative）翻譯
 
 **來源**：[sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc)（核對版本 0.2.42，ModSDK 登錄名稱 `SYNAPSE`）。SYNAPSE 是以 TypeScript 寫成的 RPG 插件，介面全是自建 DOM 面板，聊天室內只有 `[BCI] …` 本機通知。

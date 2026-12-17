@@ -9,15 +9,15 @@ const NUMBER = "\\d+(?:\\.\\d+)?";
 const PLACEHOLDER = /\{(#?)(\w+)\}/g;
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const normalize = text => text.replace(/\s+/g, " ").trim();
-// Marks drawn before a label (checkbox state, list bullets, disclosure arrows).
-const PREFIX = /^([✓✔☑☐↺▸▾+−-]+\s+)(\S.*)$/s;
+// Marks drawn before a label (checkbox state, list bullets, disclosure arrows, locks).
+const PREFIX = /^((?:[✓✔☑☐↺▸▾+−-]|🔒)+\s+)(\S.*)$/s;
 // A whole label wrapped in square brackets, e.g. a depth tier drawn as "[Drifting]".
 const BRACKETED = /^\[([^\[\]]+)\]$/;
 const MAX_CACHE = 512;
 
 const compiled = new WeakMap();
 // Dictionaries that opt in to translating "a, b, c" captures item by item (see allowPartialLists).
-const partialLists = new WeakSet();
+const partialLists = new WeakMap(); // dictionary -> list separators to split on
 
 /**
  * Opt a dictionary in to partial list captures. By default a captured "a, b" / "a; b" list is only translated
@@ -26,10 +26,11 @@ const partialLists = new WeakSet();
  * Call it before the dictionary is first used.
  * @template {Record<string,string>|undefined} T
  * @param {T} map
+ * @param {string[]} [separators] pass a narrower set when the mod draws whole sentences with commas
  * @returns {T}
  */
-export function allowPartialLists(map) {
-    if (map) partialLists.add(map);
+export function allowPartialLists(map, separators = ["; ", ", "]) {
+    if (map) partialLists.set(map, separators);
     return map;
 }
 
@@ -60,7 +61,7 @@ function compile(map) {
     // The most specific (longest fixed text) template is tried first; equal runs fall back to the total fixed text,
     // so `"x" stops at: {tier}.` beats `"x" stops at: {value}`.
     rules.sort((a, b) => b.literal.length - a.literal.length || b.fixed - a.fixed);
-    entry = { exact, rules, cache: new Map(), partial: partialLists.has(map) };
+    entry = { exact, rules, cache: new Map(), partial: partialLists.has(map), separators: partialLists.get(map) ?? ["; ", ", "] };
     compiled.set(map, entry);
     return entry;
 }
@@ -69,28 +70,27 @@ function compile(map) {
 function translateFragment(fragment, entry, depth = 0) {
     const direct = entry.exact.get(normalize(fragment));
     if (direct !== undefined) return direct;
-    // Partial mode: a lone item may itself match a template ("Hat (not in the wardrobe)").
-    if (entry.partial && depth < 2) {
-        const whole = translateKey(normalize(fragment), entry, depth + 1);
-        if (whole !== undefined) return whole;
-    }
-    for (const separator of ["; ", ", "]) {
-        if (!fragment.includes(separator)) continue;
-        const parts = fragment.split(separator);
-        const join = separator === "; " ? "；" : "、";
+    const lists = entry.separators.filter(separator => fragment.includes(separator))
+        .map(separator => ({ parts: fragment.split(separator), join: separator === "; " ? "；" : separator === " · " ? " · " : "、" }));
+    // A list made only of known entries comes first, so no template can swallow it as one item.
+    for (const { parts, join } of lists) {
         if (parts.every(part => entry.exact.has(normalize(part)))) {
             return parts.map(part => entry.exact.get(normalize(part))).join(join);
         }
-        if (entry.partial && depth < 2) {
-            let hit = false;
-            const out = parts.map(part => {
-                const translated = translateKey(normalize(part), entry, depth + 1);
-                if (translated === undefined) return part;
-                hit = true;
-                return translated;
-            });
-            if (hit) return out.join(join);
-        }
+    }
+    if (!entry.partial || depth >= 2) return fragment;
+    // Partial mode: a lone item may itself match a template ("Hat (not in the wardrobe)").
+    const whole = translateKey(normalize(fragment), entry, depth + 1);
+    if (whole !== undefined) return whole;
+    for (const { parts, join } of lists) {
+        let hit = false;
+        const out = parts.map(part => {
+            const translated = translateKey(normalize(part), entry, depth + 1);
+            if (translated === undefined) return part;
+            hit = true;
+            return translated;
+        });
+        if (hit) return out.join(join);
     }
     return fragment;
 }
@@ -98,6 +98,14 @@ function translateFragment(fragment, entry, depth = 0) {
 function translateKey(key, entry, depth = 0) {
     const exact = entry.exact.get(key);
     if (exact !== undefined) return exact;
+    // A marked label wins over templates, which would otherwise take the mark as part of a captured value:
+    // when the rest is an exact entry, or behind a lock (the rest may itself be a template).
+    const prefixed = depth < 2 && PREFIX.exec(key);
+    if (prefixed) {
+        const rest = entry.exact.get(prefixed[2])
+            ?? (prefixed[1].startsWith("🔒") ? translateKey(prefixed[2], entry, depth + 1) : undefined);
+        if (rest !== undefined) return prefixed[1] + rest;
+    }
     for (const rule of entry.rules) {
         if (rule.literal && !key.includes(rule.literal)) continue;
         const match = rule.regex.exec(key);
@@ -108,7 +116,6 @@ function translateKey(key, entry, depth = 0) {
         });
         return rule.target.replace(PLACEHOLDER, (token, _hash, name) => values[name] ?? token);
     }
-    const prefixed = depth < 2 && PREFIX.exec(key);
     if (prefixed) {
         const rest = translateKey(prefixed[2], entry, depth + 1);
         if (rest !== undefined) return prefixed[1] + rest;
