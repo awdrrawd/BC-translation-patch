@@ -2,6 +2,22 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 修正 SYNAPSE 面板重繪時的英文閃爍
+
+核對版本 0.2.42。
+
+**問題**：SYNAPSE 主面板每 30 秒、以及每次紀錄變動後都會 `replaceChildren()` 整個重建；新節點先以英文畫出，翻譯排在 `requestIdleCallback`（最長等 200 ms），所以每次重繪都閃一下英文。新開的獨立面板則要等 500 ms 輪詢才被發現。
+
+**修正**（`src/mods/modDom.js`、`src/mods/idleBatch.js`）：
+- 改用 `requestAnimationFrame` 批次翻譯（與 LSCG 設定頁相同），在瀏覽器下一次繪製前完成，不再出現英文畫面。
+- 新增節點整棵子樹一次走訪，程式碼與略過區（聊天室、輸入框）整塊跳過；以往每個元素各排一個佇列項目，每次重繪約 13 個排程縮為 1 個，屬性讀取約減為 38%。
+- 翻譯自己寫入造成的 mutation 紀錄於批次結束後丟棄，不再為自己的寫入再跑一輪；批次開頭先收下其他 frame callback 留下的真實變動，不漏翻。
+- 以 `<body>` 直屬子節點的 childList 觀察即時發現／釋放面板（500 ms 輪詢保留作後備），新面板開啟當下就翻譯。
+- 補漏：`Intuition`、`BCU // LEASH`、旗標提案等沒有 id／class 的浮動提示（僅 inline `z-index: 99996/99999`），以往不在掃描範圍，現已納入。
+- `createFrameBatchProcessor` 新增選用的 `hooks.before / hooks.after`。
+
+**測試**：新增 hub 重繪（單一 frame、翻完不再排程）、無標記提示與即時發現／釋放的測試，以及 hooks 測試；測試用的 env 補上 `requestAnimationFrame`。
+
 ## 2026-12 修正 SYNAPSE 日誌、補聊天訊息翻譯
 
 核對版本 0.2.42。

@@ -62,6 +62,18 @@ test("frame-priority batches deduplicate work and do not wait for idle time", ()
     assert.equal(clock.jobs.size, 0);
 });
 
+test("frame batches run their before/after hooks once around each drained batch", () => {
+    const clock = scheduler(true), log = [];
+    const queue = createFrameBatchProcessor(item => log.push(item), clock.env, {
+        before: () => { log.push("before"); queue.push("late"); },
+        after: () => log.push("after"),
+    });
+    queue.push("a"); queue.push("a"); queue.push("b");
+    clock.run();
+    assert.deepEqual(log, ["before", "a", "b", "late", "after"], "work pushed by `before` joins the same batch");
+    queue.dispose();
+});
+
 test("zero idle budget waits, then timeout makes bounded progress", () => {
     const clock = scheduler(true), seen = [];
     const queue = createIdleBatchProcessor(item=>seen.push(item),clock.env);

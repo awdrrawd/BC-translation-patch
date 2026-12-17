@@ -1,4 +1,4 @@
-import { createIdleBatchProcessor } from "./idleBatch.js";
+import { createFrameBatchProcessor } from "./idleBatch.js";
 import { updateDisplay } from "./displayText.js";
 import { translateModText, allowPartialLists } from "./modSurfaces.js";
 import { SYNAPSE_LIST_SEPARATORS } from "./synapse.js";
@@ -29,11 +29,16 @@ const GALIA_PLAYER_TEXT = [
     '[data-ggc-chat-id]:not([data-ggc-chat-id="__club__"])',   // group chat tabs are named by players
 ].join(", ");
 
+// A few SYNAPSE prompts (Intuition, Leash, flag offers) are plain fixed-position divs with neither id nor class;
+// only their inline z-index marks them. Browsers serialise the style as "z-index: 99996", so both spacings are listed.
+const SYNAPSE_UNMARKED_PROMPTS = ["99996", "99999"].flatMap(z => [`body > div[style*="z-index:${z}"]`, `body > div[style*="z-index: ${z}"]`]);
+
 // Every top-level element SYNAPSE creates: ids of its panels and the classes of its shared windows.
 const SYNAPSE_ROOTS = [
     "#synapse-consent", "#synapse-hub", "#synapse-launcher", "#synapse-fault", "#synapse-sleep", "#synapse-solo",
     "#synapse-solo-run", "#synapse-integ-panel", "#synapse-arch-view", "#synapse-journal", "#synapse-guide",
     ".synapse-modal", ".synapse-sysw", ".synapse-choice", ".synapse-cmd", ".synapse-cmdwarn", ".synapse-stats", ".synapse-blood",
+    ...SYNAPSE_UNMARKED_PROMPTS,
 ].join(", ");
 
 /**
@@ -114,9 +119,12 @@ function update(node, property, read, write, adapter, dictionaries, lang) {
     });
 }
 
-/** Translate one element's own displayed text. Never touches values the player typed. */
-export function translateModElement(element, adapter, dictionaries, lang) {
-    if (element.closest(NEVER) || (adapter.skip && element.closest(adapter.skip))) return;
+/**
+ * Translate one element's own displayed text. Never touches values the player typed.
+ * `vetted` means the caller already checked that no ancestor is code or a skipped container.
+ */
+export function translateModElement(element, adapter, dictionaries, lang, vetted = false) {
+    if (!vetted && (element.closest(NEVER) || (adapter.skip && element.closest(adapter.skip)))) return;
 
     for (const attribute of ATTRIBUTES) {
         update(element, attribute, () => element.getAttribute(attribute), value => {
@@ -155,37 +163,72 @@ export function translateModElement(element, adapter, dictionaries, lang) {
     }
 }
 
+/**
+ * Translate a freshly added subtree in one walk. Code and skipped containers (the chat box ...) are cut off whole
+ * instead of being re-checked with closest() for every single element, which is what a rebuilt panel used to cost.
+ */
+export function translateModTree(root, adapter, dictionaries, lang) {
+    if (root.closest(NEVER) || (adapter.skip && root.closest(adapter.skip))) return;
+    const visit = element => {
+        translateModElement(element, adapter, dictionaries, lang, true);
+        // A snapshot: matching a whole rich-text block replaces its children.
+        for (const child of [...element.children]) {
+            if (child.matches(NEVER) || (adapter.skip && child.matches(adapter.skip))) continue;
+            visit(child);
+        }
+    };
+    visit(root);
+}
+
+/**
+ * Mod-owned panels that rebuild themselves (SYNAPSE's hub re-renders every 30 s and after each change) must never
+ * show a frame of English: new nodes are translated in the next animation frame, before the browser paints,
+ * and the records our own writes cause are dropped so a translation never queues another pass over itself.
+ * New top-level panels are found the moment they are added to <body> instead of on the next poll.
+ */
 export function setupModDomObserver(dictionaries, getLang, addCleanup, env = globalThis) {
     const document = env.document;
     const roots = new Map(); // root element -> { observer, adapter }
+    const whole = new Set(); // queued elements whose entire subtree is new
     let disposed = false;
 
     const adapterOf = element => {
         for (const [root, { adapter }] of roots) if (root === element || root.contains(element)) return adapter;
     };
-    const processor = createIdleBatchProcessor(element => {
+    const processor = createFrameBatchProcessor(element => {
+        const deep = whole.delete(element);
         const adapter = element.isConnected && adapterOf(element);
-        if (adapter) translateModElement(element, adapter, dictionaries, getLang());
-    }, env);
-    const collect = node => {
-        if (node?.nodeType === 3) { if (node.parentElement) processor.push(node.parentElement); return; }
-        if (node?.nodeType === 1) processor.push(node);
-        node?.querySelectorAll?.("*").forEach(element => processor.push(element));
+        if (!adapter) return;
+        if (deep) translateModTree(element, adapter, dictionaries, getLang());
+        else translateModElement(element, adapter, dictionaries, getLang());
+    }, env, {
+        // Changes other frame callbacks made earlier in this frame are real; ours are not.
+        before: () => roots.forEach(({ observer }) => onRecords(observer.takeRecords())),
+        after: () => roots.forEach(({ observer }) => observer.takeRecords()),
+    });
+    const queue = (element, subtree) => {
+        if (subtree) whole.add(element);
+        processor.push(element);
     };
+    const queueNode = node => {
+        if (node?.nodeType === 3) { if (node.parentElement) queue(node.parentElement, false); }
+        else if (node?.nodeType === 1) queue(node, true);
+    };
+    function onRecords(records) {
+        for (const record of records) {
+            if (record.type === "childList") {
+                if (record.target.nodeType === 1) queue(record.target, false);
+                record.addedNodes.forEach(queueNode);
+            } else if (record.type === "attributes") queue(record.target, false);
+            else queueNode(record.target);
+        }
+    }
     const watch = (root, adapter) => {
-        const observer = new env.MutationObserver(records => {
-            for (const record of records) {
-                if (record.type === "childList") {
-                    if (record.target.nodeType === 1) processor.push(record.target);
-                    record.addedNodes.forEach(collect);
-                } else if (record.type === "attributes") processor.push(record.target);
-                else collect(record.target);
-            }
-        });
+        const observer = new env.MutationObserver(onRecords);
         observer.observe(root, { subtree: true, childList: true, characterData: true,
             attributes: true, attributeFilter: [...ATTRIBUTES, "label"] });
         roots.set(root, { observer, adapter });
-        collect(root);
+        queue(root, true);
     };
     const discover = () => {
         if (disposed || document.hidden || !getLang()) return;
@@ -200,14 +243,18 @@ export function setupModDomObserver(dictionaries, getLang, addCleanup, env = glo
         }
         for (const [root, adapter] of wanted) if (!roots.has(root)) watch(root, adapter);
     };
-    const refresh = () => { discover(); roots.forEach((_, root) => collect(root)); };
+    const refresh = () => { discover(); roots.forEach((_, root) => queue(root, true)); };
 
-    // Look only for the few mod-owned roots; never scan the game's chat DOM.
+    // Mod panels are appended straight to <body>: watching only its direct children is nearly free and finds a new
+    // panel (or notices a closed one) at once. The slow poll stays for roots that appear deeper or by state alone.
+    const bodyObserver = document.body ? new env.MutationObserver(discover) : null;
+    bodyObserver?.observe(document.body, { childList: true });
     const timer = env.setInterval(discover, 500);
     document.addEventListener("bctp-language-change", refresh);
     addCleanup(() => {
         disposed = true;
         env.clearInterval(timer);
+        bodyObserver?.disconnect();
         const restore = [...roots.entries()];
         roots.forEach(({ observer }) => observer.disconnect());
         processor.dispose();

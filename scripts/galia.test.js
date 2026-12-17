@@ -162,6 +162,7 @@ function harness(extra = {}) {
         document: window.document, MutationObserver: window.MutationObserver,
         setInterval(fn) { poll = fn; return 1; }, clearInterval() { poll = null; },
         requestIdleCallback(fn) { work.set(++id, fn); return id; }, cancelIdleCallback(key) { work.delete(key); },
+        requestAnimationFrame(fn) { work.set(++id, fn); return id; }, cancelAnimationFrame(key) { work.delete(key); },
         bcModSdk: { getModsInfo: () => [{ name: "ClubGaming" }] },
         ...extra,
     };
