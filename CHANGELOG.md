@@ -20,6 +20,73 @@
 **結果**：`npm run diff`／`npm run diff -- --tw` 皆為 0 缺漏（上一輪殘留的 `Dust & Spiral` 隨識別鍵轉換消失）。
 
 **注意**：此轉換之後，**R134 客戶端**會對到帶 `$name` 的稱謂譯文而顯示字面 `$name`，且蛾翅選項會錯位；僅在線上版本已是 R135 時合併。若仍需同時支援 R134，需要依 `GameVersion` 分流的字典（本次未做）。以上皆未在實際連線遊戲中驗證畫面。
+## 2026-12 修正 SYNAPSE 面板重繪時的英文閃爍
+
+核對版本 0.2.42。
+
+**問題**：SYNAPSE 主面板每 30 秒、以及每次紀錄變動後都會 `replaceChildren()` 整個重建；新節點先以英文畫出，翻譯排在 `requestIdleCallback`（最長等 200 ms），所以每次重繪都閃一下英文。新開的獨立面板則要等 500 ms 輪詢才被發現。
+
+**修正**（`src/mods/modDom.js`、`src/mods/idleBatch.js`）：
+- 改用 `requestAnimationFrame` 批次翻譯（與 LSCG 設定頁相同），在瀏覽器下一次繪製前完成，不再出現英文畫面。
+- 新增節點整棵子樹一次走訪，程式碼與略過區（聊天室、輸入框）整塊跳過；以往每個元素各排一個佇列項目，每次重繪約 13 個排程縮為 1 個，屬性讀取約減為 38%。
+- 翻譯自己寫入造成的 mutation 紀錄於批次結束後丟棄，不再為自己的寫入再跑一輪；批次開頭先收下其他 frame callback 留下的真實變動，不漏翻。
+- 以 `<body>` 直屬子節點的 childList 觀察即時發現／釋放面板（500 ms 輪詢保留作後備），新面板開啟當下就翻譯。
+- 補漏：`Intuition`、`BCU // LEASH`、旗標提案等沒有 id／class 的浮動提示（僅 inline `z-index: 99996/99999`），以往不在掃描範圍，現已納入。
+- `createFrameBatchProcessor` 新增選用的 `hooks.before / hooks.after`。
+
+**測試**：新增 hub 重繪（單一 frame、翻完不再排程）、無標記提示與即時發現／釋放的測試，以及 hooks 測試；測試用的 env 補上 `requestAnimationFrame`。
+
+## 2026-12 修正 SYNAPSE 日誌、補聊天訊息翻譯
+
+核對版本 0.2.42。
+
+**修正**：
+- 日誌收集數顯示「99/99」：模板內同名佔位符 `{length}` 後者覆蓋前者；共 7 條詞條改用不同名稱，並新增測試防止再犯。
+- 日誌分類標題（`CLASSIFIED · 0/10` 等）與收到筆記的 `JOURNAL · …` 標頭未翻。
+- `/synapse` 多行輸出被寬鬆模板併成一行：改為先逐行翻譯。
+- 繁中用詞：「真即時間」「映象」「賬號」「對不上賬」。
+
+**新增**：
+- 注意力檢測、調教抄寫與指令台詞：保留要照打的英文原句，後面附中文。
+- 強制表情訊息（`translations/mods/synapse/emotes.json`）：整句相符才在顯示端翻譯，送出內容不變。
+- 故障指令字詞、解除限制／入侵到期／架構師修復等動態通知。
+
+**不翻**：`/synapse` 指令本身、輸入框預填字詞（判定依賴該英文字）、接管與改寫後代替玩家送出的發言。
+
+**限制**：以單元測試與模擬環境驗證，未在實際連線遊戲中驗證。
+
+## 2026-12 完善 SYNAPSE 翻譯（指南、數值說明、組合字串）
+
+**背景**：實機畫面仍有大量英文：指南與數值說明整段未翻、特質效果只翻到前綴、上鎖按鈕（🔒）與按鈕／標題缺詞。核對版本仍為 0.2.42。
+
+**原因**：
+- 指南與數值說明把「是什麼／提升／降低／作用」串成單一文字節點，字典只有分句。
+- `{stat}: {value}` 之類的寬鬆模板比對到整段 innerHTML，吞掉 `<b>Raised by: </b>…`。
+- 模板先於前綴標記比對，`🔒 …`、`▸ …` 被當成擷取值的一部分。
+- `a; b`、`a · b` 清單沒有逐項翻譯。
+
+**修正**：
+- `translations/mods/synapse/ui.json`：補按鈕、全大寫標題、等級／層級／測試信號名稱、稱號、特質名稱（顏色）、指南整段與組合字串；特質效果模板改用 `{#n}`。
+- `src/mods/modSurfaces.js`：`🔒` 列為前綴標記；帶標記且其餘部分是完整詞條時優先於模板；`allowPartialLists` 可指定分隔符；全為已知詞條的清單優先於模板。
+- `src/mods/modDom.js`、`src/mods/synapse.js`：SYNAPSE 只以 `; `、` · ` 拆清單（避免拆壞含逗號的長句），且不做 innerHTML 整段比對。
+- `scripts/modSurfaces.test.js`：新增組合字串回歸測試。
+
+**限制**：以模擬遊戲環境渲染面板驗證，未在實際連線遊戲中驗證；調教程式執行中視窗、接觸（Reach）選單與挑戰流程未逐一渲染。刻意不翻的項目不變。
+
+## 2026-12 新增 SYNAPSE（Behavioral Compliance Initiative）翻譯
+
+**來源**：[sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc)（核對版本 0.2.42，ModSDK 登錄名稱 `SYNAPSE`）。SYNAPSE 是以 TypeScript 寫成的 RPG 插件，介面全是自建 DOM 面板，聊天室內只有 `[BCI] …` 本機通知。
+
+**新增**：
+- `translations/mods/synapse/ui.json`：1,400 餘條簡中來源（同意頁、主面板各分頁、指南、日誌與傳訊、調教程式與模擬器、挑戰／入侵／世系／整合流程、故障提示、固件、指令說明），繁中由 OpenCC 與既有詞彙表生成。含 `{name}` 佔位符的模板；英文複數後綴（`signal{x1}`）展開為單／複數兩條鍵。
+- `scripts/gen-dict.js`：`synapse` 併入專屬字庫 `surfaces.<語言>.synapse`，不進全域 `modMenu`。
+- `src/mods/modDom.js`：新增 `isSynapseLoaded` 與 `synapse` DOM 配接器，只觀察 SYNAPSE 自己建立的面板，跳過聊天記錄與輸入框。
+- `src/mods/synapse.js`、`src/mods/index.js`：`ChatRoomSendLocal` 的 `[BCI]` 通知與耳語行，保留外層標記並重新跳脫。
+- `scripts/modSurfaces.test.js`：字庫唯一鍵／佔位符／TW 檢查納入 synapse；新增面板僅在 SYNAPSE 載入時翻譯、輸入值與聊天不動、語言切換與還原、通知包裝測試。
+
+**刻意不翻**：需要玩家照打的檢測短語與台詞、送進聊天室的動作旁白與強制短語、架構師專用面板、證書驗證錯誤原因。
+
+**限制**：未在實際連線遊戲中驗證畫面。部分句子由多個片段組成（例如已識別信號清單），整段不吻合時保持原文；SYNAPSE 的 Toast 通知（非聊天室畫面）尚未涵蓋。上游改版後需重新抽取並比對。
 
 ## 2026-12 補兩句來源不明動作、新增 EBC（EmeryBC）互動訊息翻譯
 

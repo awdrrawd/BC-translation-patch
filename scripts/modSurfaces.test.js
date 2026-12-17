@@ -3,22 +3,25 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseHTML } from "linkedom";
 import { generateDict } from "./gen-dict.js";
-import { translateModText } from "../src/mods/modSurfaces.js";
-import { setupModDomObserver, isEchsLoaded } from "../src/mods/modDom.js";
+import { translateModText, allowPartialLists } from "../src/mods/modSurfaces.js";
+import { setupModDomObserver, isEchsLoaded, isSynapseLoaded } from "../src/mods/modDom.js";
+import { translateSynapseNotice, translateSynapseEmote, SYNAPSE_LIST_SEPARATORS } from "../src/mods/synapse.js";
 
 const generated = generateDict();
 const dictionaries = generated.surfaces;
 const read = mod => JSON.parse(fs.readFileSync(new URL(`../translations/mods/${mod}/ui.json`, import.meta.url), "utf8"));
 const placeholders = text => [...text.matchAll(/\{#?\w+\}/g)].map(match => match[0]).sort();
 
-test("ECHS and Littlish dictionaries have unique keys, matching placeholders and a TW rendering", () => {
-    for (const mod of ["echs", "littlish"]) {
+test("ECHS, Littlish and SYNAPSE dictionaries have unique keys, matching placeholders and a TW rendering", () => {
+    for (const mod of ["echs", "littlish", "synapse"]) {
         const file = fs.readFileSync(new URL(`../translations/mods/${mod}/ui.json`, import.meta.url), "utf8");
         const keys = [...file.matchAll(/^  ("(?:[^"\\]|\\.)*"):/gm)].map(match => JSON.parse(match[1]));
         assert.equal(new Set(keys).size, keys.length, `${mod}: duplicate JSON keys`);
         for (const [source, target] of Object.entries(read(mod))) {
             assert.ok(source.trim() && target.trim(), source);
             assert.deepEqual(placeholders(target), placeholders(source), `${mod}: ${source}`);
+            // A repeated name keeps only the last captured value ("99/99 notes collected").
+            assert.equal(new Set(placeholders(source)).size, placeholders(source).length, `${mod}: repeated placeholder in ${source}`);
             assert.ok(dictionaries.TW[mod][source], `${mod}: no TW for ${source}`);
             assert.notEqual(dictionaries.CN[mod][source], source, `${mod}: untranslated ${source}`);
         }
@@ -63,6 +66,7 @@ function harness(extra = {}) {
         document: window.document, MutationObserver: window.MutationObserver,
         setInterval(fn) { poll = fn; return 1; }, clearInterval() { poll = null; },
         requestIdleCallback(fn) { work.set(++id, fn); return id; }, cancelIdleCallback(key) { work.delete(key); },
+        requestAnimationFrame(fn) { work.set(++id, fn); return id; }, cancelAnimationFrame(key) { work.delete(key); },
         ...extra,
     };
     const flush = async () => {
@@ -72,7 +76,14 @@ function harness(extra = {}) {
         }
         assert.equal(work.size, 0, "observer must settle, not loop on its translations");
     };
-    return { window, env, flush, cleanups, setLang: value => { lang = value; }, getLang: () => lang, poll: () => poll() };
+    // One animation frame: what the browser would run before its next paint.
+    const frame = async () => {
+        await Promise.resolve();
+        const jobs = [...work];
+        for (const [key, fn] of jobs) { work.delete(key); fn({ didTimeout: false, timeRemaining: () => 10 }); }
+        return jobs.length;
+    };
+    return { window, env, flush, frame, pending: () => work.size, cleanups, setLang: value => { lang = value; }, getLang: () => lang, poll: () => poll() };
 }
 
 test("Littlish Club DOM translates only while its subscreen is open and leaves typed text and chat alone", async () => {
@@ -162,4 +173,146 @@ test("ECHS popup descriptions and chip rows are translated; the /echs command li
     h.cleanups.forEach(fn => fn());
     assert.equal(chips[0].textContent, "details");
     assert.equal(descs[3].textContent, "Rei turned off Cannot Move");
+});
+
+test("SYNAPSE panels are translated only for the real add-on; typed text, inputs and the chat stay as written", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "SomethingElse" }] } });
+    const body = h.window.document.body;
+    body.innerHTML = `<div id="TextAreaChatLog"><div>Safeword (Ctrl+Alt+S)</div></div>
+        <div id="synapse-hub"><h3>BEHAVIORAL COMPLIANCE UNIT</h3>
+            <button title="Choose what the unit may do to you"></button>
+            <div class="synapse-modal" id="synapse-guide"><dt>Willpower</dt><dd>Your resistance. 0–100, starts at 20.</dd></div>
+            <span>Connection to Rei dissolved. They won't be told.</span>
+            <span>3 min left</span><input id="member" placeholder="member number" value="Safeword"></div>
+        <div id="other"><button>Safeword (Ctrl+Alt+S)</button></div>`;
+    // Built with textContent (one text node, as in a browser): linkedom splits parsed text at "&amp;".
+    body.querySelector("#synapse-hub button").textContent = "⚙ Limits & settings";
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    await h.flush();
+    assert.equal(isSynapseLoaded(h.env), false);
+    assert.equal(body.querySelector("#synapse-hub h3").textContent, "BEHAVIORAL COMPLIANCE UNIT", "other add-ons only: untouched");
+    h.env.bcModSdk.getModsInfo = () => [{ name: "SYNAPSE" }];
+    h.poll(); await h.flush();
+    assert.equal(isSynapseLoaded(h.env), true);
+    assert.equal(body.querySelector("#synapse-hub h3").textContent, "行为合规单元");
+    assert.equal(body.querySelector("#synapse-hub button").textContent, "⚙ 限制与设置");
+    assert.equal(body.querySelector("#synapse-hub button").getAttribute("title"), "选择单元可以对你做什么");
+    assert.equal(body.querySelector("dt").textContent, "意志力");
+    assert.equal(body.querySelector("dd").textContent, "你的抵抗力。0–100，初始为 20。");
+    const spans = body.querySelectorAll("#synapse-hub > span");
+    assert.equal(spans[0].textContent, "与 Rei 的连接已解除。对方不会收到通知。", "player names are captured, not translated");
+    assert.equal(spans[1].textContent, "剩余 3 分钟");
+    assert.equal(body.querySelector("#member").getAttribute("placeholder"), "member number", "no entry: left as is");
+    assert.equal(body.querySelector("#member").value, "Safeword", "typed values never change");
+    assert.equal(body.querySelector("#TextAreaChatLog div").textContent, "Safeword (Ctrl+Alt+S)");
+    assert.equal(body.querySelector("#other button").textContent, "Safeword (Ctrl+Alt+S)", "only SYNAPSE-owned panels are scanned");
+    // Guide opens later (nested modal is covered by the hub root; a standalone one is found on the next poll).
+    body.insertAdjacentHTML("beforeend", `<div class="synapse-modal" id="synapse-journal"><h3>JOURNAL</h3><p>Nothing yet. Spend some time in a chat room.</p></div>`);
+    h.poll(); await h.flush();
+    assert.equal(body.querySelector("#synapse-journal p").textContent, "暂无记录。请在聊天室里待一会儿。");
+    h.setLang("TW");
+    h.window.document.dispatchEvent(new h.window.Event("bctp-language-change")); await h.flush();
+    assert.equal(body.querySelector("#synapse-hub h3").textContent, "行為合規單元");
+    h.cleanups.forEach(fn => fn());
+    assert.equal(body.querySelector("#synapse-hub h3").textContent, "BEHAVIORAL COMPLIANCE UNIT");
+    assert.equal(body.querySelector("dt").textContent, "Willpower");
+});
+
+test("SYNAPSE hub re-renders are translated in the next frame (before paint) and never queue a second pass", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "SYNAPSE" }] } });
+    const doc = h.window.document, body = doc.body;
+    body.innerHTML = `<div id=\"synapse-hub\"><div class=\"tabs\"></div><div class=\"body\"></div></div>`;
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    await h.flush();
+    const rebuild = () => {
+        const hub = doc.getElementById("synapse-hub");
+        const tabs = hub.querySelector(".tabs"), content = hub.querySelector(".body");
+        tabs.replaceChildren(); content.replaceChildren();
+        const tab = doc.createElement("button"); tab.textContent = "Connections"; tabs.append(tab);
+        const h4 = doc.createElement("h4"); h4.textContent = "JOURNAL";
+        const row = doc.createElement("span"); row.textContent = "3 min left";
+        const field = doc.createElement("input"); field.setAttribute("placeholder", "member number");
+        content.append(h4, row, field);
+    };
+    for (let round = 0; round < 3; round++) {
+        rebuild();
+        // The browser's next step after the script that rebuilt the panel: exactly one frame job, no idle wait.
+        assert.equal(await h.frame(), 1, "one frame job covers the whole rebuilt panel");
+        const hub = doc.getElementById("synapse-hub");
+        assert.equal(hub.querySelector("button").textContent, "连接");
+        assert.equal(hub.querySelector("span").textContent, "剩余 3 分钟");
+        assert.equal(hub.querySelector("h4").textContent, "日志");
+        assert.equal(hub.querySelector("input").getAttribute("placeholder"), "member number");
+        await Promise.resolve();
+        assert.equal(h.pending(), 0, "our own writes must not schedule another pass");
+    }
+    h.cleanups.forEach(fn => fn());
+});
+
+test("SYNAPSE panels without an id or class (Intuition, Leash) and new top-level panels are found at once, not on the next poll", async () => {
+    const h = harness({ bcModSdk: { getModsInfo: () => [{ name: "SYNAPSE" }] } });
+    const doc = h.window.document, body = doc.body;
+    setupModDomObserver(dictionaries, h.getLang, fn => h.cleanups.push(fn), h.env);
+    await h.flush();
+    const prompt = doc.createElement("div");
+    prompt.setAttribute("style", "position: fixed; right: 16px; bottom: 16px; z-index: 99996; width: min(340px, calc(100vw - 32px))");
+    const title = doc.createElement("div"); title.textContent = "Intuition"; prompt.append(title);
+    const leash = doc.createElement("div");
+    leash.setAttribute("style", "position:fixed;left:50%;bottom:12%;z-index:99999");
+    const label = doc.createElement("div"); label.textContent = "BCU // LEASH"; leash.append(label);
+    const stranger = doc.createElement("div");
+    stranger.setAttribute("style", "position:fixed;z-index:5");
+    const other = doc.createElement("div"); other.textContent = "Intuition"; stranger.append(other);
+    body.append(prompt, leash, stranger);
+    await h.frame(); // no h.poll(): the <body> observer found them
+    assert.equal(title.textContent, translateModText("Intuition", dictionaries.CN.synapse));
+    assert.equal(label.textContent, translateModText("BCU // LEASH", dictionaries.CN.synapse));
+    assert.equal(other.textContent, "Intuition", "unrelated fixed elements are not SYNAPSE's");
+    prompt.remove();
+    await h.frame(); // closing a panel releases its observer
+    title.textContent = "Intuition";
+    await h.flush();
+    assert.equal(title.textContent, "Intuition", "a closed panel is no longer watched");
+    h.cleanups.forEach(fn => fn());
+    assert.equal(label.textContent, "BCU // LEASH");
+});
+
+test("SYNAPSE chat notices keep their wrapper, are re-escaped and only translate known text", () => {
+    const cn = dictionaries.CN.synapse, tw = dictionaries.TW.synapse;
+    const notice = text => `<span style="color:#7fdcb4;font-family:monospace;white-space:pre-wrap">[BCI] ${text}</span>`;
+    assert.equal(translateSynapseNotice(notice("Limits updated."), cn), notice("限制已更新。"));
+    assert.equal(translateSynapseNotice(notice("Limits updated."), tw), notice("限制已更新。"));
+    assert.equal(translateSynapseNotice(notice("Connection to Rei &amp; Co dissolved. They won&#39;t be told."), cn), notice("与 Rei &amp; Co 的连接已解除。对方不会收到通知。"));
+    assert.equal(translateSynapseNotice(notice("Something SYNAPSE never says."), cn), undefined);
+    assert.equal(translateSynapseNotice("<span>[BCI] Limits updated.</span> <b>x</b>", cn), undefined);
+    assert.equal(translateSynapseNotice("Limits updated.", cn), undefined, "plain chat text is not a notice");
+    assert.equal(translateSynapseNotice(notice("Limits updated."), undefined), undefined);
+});
+
+test("SYNAPSE composed text: marks, lists and whole guide paragraphs", () => {
+    const map = allowPartialLists({ ...dictionaries.CN.synapse }, SYNAPSE_LIST_SEPARATORS);
+    const cn = text => translateModText(text, map);
+    assert.equal(cn("🔒 Break hold"), "🔒 挣脱控制");
+    assert.equal(cn("🔒 Willpower · 5% risk"), "🔒 意志力 · 风险 5%");
+    assert.equal(cn("Your trait: +1% attack in challenges; +1% defense in challenges."),
+        "你的特质：挑战中攻击 +1%；挑战中防御 +1%。");
+    assert.equal(cn("Integration 8 · In ≥ 50 · gen ≤ 5"), "融合度 8 · 影响力 ≥ 50 · 世代 ≤ 5");
+    assert.equal(cn("Unit active. Integration 1."), "单元已启用。融合度 1。");
+    assert.equal(cn("Standard Issue (Gray)"), "标准配发（灰）");
+    assert.equal(cn("TS-07 Warden (standard)"), "TS-07 典狱长（标准）");
+});
+
+
+test("SYNAPSE journal counts, typed lines, multi-line notices and forced emotes", () => {
+    const tw = allowPartialLists(dictionaries.TW.synapse, SYNAPSE_LIST_SEPARATORS);
+    assert.match(translateModText("1 of 99 notes collected. Notes arrive every so often while you play; everyone's journal is different, so compare with others.", tw), /^已收集 1\/99 /);
+    assert.equal(translateModText("FRAGMENT · 1/44", tw), "碎片 · 1/44");
+    assert.equal(translateModText("“I am listening.”", tw), "“I am listening.”（我在聆聽。）", "the English to type stays");
+    assert.equal(translateModText("Your new limits take effect: 2 items removed, 1 cyberlock opened.", tw), "你的新限制已生效：已移除 2 件道具，已開啟 1 個賽博鎖。");
+    const list = translateSynapseNotice("<span style=\"a\">[BCI] Identified signals:\n  Rei (123) — 5m ago — signal faded</span>", tw);
+    assert.match(list, /已識別的訊號：\n\s+Rei（123）— 5 分鐘前 — 訊號已淡去/);
+    const sent = { Type: "Emote", Content: "bites their lip and goes quiet." };
+    assert.equal(translateSynapseEmote(sent, dictionaries.TW.synapseEmotes).Content, "咬著嘴唇安靜了下來。");
+    assert.equal(sent.Content, "bites their lip and goes quiet.");
+    assert.equal(translateSynapseEmote({ ...sent, Type: "Chat" }, dictionaries.TW.synapseEmotes), undefined);
 });

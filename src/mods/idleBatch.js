@@ -64,8 +64,10 @@ export function createIdleBatchProcessor(processOne, env = globalThis) {
  * Frame-priority, deduplicated queue for small UI surfaces that must be translated
  * before their next paint. Keep this separate from idle batches: requestIdleCallback
  * may run after the user has already seen the original-language frame.
+ * Optional `hooks.before` runs just before a batch is drained (it may still push work, e.g. records other frame
+ * callbacks left pending) and `hooks.after` right after it (e.g. to drop the mutation records our own writes caused).
  */
-export function createFrameBatchProcessor(processOne, env = globalThis) {
+export function createFrameBatchProcessor(processOne, env = globalThis, hooks = {}) {
     const queue = new Set();
     let scheduled = false, disposed = false, handle, kind;
 
@@ -74,12 +76,14 @@ export function createFrameBatchProcessor(processOne, env = globalThis) {
         try {
             // A settings root is normally queued as one item. Drain the current frame's
             // work together so all text is ready before the browser paints that frame.
+            try { hooks.before?.(); } catch (error) { reportItemFailure(error); }
             const items = [...queue];
             queue.clear();
             for (const item of items) {
                 if (disposed) break;
                 try { processOne(item); } catch (error) { reportItemFailure(error); }
             }
+            if (!disposed) try { hooks.after?.(); } catch (error) { reportItemFailure(error); }
         } finally {
             scheduled = false;
             if (queue.size) schedule();

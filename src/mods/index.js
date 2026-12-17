@@ -13,7 +13,8 @@ import { setupBcplusObserver } from "./bcplus.js";
 import { translateBcplusRoomNotice } from "./bcplusRooms.js";
 import { setupBcxCanvas, translateBcxLog } from "./bcxCanvas.js";
 import { translateModText } from "./modSurfaces.js";
-import { setupModDomObserver, isEchsLoaded } from "./modDom.js";
+import { setupModDomObserver, isEchsLoaded, isSynapseLoaded } from "./modDom.js";
+import { translateSynapseNotice, translateSynapseEmote } from "./synapse.js";
 import { setupEchsCanvas } from "./echsCanvas.js";
 import { isGaliaLoaded, galiaPreferenceText, setupGaliaCanvas, setupGaliaChat, setupGaliaRadialMenu } from "./galia.js";
 
@@ -41,6 +42,13 @@ const galiaLoaded = () => {
     const now = Date.now();
     if (now - galiaState.at > 2000) galiaState = { at: now, loaded: isGaliaLoaded() };
     return galiaState.loaded;
+};
+// SYNAPSE draws its own DOM panels (modDom.js) and writes local notices into the chat (synapse.js).
+let synapseState = { at: 0, loaded: false };
+const synapseLoaded = () => {
+    const now = Date.now();
+    if (now - synapseState.at > 2000) synapseState = { at: now, loaded: isSynapseLoaded() };
+    return synapseState.loaded;
 };
 const surface = scope => activeLang() ? GEN.surfaces?.[activeLang()]?.[scope] : undefined;
 const galiaPrefText = text => galiaLoaded() ? galiaPreferenceText(text, surface("galia")) : undefined;
@@ -91,6 +99,9 @@ export function setupMods(mod, addCleanup) {
         // EmeryBC interactions: Action (name inside Content) and Emote lines.
         const ebc = on() ? translateEbcMessage(data, GEN.surfaces?.[activeLang()], activeLang()) : undefined;
         if (ebc) return next([ebc, ...args.slice(1)]);
+        // SYNAPSE forced emotes; the viewer need not run SYNAPSE.
+        const synapseEmote = on() ? translateSynapseEmote(data, surface("synapseEmotes")) : undefined;
+        if (synapseEmote) return next([synapseEmote, ...args.slice(1)]);
         if (on() && data && ["Action", "Activity"].includes(data.Type) && data.Content && Array.isArray(data.Dictionary)) {
             const tag = data.Type === "Activity"
                 ? `MISSING ACTIVITY DESCRIPTION FOR KEYWORD ${data.Content}`
@@ -118,7 +129,7 @@ export function setupMods(mod, addCleanup) {
             // ECHS wraps its private notices in [brackets]; translate the inside and keep the brackets.
             const bracketed = /^\[([\s\S]*)\]$/.exec(args[0]);
             const echs = bracketed && echsText(bracketed[1]);
-            const t = (echs && `[${echs}]`) || galiaLocalText(args[0]) || translateBcplusRoomNotice(args[0], GEN.surfaces, activeLang()) || tryMenu(args[0]);
+            const t = (echs && `[${echs}]`) || galiaLocalText(args[0]) || (synapseLoaded() ? translateSynapseNotice(args[0], surface("synapse")) : undefined) || translateBcplusRoomNotice(args[0], GEN.surfaces, activeLang()) || tryMenu(args[0]);
             if (t) args[0] = t;
         }
         return next(args);
