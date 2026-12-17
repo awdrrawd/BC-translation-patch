@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseHTML } from "linkedom";
 import { generateDict } from "./gen-dict.js";
-import { translateModText } from "../src/mods/modSurfaces.js";
+import { translateModText, allowPartialLists } from "../src/mods/modSurfaces.js";
 import { setupModDomObserver, isEchsLoaded, isSynapseLoaded } from "../src/mods/modDom.js";
-import { translateSynapseNotice } from "../src/mods/synapse.js";
+import { translateSynapseNotice, SYNAPSE_LIST_SEPARATORS } from "../src/mods/synapse.js";
 
 const generated = generateDict();
 const dictionaries = generated.surfaces;
@@ -219,3 +219,17 @@ test("SYNAPSE chat notices keep their wrapper, are re-escaped and only translate
     assert.equal(translateSynapseNotice("Limits updated.", cn), undefined, "plain chat text is not a notice");
     assert.equal(translateSynapseNotice(notice("Limits updated."), undefined), undefined);
 });
+
+test("SYNAPSE composed text: marks, lists and whole guide paragraphs", () => {
+    const map = allowPartialLists({ ...dictionaries.CN.synapse }, SYNAPSE_LIST_SEPARATORS);
+    const cn = text => translateModText(text, map);
+    assert.equal(cn("🔒 Break hold"), "🔒 挣脱控制");
+    assert.equal(cn("🔒 Willpower · 5% risk"), "🔒 意志力 · 风险 5%");
+    assert.equal(cn("Your trait: +1% attack in challenges; +1% defense in challenges."),
+        "你的特质：挑战中攻击 +1%；挑战中防御 +1%。");
+    assert.equal(cn("Integration 8 · In ≥ 50 · gen ≤ 5"), "融合度 8 · 影响力 ≥ 50 · 世代 ≤ 5");
+    assert.equal(cn("Unit active. Integration 1."), "单元已启用。融合度 1。");
+    assert.equal(cn("Standard Issue (Gray)"), "标准配发（灰）");
+    assert.equal(cn("TS-07 Warden (standard)"), "TS-07 典狱长（标准）");
+});
+

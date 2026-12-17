@@ -1,6 +1,7 @@
 import { createIdleBatchProcessor } from "./idleBatch.js";
 import { updateDisplay } from "./displayText.js";
-import { translateModText } from "./modSurfaces.js";
+import { translateModText, allowPartialLists } from "./modSurfaces.js";
+import { SYNAPSE_LIST_SEPARATORS } from "./synapse.js";
 
 // Code and anything the player edits never has its text replaced (attributes such as placeholder still can be).
 const NEVER = "script, style, code, pre";
@@ -55,6 +56,10 @@ export const MOD_DOM_ADAPTERS = [
         // SYNAPSE draws everything as its own DOM panels: consent page, hub, journal, guide, challenge/fault prompts,
         // the stat boxes and the system window. Roots are only those panels, never the chat log or the game DOM.
         scope: "synapse",
+        // Trait effects, requirements and designations are drawn as "a; b" or "a · b" in one text node.
+        partialLists: SYNAPSE_LIST_SEPARATORS,
+        // No entry contains markup, and templates like "{stat}: {value}" would swallow "<b>Raised by: </b>…".
+        plainText: true,
         enabled: isSynapseLoaded,
         roots: document => {
             const found = [...document.querySelectorAll(SYNAPSE_ROOTS)];
@@ -98,7 +103,8 @@ export const MOD_DOM_ADAPTERS = [
 ];
 
 function translateText(text, adapter, dictionaries, lang) {
-    return translateModText(text, dictionaries[lang]?.[adapter.scope]);
+    const map = dictionaries[lang]?.[adapter.scope];
+    return translateModText(text, adapter.partialLists ? allowPartialLists(map, adapter.partialLists) : map);
 }
 
 function update(node, property, read, write, adapter, dictionaries, lang) {
@@ -135,7 +141,7 @@ export function translateModElement(element, adapter, dictionaries, lang) {
 
     // Rich text such as "<b>Creator:</b> name" is split across nodes, so match the whole markup of
     // elements that mix their own text with child elements.
-    if (element.firstElementChild && [...element.childNodes].some(node => node.nodeType === 3 && node.data.trim())) {
+    if (!adapter.plainText && element.firstElementChild && [...element.childNodes].some(node => node.nodeType === 3 && node.data.trim())) {
         let matched = false;
         updateDisplay(element, "innerHTML", () => element.innerHTML, value => { element.innerHTML = value; }, source => {
             const translated = translateText(source, adapter, dictionaries, lang);
