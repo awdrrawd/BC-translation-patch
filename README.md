@@ -17,7 +17,7 @@
 | Littlish Club | [FurryZoi/Littlish-Club](https://github.com/FurryZoi/Littlish-Club) | 子畫面 DOM 選單 |
 | ECHS（Erotic Chat Hypnosis Suite） | [Dwfreegethub/HypnosisAddon](https://github.com/Dwfreegethub/HypnosisAddon) | 設定頁、設定精靈、彈窗、私人旁白、說明頁 |
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
-| SYNAPSE（Behavioral Compliance Initiative） | [sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc) | 同意頁、主面板（單元／房間／連接／入侵／信號）、日誌、指南、調教與模擬器、挑戰與故障提示、世系與整合面板、聊天室本機通知。架構師專用面板與玩家要照打的台詞不翻 |
+| SYNAPSE（Behavioral Compliance Initiative） | [sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc) | 同意頁、主面板（單元／房間／連接／入侵／信號）、日誌、指南、調教與模擬器、挑戰與故障提示、世系與整合面板、聊天室本機通知。固定的強制表情訊息（僅顯示端）。要照打的台詞保留英文並附中文；指令、預填字詞、代替玩家說出的發言與架構師專用面板不翻 |
 | EBC（EmeryBC） | [NekoEmery/EmeryBC](https://github.com/NekoEmery/EmeryBC) | 送進聊天室的固定互動訊息（快速動作、站位、玩具控制、安全詞、Kitty 互動與反應）。玩家自訂文字不翻 |
 | SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁（勾選項、按鈕、狀態列、服裝／動作列表、衣櫃列）。字典只在 SCE 載入時生效，優先序低於其他 mod |
 

@@ -242,6 +242,8 @@ export function generateDict() {
     // EmeryBC chat-room interactions: Action lines (name inside Content) and Emote lines (translations/mods/ebc/README.md).
     surfaceRaw.ebcActions = readJsonOptional(path.join(trRoot, "mods", "ebc", "actions.json"), {});
     surfaceRaw.ebcEmotes = readJsonOptional(path.join(trRoot, "mods", "ebc", "emotes.json"), {});
+    // SYNAPSE fixed emotes, sent as the player (translated on display only).
+    surfaceRaw.synapseEmotes = readJsonOptional(path.join(trRoot, "mods", "synapse", "emotes.json"), {});
     const surfaces = { CN: surfaceRaw, TW: {} };
     for (const [scope, entries] of Object.entries(surfaceRaw)) {
         surfaces.TW[scope] = Object.fromEntries(Object.entries(entries).map(([en, zh]) =>
