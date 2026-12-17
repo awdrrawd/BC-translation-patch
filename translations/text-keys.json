@@ -18198,7 +18198,7 @@
     ],
     [
       "ItemHandheldLaptopSelect",
-      "Select the laptop style"
+      "Customize the laptop"
     ],
     [
       "ItemHandheldLaptopSelectBase",
@@ -32206,15 +32206,15 @@
     ],
     [
       "WingsMothWingsOptiona0",
-      "Dust & Spiral"
+      "Folded Wings"
     ],
     [
       "WingsMothWingsOptiona1",
-      "Ring Wings"
+      "Ray Wings"
     ],
     [
       "WingsMothWingsOptiona2",
-      "Ray Wings"
+      "Ring Wings"
     ],
     [
       "WingsMothWingsOptiona3",
@@ -32222,15 +32222,15 @@
     ],
     [
       "WingsMothWingsOptionb1",
-      "Folded Wings"
+      "Dust"
     ],
     [
       "WingsMothWingsOptionb2",
-      "Dust & Spiral"
+      "Spiral"
     ],
     [
       "WingsMothWingsOptionb3",
-      "MothWings4"
+      "Dust & Spiral"
     ],
     [
       "ZipBondageZipFeetFull",
@@ -63318,23 +63318,23 @@
     ],
     [
       "TrialBy",
-      "On trial by"
+      "On trial by $name"
     ],
     [
       "CollaredBy",
-      "Collared by"
+      "Collared by $name"
     ],
     [
       "DatingWith",
-      "Dating"
+      "Dating $name"
     ],
     [
       "EngagedWith",
-      "Engaged to"
+      "Engaged to $name"
     ],
     [
       "MarriedWith",
-      "Married to"
+      "Married to $name"
     ],
     [
       "Days",

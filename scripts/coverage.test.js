@@ -6,7 +6,7 @@ import { parseCsv, missingStrings, isOnlineCsv } from "./diff-upstream.js";
 import { parseTxtPairs } from "./lib/parseTxt.js";
 import { walk } from "./lib/fsutil.js";
 import { generateDict } from "./gen-dict.js";
-import { withTextKeys, textKeyRows } from "./lib/textKeys.js";
+import { withTextKeys, textKeyRows, applyKeyOverrides } from "./lib/textKeys.js";
 
 test("text CSV keys tolerate empty rows and trailing columns without treating assets as text", () => {
  assert.deepEqual(textKeyRows(parseCsv('ColorChangeDisabled,No permission,,\n\nMenuDress,Dress\nMenuDress,Change clothes,'), true),
@@ -53,17 +53,54 @@ test("MainHall trailing CSV fields and duplicate tips follow TextCache semantics
  }
 });
 
-test("R133 InformationSheet identifiers resolve in the generated CN and TW dictionaries", () => {
+test("R135 InformationSheet identifiers resolve in the generated CN and TW dictionaries", () => {
  const { paths } = generateDict();
  for (const lang of ["CN", "TW"]) {
   const flat = paths[`Screens/Character/InformationSheet/Text_InformationSheet_${lang}.txt`];
   // R133 TranslationString searches the flat array, including translated values.
   const translate = key => flat[flat.indexOf(key) + 1];
-  for (const [key, english] of [["MemberNumber", "Member Number:"], ["TrialBy", "On trial by"], ["CollaredBy", "Collared by"], ["DatingWith", "Dating"], ["SkillSelfBondage", "Self-bondage:"]]) {
+  for (const [key, english] of [["MemberNumber", "Member Number:"], ["SkillSelfBondage", "Self-bondage:"]]) {
    assert.ok(flat.includes(key), key);
    assert.equal(translate(key), translate(english));
    assert.match(translate(key), /[\u3400-\u9fff]/);
   }
+  // R135 renders these with TextSubstitute({ $name }): a translation without `$name` silently drops the name.
+  for (const [key, english] of [["TrialBy", "On trial by $name"], ["CollaredBy", "Collared by $name"], ["DatingWith", "Dating $name"],
+   ["EngagedWith", "Engaged to $name"], ["MarriedWith", "Married to $name"]]) {
+   assert.ok(flat.includes(key), key);
+   assert.equal(translate(key), translate(english));
+   assert.match(translate(key), /[\u3400-\u9fff]/);
+   assert.ok(translate(key).includes("$name"), `${lang} ${key} must keep $name`);
+  }
+ }
+});
+
+test("text-keys.json English matches the R135 game CSV for every identifier that carries a placeholder", () => {
+ const keys = JSON.parse(fs.readFileSync("translations/text-keys.json", "utf8"));
+ const sheet = Object.fromEntries(keys["Screens/Character/InformationSheet/Text_InformationSheet"]);
+ for (const key of ["TrialBy", "CollaredBy", "DatingWith", "EngagedWith", "MarriedWith"]) {
+  assert.ok(sheet[key].endsWith(" $name"), `${key}: ${sheet[key]}`);
+ }
+ assert.equal(sheet.SkillModifierDuration, "Effect ends in $duration");
+});
+
+test("key overrides win over the English-keyed translation, only for identifiers present in that scope", () => {
+ const rows = [["A", "In"], ["B", "Out"]];
+ const pairs = withTextKeys([["In", "阴道"], ["Out", "露出"]], rows);
+ assert.deepEqual(applyKeyOverrides(pairs, { A: { CN: "收入" }, Gone: { CN: "不應出現" } }, "CN", rows)
+  .filter(([k]) => ["A", "B", "Gone"].includes(k)), [["A", "收入"], ["B", "露出"]]);
+ assert.deepEqual(applyKeyOverrides(pairs, { A: { CN: "收入" } }, "TW", rows), pairs, "no TW value: unchanged");
+ assert.equal(applyKeyOverrides(pairs, undefined, "CN", rows), pairs);
+});
+
+test("R135 Sallet hat 'In' (back hair tucked in) is not the anatomical 'In' of the shared English dictionary", () => {
+ const { paths } = generateDict();
+ for (const lang of ["CN", "TW"]) {
+  const flat = paths[`Assets/AssetStrings_${lang}.txt`];
+  const translate = key => flat[flat.indexOf(key) + 1];
+  assert.equal(translate("HatSalletOptionh0"), "收入");
+  assert.equal(translate("HatSalletOptionh1"), "露出");
+  assert.notEqual(translate("HatSalletOptionh0"), translate("In"), "the generic English `In` stays unchanged elsewhere");
  }
 });
 

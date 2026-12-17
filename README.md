@@ -267,7 +267,7 @@ TW 由 CN 機轉，出現不順的詞時：
 
 - 函式是否還存在、本體雜湊（與 ModSDK 的 `originalHash` 同一算法）是否與 `scripts/bc-compat-baseline.json` 相同。
 - 有差異時開一則 `bc-compat` issue；差異內容改變時更新內文並留言，差異全部消失後自動關閉（`scripts/bc-compat-issue.js`）。不阻擋 PR 與部署。
-- 本機：`npm run check:bc -- --bc-dir <BC 原始碼>`；確認掛鉤仍正確後加上 `--update` 重寫基準。基準目前為 R134。
+- 本機：`npm run check:bc -- --bc-dir <BC 原始碼>`；確認掛鉤仍正確後加上 `--update` 重寫基準。基準目前為 R135（鏡像 `bondageclub` 分支 `R135Beta2`；正式版若再改動 hook 目標，需重新比對並 `--update`）。
 - 測試：`scripts/bc-compat.test.js`、`scripts/bc-compat-issue.test.js`（含「基準恰好涵蓋程式實際掛鉤的函式」的檢查）。
 
 這與下方的「Fetch upstream texts」不同：後者比對的是翻譯文本缺漏，這裡檢查的是掛鉤的程式碼。

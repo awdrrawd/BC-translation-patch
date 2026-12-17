@@ -16,7 +16,7 @@ import * as OpenCC from "opencc-js";
 import { repoRoot } from "./lib/upstream.js";
 import { walk } from "./lib/fsutil.js";
 import { parseTxtPairs } from "./lib/parseTxt.js";
-import { withTextKeys } from "./lib/textKeys.js";
+import { withTextKeys, applyKeyOverrides } from "./lib/textKeys.js";
 
 import { DICTIONARY_KEYS } from "../src/schema.js";
 
@@ -66,6 +66,10 @@ const twForced = (base) => TW_FORCE_PREFIXES.some((p) => base === p || base.star
 
 export function generateDict() {
     const textKeys = readJsonOptional(path.join(trRoot, "text-keys.json"), {});
+    // 少數識別鍵的英文與別處撞名但語意不同，需逐鍵指定譯文（見 translations/key-overrides.json）。
+    const keyOverrides = readJsonOptional(path.join(trRoot, "key-overrides.json"), {});
+    const keyed = (pairs, base, language) =>
+        applyKeyOverrides(withTextKeys(pairs, textKeys[base]), keyOverrides[base], language, textKeys[base]);
     const officialTW = new Set(readJsonOptional(path.join(trRoot, "official-tw.json"), []));
 
     const converter = OpenCC.Converter({ from: "cn", to: "twp" });
@@ -138,7 +142,7 @@ export function generateDict() {
 
         // CN：有補充、或官方沒有此檔 → 輸出覆寫；否則交給官方
         if (hasExtra || !officialHasBase) {
-            paths[base + "_CN.txt"] = flat(withTextKeys(merged, textKeys[base]));
+            paths[base + "_CN.txt"] = flat(keyed(merged, base, "CN"));
             cnFiles++;
         }
 
@@ -149,7 +153,7 @@ export function generateDict() {
                 if (overrideMap.has(k)) return [en, overrideMap.get(k)];
                 return [en, applyTerms(converter(zh))];
             });
-            paths[base + "_TW.txt"] = flat(withTextKeys(twPairs, textKeys[base]));
+            paths[base + "_TW.txt"] = flat(keyed(twPairs, base, "TW"));
             twFiles++;
         }
     }
@@ -164,7 +168,7 @@ export function generateDict() {
         if (paths[target]) continue;
         const pairs = [];
         for (let i = 0; i < values.length; i += 2) pairs.push([values[i], values[i + 1]]);
-        paths[target] = flat(withTextKeys(pairs, textKeys[base]));
+        paths[target] = flat(keyed(pairs, base, match[2]));
     }
 
     // Chat sentence templates of SCE activities all start with one of the game's name tokens.
