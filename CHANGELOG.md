@@ -2,6 +2,25 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 確認「來源不明動作」為 BCAR+，補齊 208 句自動反應與固定訊息翻譯
+
+**來源確認**：`translations/mods/unknown/actions.json` 原有的 4 句（舔耳、梳頭、摸頭反應）逐句出現在 [DrBranestawm/BCAR](https://github.com/DrBranestawm/BCAR) 的 `script/bcar.js`（`typeAction`，貓／狗／狐狸三組），正式版與 `bcarBeta.js` 的句庫完全相同。BCAR+ 的 `ActivityBeeper()` 在被碰時以 `Content: "Beep"`、`Tag: "Beep"` 送出已替換好名字與代名詞的句子。
+
+**補齊翻譯**：
+- `translations/mods/unknown/` 改名為 `translations/mods/bcar/`（`actions.json`、`README.md`），建置期的字庫鍵由 `surfaces.unknownActions` 改為 `surfaces.bcarActions`，`gen-dict.js`、`src/mods/index.js`、測試與 README 同步改名。
+- `actions.json` 由 4 條補到 219 條：BCAR 全部 208 個不重複的自動反應模板（3 種動物 × 9 種觸碰，貓 73／狗 56／狐狸 103 句去重），加上 11 條固定訊息（晃耳朵、搖尾巴、扇／扑扇翅膀、`/fly`／`/land`、無翅膀飛行、被道具壓住無法飛行、被鍊子拖回地面、因自己的／被破壞的高潮而沒能離開）。
+- 代名詞處理：`%POSSESSIVE%`／`%PRONOUN%`／`%INTENSIVE%`（BCAR 只有 his／her／their 三組）只作比對，譯文改用名字，不出現他／她。例如 `%NAME%'s ears flop adorably as %OPP_NAME% pets %INTENSIVE%.` 譯為「%OPP_NAME%摸著%NAME%，%NAME%的耳朵可愛地垂了下來。」。`%ITEM%`（道具英文描述）原樣保留。
+- 既有 4 條的調整：舔耳那條的鍵由 `%OPP_POSSESSIVE%` 改為 BCAR 原文的 `%POSSESSIVE%`（被舔的是 `%NAME%` 自己的耳朵，本來就不是對方的）；`%NAME% 朝…` 去掉名字後的多餘空格，與其他條目一致。其餘譯文不變。
+- README：「支援的插件」表新增 BCAR+ 並連到 `DrBranestawm/BCAR`，目錄結構說明與 mod 說明同步更新。
+
+**修正：`Tag: "Beep"` 的訊息先前不會被翻譯**：`ChatRoomMessage` hook 對 `Content: "Beep"` 只找 `Tag: "msg"`。多數 mod 的 Beep 訊息是 `[{Tag:"Beep",Text:"msg"}, …, {Tag:"msg",Text:<句子>}]`，所以沒問題；但 BCAR+ 的自動反應與飛行警告只送 `[{Tag:"Beep",Text:<句子>}]`，找不到 `msg` 就整則略過。現在找不到 `msg` 時會退而求其次找 `Tag: "Beep"` 且 `Text` 不是 `"msg"` 的那一筆。行為不變的部分：有 `msg` 的訊息照舊；`Beep`／`Biep`／`Sonner` → `"msg"` 的本地化佔位項不會被動到；翻譯仍作用在複製出來的訊息，不改動收到的原物件。
+
+**注意事項**：`%OPP_NAME%` 比對任意文字，而模板依檔案順序「先符合者勝」。`… as %OPP_NAME% delicately licks %POSSESSIVE% ear.` 會被較寬鬆的 `… as %OPP_NAME% licks %POSSESSIVE% ear.` 搶先比對成 `%OPP_NAME% = "爱丽丝 delicately"`，因此前者排在前面；新增模板若只是另一句多了副詞，也要排在前面（README 已註明）。
+
+**測試**：`scripts/surfaces.test.js` 的 BCAR 測試改為逐條驗證——佔位符合法、譯文不含代名詞佔位符、`her`／`his`／`their` 三組各自能還原、括號與前後空白保留、中文名字不經 OpenCC，且不被 `lscgMessages`／`necklaceActions`／製作分享搶先比對，也不被 `bcarActions` 內較前面的模板遮蔽。`scripts/runtime.test.js` 新增 `Tag: "Beep"` 訊息被翻譯、原物件不被改寫、`msg` 本地化佔位項不被動到、未知文字原樣放行。`npm run check` 通過（157 項測試）。
+
+**尚未涵蓋**：BCAR+ 的設定畫面、`/bcar` 指令說明與 `ChatRoomSendLocal` 本機提示；移除道具時送給對方的悄悄話通知。**未在實際連線遊戲中驗證畫面**（尤其是 `Tag: "Beep"` 的接收路徑，目前僅以單元測試與 BC 的 Beep 訊息格式推定）。
+
 ## 2026-12 對齊 R135 正式版：掛鉤基準改為 R135、修正 `/help` 標題殘留 `<strong>` 標籤
 
 **背景**：鏡像 `bondageclub` 分支已由 `R135Beta2` 更新為 `GameVersion = "R135"` 正式版，逐項對照 R135 `CHANGELOG.md` 與原始碼。

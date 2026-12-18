@@ -166,39 +166,65 @@ test("LSCG substituted messages cover every added template and blank departure t
 });
 import { setupDomObserver } from "../src/mods/domObserver.js";
 
-test("unknown-source action messages translate from their own dictionary, apart from lscgMessages", async()=>{
+test("BCAR+ action messages translate from their own dictionary, apart from lscgMessages", async()=>{
  const {translateLscgMessage:t}=await import("../src/mods/lscgMessages.js");
+ const {translateNecklaceAction}=await import("../src/mods/necklaceActions.js");
  const all=generateDict().surfaces;
  // Player IDs are runtime values: never hardcode them. Use arbitrary IDs, including a simplified-Chinese one
  // to prove captured names are inserted as-is and never pass through OpenCC.
  const self="Alice", other="爱丽丝";
- const fill=(text,pronoun="her")=>text.replace(/%NAME%/g,self).replace(/%OPP_NAME%/g,other).replace(/%OPP_POSSESSIVE%/g,pronoun).replace(/%POSSESSIVE%/g,pronoun);
+ // BCAR+ only has three gender presets, so these are the only pronoun sets that can ever reach the chat.
+ const sets={her:{PRONOUN:"she",INTENSIVE:"her"},his:{PRONOUN:"he",INTENSIVE:"him"},their:{PRONOUN:"they",INTENSIVE:"them"}};
+ const fill=(text,pronoun="her")=>text.replace(/%NAME%/g,self).replace(/%OPP_NAME%/g,other).replace(/%POSSESSIVE%/g,pronoun)
+  .replace(/%PRONOUN%/g,sets[pronoun].PRONOUN).replace(/%INTENSIVE%/g,sets[pronoun].INTENSIVE).replace(/%ITEM%/g,"Long Chain");
+ const sourceTokens=new Set(["%NAME%","%OPP_NAME%","%POSSESSIVE%","%PRONOUN%","%INTENSIVE%","%ITEM%"]);
+ const cnDict=all.CN.bcarActions;
+ assert.ok(Object.keys(cnDict).length>=219,"208 auto-reaction templates + 11 fixed notices");
  for(const lang of ["CN","TW"]) {
-  const dict=all[lang].unknownActions;
-  assert.ok(Object.keys(dict).length>0);
-  // Dictionaries must stay template-only: no filled-in player IDs.
+  const dict=all[lang].bcarActions;
+  assert.deepEqual(Object.keys(dict),Object.keys(cnDict));
   for(const [source,target] of Object.entries(dict)) {
+   // Dictionaries must stay template-only: no filled-in player IDs, no pronouns hardcoded into the translation.
    assert.ok(/%NAME%/.test(source)&&/%NAME%/.test(target),source);
+   const srcTokens=source.match(/%[A-Z_]+%/g), dstTokens=target.match(/%[A-Z_]+%/g)??[];
+   assert.ok(srcTokens.every(token=>sourceTokens.has(token)),`unexpected placeholder: ${source}`);
+   assert.ok(dstTokens.every(token=>srcTokens.includes(token)),`target uses a placeholder the source lacks: ${source}`);
+   assert.ok(!dstTokens.some(token=>["%POSSESSIVE%","%PRONOUN%","%INTENSIVE%"].includes(token)),`gendered pronouns are match-only: ${source}`);
    assert.equal(all[lang].lscgMessages[source],undefined,source);
+   assert.ok(/[\u4e00-\u9fff]/.test(target),`untranslated: ${source}`);
   }
-  const cnDict=all.CN.unknownActions;
   for(const source of Object.keys(dict)) {
-   for(const pronoun of ["her","his","their","its"]) {
-    const result=t(fill(source,pronoun),dict,lang);
-    assert.equal(result,fill(dict[source]),`${lang}: ${source} (${pronoun})`);
-    assert.ok(result.includes(self)&&result.includes(other),source);
+   for(const pronoun of Object.keys(sets)) {
+    const english=fill(source,pronoun);
+    // Round trip through the first matching rule: also catches a template shadowed by an earlier, looser one.
+    const result=t(english,dict,lang);
+    assert.equal(result,fill(dict[source],pronoun),`${lang}: ${source} (${pronoun})`);
+    assert.ok(result.includes(self)&&(!/%OPP_NAME%/.test(source)||result.includes(other)||!/%OPP_NAME%/.test(dict[source])),source);
     assert.ok(!/%[A-Z_]+%/.test(result),source);
+    // The enclosing Action parentheses and surrounding whitespace survive.
+    assert.equal(t(`(${english})`,dict,lang),`(${result})`,source);
+    // Nothing that is checked before bcarActions may swallow a BCAR+ line.
+    assert.equal(t(english,all[lang].lscgMessages,lang),undefined,`lscgMessages shadows: ${source}`);
+    assert.equal(translateNecklaceAction(english,lang),undefined,`necklaceActions shadows: ${source}`);
+    assert.equal(translateCraftShare(english,lang),undefined,`craft share shadows: ${source}`);
    }
    assert.ok(cnDict[source],source);
   }
  }
- assert.equal(t(fill("%NAME%'s ear twitches with delight as %OPP_NAME% licks %OPP_POSSESSIVE% ear."),all.TW.unknownActions,"EN"),undefined);
+ assert.equal(t(fill("%NAME%'s ear twitches with delight as %OPP_NAME% licks %POSSESSIVE% ear."),all.TW.bcarActions,"EN"),undefined);
  // Real chat lines (wrapped in the Action parentheses): any player ID works, names are inserted as-is.
  for(const other of ["HimeKamiHane","莉柯莉絲"]) {
-  assert.equal(t(`(Lucy twitches her ears in delight as ${other} smooths out tangles in her hair.)`,all.TW.unknownActions,"TW"),`(${other}理順著Lucy頭髮上的纏結，Lucy開心地抖動著耳朵。)`);
-  assert.equal(t(`(Lucy leans into ${other}'s hand, enjoying the gentle petting on her head.)`,all.TW.unknownActions,"TW"),`(Lucy朝${other}的手靠了過去，享受著頭頂被輕柔撫摸的感覺。)`);
+  assert.equal(t(`(Lucy twitches her ears in delight as ${other} smooths out tangles in her hair.)`,all.TW.bcarActions,"TW"),`(${other}理順著Lucy頭髮上的纏結，Lucy開心地抖動著耳朵。)`);
+  assert.equal(t(`(Lucy leans into ${other}'s hand, enjoying the gentle petting on her head.)`,all.TW.bcarActions,"TW"),`(Lucy朝${other}的手靠了過去，享受著頭頂被輕柔撫摸的感覺。)`);
+  // %INTENSIVE% is the touched player's own pronoun ("pets them"), so the translation names both players instead.
+  assert.equal(t(`(火龙果's ears flop adorably as ${other} pets them.)`,all.CN.bcarActions,"CN"),`(${other}摸着火龙果，火龙果的耳朵可爱地垂了下来。)`);
+  assert.equal(t(`(火龍果's ears flop adorably as ${other} pets him.)`,all.TW.bcarActions,"TW"),`(${other}摸著火龍果，火龍果的耳朵可愛地垂了下來。)`);
  }
- assert.equal(t("(Lucy leans into 莉柯莉絲's hand, enjoying the gentle petting on her head.)",all.CN.unknownActions,"CN"),"(Lucy朝莉柯莉絲的手靠了过去，享受着头顶被轻柔抚摸的感觉。)");
+ assert.equal(t("(Lucy leans into 莉柯莉絲's hand, enjoying the gentle petting on her head.)",all.CN.bcarActions,"CN"),"(Lucy朝莉柯莉絲的手靠了过去，享受着头顶被轻柔抚摸的感觉。)");
+ // Fixed notices; the item description is a runtime value that stays as written.
+ assert.equal(t("(Lucy tried to fly while she is held down by a Chain Collar.)",all.TW.bcarActions,"TW"),"(Lucy試圖飛行，卻被Chain Collar束縛著無法離地。)");
+ assert.equal(t("(Lucy was stopped from leaving by her own orgasm.)",all.CN.bcarActions,"CN"),"(Lucy因自己的高潮而没能离开。)");
+ assert.equal(t("(Lucy flutters their wings.)",all.TW.bcarActions,"TW"),"(Lucy輕輕撲扇著翅膀。)");
 });
 
 test("LSCG DomSettingsHost and outfit overlays translate before paint; non-display text stays intact", t => {

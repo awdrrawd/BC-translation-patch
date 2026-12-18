@@ -106,10 +106,13 @@ export function setupMods(mod, addCleanup) {
             const tag = data.Type === "Activity"
                 ? `MISSING ACTIVITY DESCRIPTION FOR KEYWORD ${data.Content}`
                 : data.Content === "Beep" ? "msg" : `MISSING TEXT IN "Interface.csv": ${data.Content}`;
-            const target = data.Dictionary.find((it) => it && it.Tag === tag);
+            // Most mods send Beep as [{Tag:"Beep",Text:"msg"},…,{Tag:"msg",Text:<line>}]; BCAR+ auto reactions send the line
+            // straight under Tag "Beep". Without this fallback those lines would never reach the dictionaries below.
+            const target = data.Dictionary.find((it) => it && it.Tag === tag)
+                || (tag === "msg" ? data.Dictionary.find((it) => it && it.Tag === "Beep" && it.Text !== "msg") : undefined);
             if (target && typeof target.Text === "string") {
                 const shared = data.Type === "Action" && data.Content === "Beep"
-                    ? translateCraftShare(target.Text, activeLang()) || translateNecklaceAction(target.Text, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.lscgMessages, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.unknownActions, activeLang()) || galiaRoomText(target.Text) : undefined;
+                    ? translateCraftShare(target.Text, activeLang()) || translateNecklaceAction(target.Text, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.lscgMessages, activeLang()) || translateLscgMessage(target.Text, GEN.surfaces?.[activeLang()]?.bcarActions, activeLang()) || galiaRoomText(target.Text) : undefined;
                 // GGC also sends contract results as its own Action ("GGC_Action").
                 const galia = data.Type === "Action" && data.Content === "GGC_Action" ? galiaRoomText(target.Text) : undefined;
                 const t = shared || galia || tryActivity(target.Text);
