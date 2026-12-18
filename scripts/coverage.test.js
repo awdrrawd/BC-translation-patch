@@ -93,6 +93,18 @@ test("key overrides win over the English-keyed translation, only for identifiers
  assert.equal(applyKeyOverrides(pairs, undefined, "CN", rows), pairs);
 });
 
+test("R135 CommandHelp is plain text (the <strong> now comes from the DOM), so the translation carries no literal tag", () => {
+ const keys = JSON.parse(fs.readFileSync("translations/text-keys.json", "utf8"));
+ assert.equal(Object.fromEntries(keys["Screens/Online/ChatRoom/Text_ChatRoom"]).CommandHelp, "Help: KeyWord");
+ const { paths } = generateDict();
+ for (const lang of ["CN", "TW"]) {
+  const flat = paths[`Screens/Online/ChatRoom/Text_ChatRoom_${lang}.txt`];
+  const translated = flat[flat.indexOf("CommandHelp") + 1];
+  assert.match(translated, /[\u3400-\u9fff]/, lang);
+  assert.ok(!/[<>]/.test(translated), `${lang} CommandHelp must not show literal tags: ${translated}`);
+ }
+});
+
 test("R135 Sallet hat 'In' (back hair tucked in) is not the anatomical 'In' of the shared English dictionary", () => {
  const { paths } = generateDict();
  for (const lang of ["CN", "TW"]) {

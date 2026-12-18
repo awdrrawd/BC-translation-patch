@@ -267,3 +267,5 @@ Stop struggles
 停止挣扎
 Stop from leaving
 阻止离开
+Help: KeyWord
+帮助: 关键词
