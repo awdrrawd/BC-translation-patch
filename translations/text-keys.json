@@ -80204,7 +80204,7 @@
     ],
     [
       "CommandHelp",
-      "<strong>Help: KeyWord</strong>"
+      "Help: KeyWord"
     ],
     [
       "CommandNoSuchCommand",
@@ -80440,7 +80440,7 @@
     ],
     [
       "FriendRequestMessage",
-      "SourceCharacter has requested to be your friend. {buttons} "
+      "SourceCharacter has requested to be your friend. {buttons}"
     ],
     [
       "FriendAcceptMessage",
@@ -80620,7 +80620,7 @@
     ],
     [
       "TileTypeNameFloorExterior",
-      "Exterior Floors "
+      "Exterior Floors"
     ],
     [
       "TileTypeNameWater",

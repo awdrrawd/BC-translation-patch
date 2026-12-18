@@ -2,6 +2,23 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 對齊 R135 正式版：掛鉤基準改為 R135、修正 `/help` 標題殘留 `<strong>` 標籤
+
+**背景**：鏡像 `bondageclub` 分支已由 `R135Beta2` 更新為 `GameVersion = "R135"` 正式版，逐項對照 R135 `CHANGELOG.md` 與原始碼。
+
+**掛鉤（hook）檢查**：`npm run check:bc` 對 R135 正式版回報 10 個 hook 目標全部存在，雜湊與 R135Beta2 基準完全一致（`DrawText`、`InformationSheetRun` 等 beta 期間的變動在正式版未再變）；`scripts/bc-compat-baseline.json` 的 `gameVersion` 由 `R135Beta2` 更新為 `R135`，函式雜湊不變，不需改任何 hook 程式。
+
+**CHANGELOG 影響評估**：
+- 有影響：「Rama - Get rid of all remaining `innerHTML` usage where possible」（#7113）。`/help` 標題改以 `<strong>` 元素包住 `TextGet("CommandHelp")`，因此 `CommandHelp` 的英文由 `<strong>Help: KeyWord</strong>` 變成純文字 `Help: KeyWord`。官方 CN 檔仍是舊鍵 `<strong>帮助: 关键词</strong>`，新英文對不上而顯示英文；若硬套舊譯文則會把字面 `<strong>` 印在聊天室。
+- 無影響：`DrawCharacter` 目標 canvas 一致化（#7068）——外掛不 hook `DrawCharacter`，`bcxCanvas.js` 只包 `InformationSheetRun`；`ChatRoomGetCharacter` 名稱解析、`Fix missing-text warnings after names in translated chat actions`（#6995）——`ChatRoomMessage`／`ActivityDictionaryText` 雜湊未變；資訊頁排版調整（#6996、#7011）——`InformationSheetRun` 雜湊未變；`Refined and completed Bondage Club Chinese translation`（#7014）——`npm run diff`／`npm run diff -- --tw` 皆 0 缺漏。
+
+**修正**：
+- `translations/text-keys.json`：重新執行 `npm run upstream:keys`。除 `CommandHelp` 外，`FriendRequestMessage`、`TileTypeNameFloorExterior` 僅是移除尾端空白，既有譯文以 trim 後的英文比對，不受影響。
+- `translations/cn-extra/Screens/Online/ChatRoom/Text_ChatRoom.txt`：新增 `Help: KeyWord` → `帮助: 关键词`（TW 由 OpenCC 轉出）。舊的 `<strong>…</strong>` 條目留在官方 CN 鏡像中，下次 `npm run seed` 後由官方自行清掉。
+- 測試：`scripts/coverage.test.js` 新增「`CommandHelp` 為純文字且 CN／TW 譯文不含字面標籤」。`npm run check` 通過（157 項測試），`npm run diff` CN／TW 皆 0 缺漏。
+
+**注意**：僅支援 R135；未在實際連線遊戲中驗證畫面。
+
 ## 2026-12 對齊 R135：識別鍵英文、掛鉤基準與頭盔選項逐鍵覆寫
 
 **背景**：以鏡像 `bondageclub` 分支（`GameVersion = "R135Beta2"`）對照 R134 逐項檢查外掛依賴的遊戲內部。上一輪（upstream-texts #50）刻意讓 12 個英文被改動的識別鍵維持 R134 的英文，等 R135 正式版再轉換；本次即為該轉換，並處理當時記下的已知限制。
