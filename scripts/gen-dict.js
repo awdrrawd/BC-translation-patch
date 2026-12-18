@@ -241,8 +241,8 @@ export function generateDict() {
     surfaceRaw.galiaDialog = readJsonOptional(path.join(trRoot, "mods", "galia", "dialog.json"), {});
     // SCE (Slime Clothing Extension): exact keys plus {name}/{list}/{#n} templates, used only while SCE is loaded.
     surfaceRaw.sce = sceRaw;
-    // Chat-room action messages whose source mod is not identified yet; kept apart from known mods (translations/mods/unknown/README.md).
-    surfaceRaw.unknownActions = readJsonOptional(path.join(trRoot, "mods", "unknown", "actions.json"), {});
+    // BCAR+ (Bondage Club Auto React +) chat-room Action/Beep lines: auto reactions to ear/head/back/butt touches and fly/wing notices (translations/mods/bcar/README.md).
+    surfaceRaw.bcarActions = readJsonOptional(path.join(trRoot, "mods", "bcar", "actions.json"), {});
     // EmeryBC chat-room interactions: Action lines (name inside Content) and Emote lines (translations/mods/ebc/README.md).
     surfaceRaw.ebcActions = readJsonOptional(path.join(trRoot, "mods", "ebc", "actions.json"), {});
     surfaceRaw.ebcEmotes = readJsonOptional(path.join(trRoot, "mods", "ebc", "emotes.json"), {});

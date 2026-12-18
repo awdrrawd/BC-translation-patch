@@ -262,6 +262,19 @@ test("real app rolls back hooks and observers after partial setup, then initiali
     }
     const chat={...original,Type:"Chat"};
     assert.equal(hooks.get("ChatRoomMessage")([chat],args=>args[0]),chat);
+    // BCAR+ auto reactions put the sentence straight under Tag "Beep" (no "msg" entry): it must still be translated,
+    // on a copy, and the localized Beep/Biep/Sonner -> "msg" stubs that other mods send must be left alone.
+    const bcarEnglish="火龙果's ears flop adorably as 莉柯莉絲 pets them.";
+    const bcarBeep={Type:"Action",Content:"Beep",Dictionary:[{Tag:"Beep",Text:bcarEnglish}]};
+    const bcarShown=hooks.get("ChatRoomMessage")([bcarBeep],args=>args[0]);
+    assert.equal(bcarShown.Dictionary[0].Text,"莉柯莉絲摸著火龙果，火龙果的耳朵可愛地垂了下來。");
+    assert.equal(bcarBeep.Dictionary[0].Text,bcarEnglish,"the received message object is never rewritten");
+    // (player names are captured verbatim: the simplified-Chinese name above is not converted to traditional)
+    const bcarStubs=[{Tag:"Beep",Text:"msg"},{Tag:"Biep",Text:"msg"},{Tag:"Sonner",Text:"msg"},{Tag:"msg",Text:"Lucy wiggles her ears."}];
+    const stubbed=hooks.get("ChatRoomMessage")([{Type:"Action",Content:"Beep",Dictionary:bcarStubs}],args=>args[0]);
+    assert.deepEqual(stubbed.Dictionary.map(entry=>entry.Text),["msg","msg","msg","Lucy晃了晃耳朵。"]);
+    const unknownBeep={Type:"Action",Content:"Beep",Dictionary:[{Tag:"Beep",Text:"Lucy does something nobody translated."}]};
+    assert.equal(hooks.get("ChatRoomMessage")([unknownBeep],args=>args[0]),unknownBeep,"unknown Beep text is passed through untouched");
 
     // Simulate a late official response corrupting an already translated description.
     const family="Female3DCG";

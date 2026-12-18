@@ -19,6 +19,7 @@
 | Galia's Gambling Club（GGC） | [galia-bc/galia.github.io](https://github.com/galia-bc/galia.github.io) | 偏好設定頁、手機、遊戲、銀行、契約、群聊、對決、聊天通知與房間動作訊息 |
 | SYNAPSE（Behavioral Compliance Initiative） | [sm-studios-group/synapse-bc](https://gitlab.com/sm-studios-group/synapse-bc) | 同意頁、主面板（單元／房間／連接／入侵／信號）、日誌、指南、調教與模擬器、挑戰與故障提示、世系與整合面板、聊天室本機通知。固定的強制表情訊息（僅顯示端）。要照打的台詞保留英文並附中文；指令、預填字詞、代替玩家說出的發言與架構師專用面板不翻 |
 | EBC（EmeryBC） | [NekoEmery/EmeryBC](https://github.com/NekoEmery/EmeryBC) | 送進聊天室的固定互動訊息（快速動作、站位、玩具控制、安全詞、Kitty 互動與反應）。玩家自訂文字不翻 |
+| BCAR+（Bondage Club Auto React +） | [DrBranestawm/BCAR](https://github.com/DrBranestawm/BCAR) | 送進聊天室的固定動作訊息：被摸耳朵／頭／背／屁股、被輕咬、舔、親吻、梳頭時的自動反應句（貓／狗／狐狸，共 208 句），以及晃耳朵、搖尾巴、扇翅膀、飛行與落地、被鍊子拖回地面、慢速離開被高潮打斷等固定訊息。設定畫面與 `/bcar` 指令說明尚未翻譯 |
 | SCE（Slime Clothing Extension） | [awdrrawd/Bondage-College-Mirror](https://github.com/awdrrawd/Bondage-College-Mirror/tree/sce)（`sce` 分支） | 服裝名稱、選項（款式／花紋／領子／腰帶等）、染色圖層名、動作選單與聊天動作訊息、設定頁（勾選項、按鈕、狀態列、服裝／動作列表、衣櫃列）。字典只在 SCE 載入時生效，優先序低於其他 mod |
 
 更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。
@@ -103,7 +104,7 @@ DOM 分批翻譯會持續排程到佇列清空，去除同一批重複節點，�
 translations/
   cn/                官方 CN 鏡像（seed 生成，勿手改）
   cn-extra/          ★ 補官方缺口/覆寫（鏡像官方路徑）
-  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/ synapse/（json）、bcx-help.json、ebc/（actions／emotes，EBC 互動訊息）、unknown/（來源不明的動作訊息，查出來源後再搬走）
+  mods/              ★ mod 字典：bcx/ lscg/ sce/（txt）、bcplus/ echs/ littlish/ galia/ synapse/（json）、bcx-help.json、ebc/（actions／emotes，EBC 互動訊息）、bcar/（actions，BCAR+ 自動反應與固定動作訊息）
   ui/surfaces.json   ★ 不經 CSV 的介面文字（分層、搜尋、製作分享、LSCG、房間管理等）
   compat.json        舊 ECHO 相容資料與 supplement（建置時產生 CN/TW）
   official-tw.json   官方已有 _TW.txt 的路徑清單（seed 生成，避免機翻蓋官方繁中）
@@ -233,6 +234,7 @@ mod 自己畫 canvas/DOM，不走官方 CSV，字典放 `translations/mods/`：
   - 只在 ModSDK 登錄了 `ClubGaming` 時啟用（房間動作訊息例外：不論本機是否安裝 GGC 都會翻）。房間內角色的名字與暱稱即使剛好等於字庫鍵也不翻；玩家寫的簡訊、對話預覽與群聊名稱保持原文。
   - **刻意不翻**：GGC 套在角色身上的製作道具名稱與描述（Trade Collar、BJ Ballgag…，屬於 BC 道具資料）、奴隸契約道具的內容、除錯用的預覽與指令、`TIC TAC TOE` 等畫在暫存 canvas 上的標題美術字，以及催眠面罩上玩家自訂的幻覺文字。
 - **SCE**：標籤類詞條在 `translations/mods/sce/sce.txt`，建置後輸出到 `surfaces.<語言>.sce`，不進全域 `modMenu`；只有 `SourceCharacter ...` 聊天句型留在 `modMenu`。鍵可含 `{name}`／`{list}`／`{#n}` 範本（`{list}` 可逐項翻譯逗號清單）。只在 `window.SCELoaded` 存在時啟用，優先序低於其他 mod 字典；僅在 SCE 自己的設定頁與 Preference 以外的畫面，精確詞才優先（避免 `Collar`、`Body` 蓋過 LSCG）。`ToastManager` 通知、tooltip 與 `tv.js` 尚未涵蓋。
+- **BCAR+**：來源為 `script/bcar.js` 的 `typeAction`（貓／狗／狐狸三組，去重後 208 句）與幾條寫死的 `Action` 訊息，簡中來源為 `translations/mods/bcar/actions.json`（`surfaces.<語言>.bcarActions`），鍵是帶 `%NAME%`／`%OPP_NAME%` 等佔位符的英文模板，詳見該目錄的 `README.md`。這些訊息由**被碰的那一方**的 BCAR 送出，且句子直接放在 `Tag: "Beep"` 底下（不像多數 mod 放在 `msg`），所以 `ChatRoomMessage` hook 在找不到 `msg` 時會退而找 `Tag: "Beep"`。只在收到時翻成本機顯示，送出內容不變，對方有沒有裝本插件都不影響；必須整句完全相符才翻。`%POSSESSIVE%`／`%PRONOUN%`／`%INTENSIVE%` 只用來比對，譯文改用名字，不出現他／她。模板依檔案順序比對，較具體的要排在寬鬆的前面（測試會檢查）。尚未涵蓋：設定畫面、`/bcar` 指令說明與本機提示。尚未在實際連線遊戲中驗證。
 - 尚未涵蓋：ECHS「幫助」分頁中夾有口說範例或動態值的段落（只翻能整段對應的純說明）、「已植入」分頁的觸發詞詳情（含玩家輸入的詞與名字的動態句）、聊天室中送給別人的旁白與指令回覆（含玩家名的動態長句）、`flavor.ts` 氛圍句庫與嘗試結果提示、Littlish Club 寫入記錄與聊天室的動作訊息。這些要等實際遊戲內用 `BCTP.missing()` 收集後再補。
 
 ### B2. DOM 補譯：分層、搜尋、製作分享、LSCG 與 BCX 房間設定
