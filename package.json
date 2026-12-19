@@ -24,7 +24,7 @@
   "author": "awdrrawd",
   "license": "MIT",
   "devDependencies": {
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "esbuild": "^0.28.2",
     "linkedom": "^0.18.15",
     "opencc-js": "^1.4.2"
