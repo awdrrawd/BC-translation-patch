@@ -1,5 +1,5 @@
 import { createIdleBatchProcessor } from "./idleBatch.js";
-import { translateValue } from "./displayText.js";
+import { translateValue, updateDisplay } from "./displayText.js";
 
 // Only these display surfaces are writable. Never select effect labels or craft inputs.
 export const SURFACES = [
@@ -7,11 +7,36 @@ export const SURFACES = [
     ["#layering .layering-tab-button, #layering legend, #layering .layering-pair-text", "layering"],
     ["#BCXSearch, [id*='BCX_Search'], [id*='BCX_Search'] .button-label, input[placeholder='Filter items'], input[placeholder='搜索道具'], input[placeholder='搜尋道具']", "search"],
     ["#crafting-slot-screen select[name='mode-select'] option[value='LSCGShare'], #crafting-slot-screen h1, #crafting-slot-screen [role='tooltip']", "craft"],
+    [".button-tooltip-craft > li", "craftPrivate"],
     ["#lscg-effect-main-title, #lscg-effect-tooltip, #crafting-lscg-effects-menu-label > span", "lscg"],
 ];
 const selector = SURFACES.map(([s]) => s).join(", ");
 
+/** 圖層名是遊戲直接印出的內部代號；用目前圖層畫面的資產去查遊戲的 LayerNames 表。 */
+function translateLayerName(element) {
+    // `Layering` is a top-level const in the game: reachable by name, not as a property of globalThis.
+    const asset = typeof Layering === "undefined" ? undefined : Layering.Asset;
+    if (!asset) return;
+    updateDisplay(element, "textContent", () => element.textContent, value => { element.textContent = value; }, source => {
+        const name = source.replaceAll("\u00AD", "").trim();
+        const cache = globalThis.TextGetInScope && globalThis.TranslationLanguage !== "EN"
+            ? globalThis.TextGetInScope("Assets/LayerNames.csv", `${asset.DynamicGroupName}${asset.Name}${name}`) : "";
+        if (cache && !cache.startsWith("MISSING TEXT") && cache !== name) return cache;
+        return name === asset.Name && globalThis.TranslationLanguage !== "EN" ? asset.Description : source;
+    });
+}
+
+/** 製作提示框的「私有」欄位：遊戲直接印 True／False。只認那一列，不碰玩家寫的名稱與描述。 */
+function translateCraftPrivate(item, map) {
+    const label = globalThis.InterfaceTextGet?.("CraftingPrivate")?.replace("CraftPrivate", "").trim();
+    const value = item.querySelector("q")?.firstChild;
+    if (!label || !value || item.firstChild?.textContent.trim() !== label) return;
+    translateValue(value, "data", text => map?.[text]);
+}
+
 export function translateSurface(element, scope, dictionaries, lang) {
+    if (scope === "craftPrivate") return translateCraftPrivate(element, dictionaries[lang]?.craft);
+    if (element.matches?.(".layering-layer-name, #layering-layer-outer-grid .layering-pair-text")) return translateLayerName(element);
     const lookup = text => {
         const map = dictionaries[lang]?.[scope];
         if (scope === "quickAccess") {

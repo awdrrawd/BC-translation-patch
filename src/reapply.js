@@ -1,6 +1,6 @@
 import { PATHS } from "./data.js";
 import { injectTranslationCache } from "./inject.js";
-import { applyAssetDescriptions, watchReadiness } from "./assetDescriptions.js";
+import { applyAssetDescriptions, rebuildTextCache, watchReadiness } from "./assetDescriptions.js";
 import { warn as logWarn } from "./log.js";
 
 /* global TextAllScreenCache */
@@ -17,10 +17,8 @@ export function reapply() {
         if (activity) all.add(activity);
     }
     // Each cache starts from its original CSV, not its previous translated values.
-    for (const cache of all) {
-        try { cache?.buildCache?.(); }
-        catch (error) { logWarn("Cache rebuild failed; translated text may be stale", error); }
-    }
+    const failed = error => logWarn("Cache rebuild failed; translated text may be stale", error);
+    for (const cache of all) if (cache) rebuildTextCache(cache, failed);
     return injected;
 }
 

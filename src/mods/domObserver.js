@@ -1,6 +1,6 @@
 import { createFrameBatchProcessor, createIdleBatchProcessor } from "./idleBatch.js";
 
-import { translateValue } from "./displayText.js";
+import { translateValue, updateDisplay } from "./displayText.js";
 
 // Inventory text is processed in idle batches; dfn waits until BC has read its lookup key.
 const NON_DISPLAY = "style, script, noscript, textarea, dfn";
@@ -14,6 +14,21 @@ function translateTextNodes(root, translate) {
         if (!node.data.trim() || node.parentElement?.closest(NON_DISPLAY)) continue;
         translateValue(node, "data", translate);
     }
+}
+
+/**
+ * 製作畫面的道具／鎖格子：按鈕帶有 name + data-group，直接取遊戲（已翻譯的）資產描述，
+ * 不用英文反查（避免撞名），晚載入或切換語言時也能更新已畫好的格子。
+ * 模組自訂道具的描述仍是英文時才查字庫。
+ */
+function translateCraftingLabel(label, translate) {
+    const button = label.closest(".crafting-grid button[name][data-group]");
+    if (!button || !label.matches(".button-label")) return false;
+    const asset = globalThis.AssetGet?.("Female3DCG", button.getAttribute("data-group"), button.getAttribute("name"));
+    if (!asset?.Description) return false;
+    updateDisplay(label, "textContent", () => label.textContent, value => { label.textContent = value; },
+        () => translate(asset.Description) || asset.Description);
+    return true;
 }
 
 /** @param {(s: string) => (string | undefined)} translate */
@@ -158,10 +173,12 @@ export function setupDomObserver(translate, translateDfn, addCleanup, translateL
     // 不再用寬鬆的 [id^="dialog-"]（會誤傷製作/詛咒等 BC 會讀回 textContent 的 UI）。
     // 新版 BC 的 ElementButton 會自動產生 id（如 "ax8"、"ax8-label"），道具名在 .dialog-grid-button 內的
     // .button-label、圖示提示在 .button-icon-tooltip-li，舊的 dialog-inventory id 已不存在，所以改認 class。
-    const SEL = '[id^="dialog-inventory"], .dialog-grid-button .button-label, .dialog-grid-button .button-icon-tooltip-li, [id^="key-name-"], .keybind-name, .keybind-action';
+    const SEL = '[id^="dialog-inventory"], .dialog-grid-button .button-label, .dialog-grid-button .button-icon-tooltip-li, [id^="key-name-"], .keybind-name, .keybind-action, .crafting-grid .button-label, .crafting-grid .button-icon-tooltip-li';
     const match = (el) => el.matches?.(SEL);
 
-    const processor = createIdleBatchProcessor((el) => translateTextNodes(el, translate));
+    const processor = createIdleBatchProcessor((el) => {
+        if (!translateCraftingLabel(el, translate)) translateTextNodes(el, translate);
+    });
     addCleanup(() => processor.dispose());
 
     const handle = (node) => {

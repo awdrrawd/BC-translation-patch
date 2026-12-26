@@ -10,6 +10,8 @@
     "Filter items": "搜索道具"
   },
   "craft": {
+    "True": "是",
+    "False": "否",
     "Share": "分享",
     "LSCG: Share craft in chat": "LSCG：在聊天中分享制作物品",
     "Click on a craft to share it in the chat": "点击制作物品，将它分享到聊天中"

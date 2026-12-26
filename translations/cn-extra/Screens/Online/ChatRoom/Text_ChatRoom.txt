@@ -269,3 +269,7 @@ Stop from leaving
 阻止离开
 Help: KeyWord
 帮助: 关键词
+Unblacklist
+移出黑名单
+Unghost
+移出幽灵名单

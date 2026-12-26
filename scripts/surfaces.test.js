@@ -338,3 +338,63 @@ test("dialog item buttons are found by class: BC auto-generates their ids (ax8),
     assert.equal(document.querySelector("#ax8-icon-li-SCE").textContent, "史莱姆服装扩展");
     assert.equal(document.querySelector("#other-label").textContent, "Gohei", "labels outside the item grid stay untouched");
 });
+
+test("Crafting item and lock grids take their names from the game's asset descriptions", t => {
+    const { document } = parseHTML(`<html><body>
+        <div class="crafting-grid">
+            <button name="BallGag" data-group="ItemMouth"><span id="a" class="button-label">Ball Gag</span></button>
+            <button name="ModGag" data-group="ItemMouth"><span id="b" class="button-label">Mod Gag</span></button>
+        </div>
+        <span id="c" class="button-label">Ball Gag</span>
+    </body></html>`);
+    const idle = [], cleanups = [];
+    const assets = { BallGag: { Description: "口球" }, ModGag: { Description: "Mod Gag" } };
+    const globals = { document, NodeFilter: { SHOW_TEXT: 4 }, AssetGet: (family, group, name) => assets[name],
+        MutationObserver: class { constructor() {} observe() {} disconnect() {} },
+        requestAnimationFrame: () => 1, cancelAnimationFrame() {},
+        requestIdleCallback: fn => { idle.push(fn); return idle.length; }, cancelIdleCallback() {},
+        setTimeout: () => 1, clearTimeout() {} };
+    const previous = Object.fromEntries(Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+    Object.assign(globalThis, globals);
+    t.after(() => {
+        cleanups.forEach(fn => fn());
+        for (const [key, descriptor] of Object.entries(previous)) {
+            if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+        }
+    });
+    const drain = () => { while (idle.length) idle.shift()({ didTimeout: true, timeRemaining: () => 0 }); };
+    setupDomObserver(text => ({ "Mod Gag": "模组口塞" })[text], undefined, fn => cleanups.push(fn));
+    drain();
+    assert.equal(document.querySelector("#a").textContent, "口球");
+    assert.equal(document.querySelector("#b").textContent, "模组口塞");
+    assert.equal(document.querySelector("#c").textContent, "Ball Gag");
+    assets.BallGag.Description = "Ball Gag"; // language switched back to English
+    document.dispatchEvent(new document.defaultView.Event("bctp-language-change"));
+    drain();
+    assert.equal(document.querySelector("#a").textContent, "Ball Gag");
+});
+
+test("layer names use the game's LayerNames table and only the Private row of a craft tooltip is translated", t => {
+    const { document } = parseHTML(`<html><body>
+        <div id="layering-layer-outer-grid"><label class="layering-pair-text">Bin\u00ADder</label></div>
+        <ul class="button-tooltip-craft"><li id="p">私有：<q>False</q></li><li id="d">描述：<q>False</q></li></ul>
+    </body></html>`);
+    const globals = { Layering: { Asset: { DynamicGroupName: "ItemArms", Name: "LeatherArmbinder", Description: "皮革單手套" } },
+        TranslationLanguage: "TW",
+        TextGetInScope: (path, key) => key === "ItemArmsLeatherArmbinderBinder" ? "束縛" : `MISSING TEXT IN "LayerNames.csv": ${key}`,
+        InterfaceTextGet: () => "私有：CraftPrivate" };
+    const previous = Object.fromEntries(Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+    Object.assign(globalThis, globals);
+    t.after(() => {
+        for (const [key, descriptor] of Object.entries(previous)) {
+            if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+        }
+    });
+    const dictionaries = { TW: { craft: { False: "否" } } };
+    const layer = document.querySelector("label");
+    translateSurface(layer, "layering", dictionaries, "TW");
+    assert.equal(layer.textContent, "束縛");
+    for (const li of document.querySelectorAll("li")) translateSurface(li, "craftPrivate", dictionaries, "TW");
+    assert.equal(document.querySelector("#p q").textContent, "否");
+    assert.equal(document.querySelector("#d q").textContent, "False", "player-written text stays verbatim");
+});

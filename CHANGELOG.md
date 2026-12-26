@@ -2,6 +2,17 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 R135 製作（Crafting）畫面補譯與 MISSING TEXT 修正
+
+**修正**
+- 載入本插件後，製作畫面可能整頁顯示 `MISSING TEXT IN "Text_Crafting.csv"`：`reapply()` 在 TextCache 第一次建置尚未完成時又呼叫 `buildCache()`，使遊戲正在等待的那次建置作廢。現在未載入完成的快取會等它結束後才重建。
+
+**補譯**
+- 製作畫面的道具／鎖格子：插件晚於畫面載入或切換語言時，已畫好的道具名現在會跟著更新（直接取遊戲資產描述）。
+- 圖層調整畫面的圖層名：遊戲直接印內部代號，改查 `LayerNames` 表（表中沒有的圖層仍保留代號）。
+- 製作提示框「私有」欄的 `True`／`False`。
+- R135 新增的 `Unblacklist`、`Unghost`，並更新 `text-keys.json`。
+
 ## 2026-12 統一 UserScript 標頭與安裝方式
 
 - 載入器 1.2：`@match` 改為四個遊戲網址，並排除 changelog 頁面。

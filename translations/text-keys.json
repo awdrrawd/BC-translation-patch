@@ -80923,8 +80923,16 @@
       "Blacklist"
     ],
     [
+      "Unblacklist",
+      "Unblacklist"
+    ],
+    [
       "Ghost",
       "Ghost and ignore"
+    ],
+    [
+      "Unghost",
+      "Unghost"
     ],
     [
       "FriendNotification",
