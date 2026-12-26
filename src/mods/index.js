@@ -27,29 +27,22 @@ const missing = createMissingCollector();
 
 // ECHS draws its settings, setup wizard and prompts on the canvas; its own strings win over generic lookups.
 // Loaded-state is cached because DrawText runs for every label of every frame.
-let echsState = { at: 0, loaded: false };
-const echsLoaded = () => {
-    const now = Date.now();
-    if (now - echsState.at > 2000) echsState = { at: now, loaded: isEchsLoaded() };
-    return echsState.loaded;
+const cachedCheck = check => {
+    let at = 0, loaded = false;
+    return () => {
+        const now = Date.now();
+        if (now - at > 2000) { at = now; loaded = check(); }
+        return loaded;
+    };
 };
+const echsLoaded = cachedCheck(() => isEchsLoaded());
 const echsDictionary = () => activeLang() ? GEN.surfaces?.[activeLang()]?.echs : undefined;
 const echsText = text => echsLoaded() ? translateModText(text, echsDictionary()) : undefined;
 
-// Galia's Gambling Club (see galia.js). Same cached loaded-state as ECHS.
-let galiaState = { at: 0, loaded: false };
-const galiaLoaded = () => {
-    const now = Date.now();
-    if (now - galiaState.at > 2000) galiaState = { at: now, loaded: isGaliaLoaded() };
-    return galiaState.loaded;
-};
+// Galia's Gambling Club (see galia.js).
+const galiaLoaded = cachedCheck(() => isGaliaLoaded());
 // SYNAPSE draws its own DOM panels (modDom.js) and writes local notices into the chat (synapse.js).
-let synapseState = { at: 0, loaded: false };
-const synapseLoaded = () => {
-    const now = Date.now();
-    if (now - synapseState.at > 2000) synapseState = { at: now, loaded: isSynapseLoaded() };
-    return synapseState.loaded;
-};
+const synapseLoaded = cachedCheck(() => isSynapseLoaded());
 const surface = scope => activeLang() ? GEN.surfaces?.[activeLang()]?.[scope] : undefined;
 const galiaPrefText = text => galiaLoaded() ? galiaPreferenceText(text, surface("galia")) : undefined;
 const galiaLocalText = text => galiaLoaded() ? translateModText(text, surface("galia")) : undefined;
@@ -146,7 +139,8 @@ export function setupMods(mod, addCleanup) {
 
     // dialog-inventory(DOM) 的道具/動作名；製作屬性(dfn)用作用域字典
     // GALIA 的站位／內衣選單也放在 dialog-inventory，同一條管線補上它的字庫，避免兩個 observer 互相還原。
-    setupDomObserver(translateInventory, translateDfn, addCleanup, text => translateLscgText(text, translateAny, lookup.exactAny));
+    setupDomObserver(translateInventory, translateDfn, addCleanup, text => translateLscgText(text, translateAny, lookup.exactAny,
+        { prefixes: surface("lscgPrefixes"), suffixes: surface("lscgSuffixes") }));
 
     // BCX 匯出/匯入等 textarea.value 說明
     setupBcxHelp(addCleanup);

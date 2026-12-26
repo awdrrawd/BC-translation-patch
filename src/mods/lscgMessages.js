@@ -1,6 +1,6 @@
 // Only called for incoming Action/Beep. Captured names never pass through OpenCC.
+import { escapeRegExp, replaceTrimmed } from "../text.js";
 const compiled = new WeakMap();
-const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const tokenPattern = /%[A-Z_]+%/g;
 export function translateLscgMessage(text, dictionary, lang = "TW") {
     if (!["CN", "TW"].includes(lang) || !dictionary) return undefined;
@@ -10,7 +10,7 @@ export function translateLscgMessage(text, dictionary, lang = "TW") {
             const tokens = [];
             let cursor = 0, pattern = "^";
             for (const match of source.matchAll(tokenPattern)) {
-                pattern += escape(source.slice(cursor, match.index));
+                pattern += escapeRegExp(source.slice(cursor, match.index));
                 tokens.push(match[0]);
                 pattern += match[0] === "%OPP_POSSESSIVE%" ? "(her|his|their|its)"
                     : match[0] === "%OPP_INTENSIVE%" ? "(her|him|them|it|herself|himself|themselves|itself)"
@@ -18,7 +18,7 @@ export function translateLscgMessage(text, dictionary, lang = "TW") {
                     : match[0] === "%NAME%" ? "(.+?)" : "(.*?)";
                 cursor = match.index + match[0].length;
             }
-            return { regex: new RegExp(pattern + escape(source.slice(cursor)) + "$"), tokens, target };
+            return { regex: new RegExp(pattern + escapeRegExp(source.slice(cursor)) + "$"), tokens, target };
         });
         compiled.set(dictionary, rules);
     }
@@ -41,7 +41,7 @@ export function translateLscgMessage(text, dictionary, lang = "TW") {
             return [token, value];
         }));
         const result = rule.target.replace(tokenPattern, token => values[token] ?? token);
-        return text.slice(0, text.indexOf(trimmed)) + (enclosed ? `(${result})` : result) + text.slice(text.indexOf(trimmed) + trimmed.length);
+        return replaceTrimmed(text, trimmed, enclosed ? `(${result})` : result);
     }
     return undefined;
 }

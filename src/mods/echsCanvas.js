@@ -13,8 +13,8 @@
 
 import { translateModText } from "./modSurfaces.js";
 import { lexical, isExtensionPage } from "./preferenceScreen.js";
+import { collapseSpaces as normalize } from "../text.js";
 
-const normalize = text => text.replace(/\s+/g, " ").trim();
 const CJK = /[\u3400-\u9fff]/;
 // Never start a line with these closing marks.
 const CLOSING = new Set([..."，。、；：！？）】」』”’,.;:!?)]}%…"]);
@@ -77,7 +77,9 @@ export function createEchsCanvasText({ dictionary, enabled, skip }) {
     function install(ctx) {
         const fill = ctx.fillText, measure = ctx.measureText;
         const stroke = typeof ctx.strokeText === "function" ? ctx.strokeText : null;
-        const ownStroke = Object.prototype.hasOwnProperty.call(ctx, "strokeText");
+        // What each method looked like before us: a prototype method, or another wrapper set on this context.
+        const before = ["fillText", "measureText", "strokeText"]
+            .map(name => [name, Object.getOwnPropertyDescriptor(ctx, name)]);
         const rawFill = (...args) => fill.apply(ctx, args);
         const rawMeasure = text => measure.call(ctx, text).width;
         let pending = null;
@@ -172,13 +174,14 @@ export function createEchsCanvasText({ dictionary, enabled, skip }) {
             queueMicrotask(draw);
         };
 
+        const ours = { fillText: ctx.fillText, measureText: ctx.measureText, strokeText: stroke ? ctx.strokeText : undefined };
         return () => {
             draw();
-            if (ctx.fillText !== fill && Object.prototype.hasOwnProperty.call(ctx, "fillText")) delete ctx.fillText;
-            if (ctx.measureText !== measure && Object.prototype.hasOwnProperty.call(ctx, "measureText")) delete ctx.measureText;
-            if (stroke && ctx.strokeText !== stroke) {
-                if (ownStroke) ctx.strokeText = stroke;
-                else if (Object.prototype.hasOwnProperty.call(ctx, "strokeText")) delete ctx.strokeText;
+            for (const [name, descriptor] of before) {
+                // Someone wrapped on top of us: leave their wrapper (which still calls ours) in place.
+                if (!ours[name] || ctx[name] !== ours[name]) continue;
+                if (descriptor) Object.defineProperty(ctx, name, descriptor);
+                else delete ctx[name];
             }
         };
     }
@@ -186,7 +189,7 @@ export function createEchsCanvasText({ dictionary, enabled, skip }) {
     return { install };
 }
 
-const is2d = ctx => !!ctx && typeof ctx.fillText === "function" && typeof ctx.measureText === "function";
+export const is2d = ctx => !!ctx && typeof ctx.fillText === "function" && typeof ctx.measureText === "function";
 
 /** The game's 2D context. Last resort: the canvas element hands back the very same context object. */
 export function getMainCanvas(env = globalThis) {

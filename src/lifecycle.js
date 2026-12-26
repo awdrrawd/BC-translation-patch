@@ -1,4 +1,5 @@
 /** Collect cleanup as each resource is created, including partial initialization. */
+import { warn as logWarn } from "./log.js";
 export function createScope() {
     const tasks = [];
     let disposed = false;
@@ -12,7 +13,7 @@ export function createScope() {
             if (disposed) return;
             disposed = true;
             for (const cleanup of tasks.reverse()) {
-                try { cleanup(); } catch (error) { console.warn("[BCTP] Cleanup failed", error); }
+                try { cleanup(); } catch (error) { logWarn("Cleanup failed", error); }
             }
             tasks.length = 0;
         },

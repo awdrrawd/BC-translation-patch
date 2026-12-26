@@ -219,10 +219,6 @@ test("reported BC+ screenshot strings translate as rendered compositions in CN a
         assert.ok(!result.includes("undefined"));
         assert.ok(!result.includes("(uses the argument field)"));
     }
-    assert.equal(translateBcplusText("General", dictionaries, "TW"), "設置");
-    assert.equal(translateBcplusText("Switch", dictionaries, "TW"), "轉換者");
-    assert.equal(translateBcplusText("General", dictionaries, "CN"), "设置");
-    assert.equal(translateBcplusText("Switch", dictionaries, "CN"), "转换者");
     assert.equal(translateBcplusText("Draft - Alice $& 自訂標題", dictionaries, "TW"), "草稿 - Alice $& 自訂標題");
     assert.equal(translateBcplusText("Contract - My Rules", dictionaries, "CN"), "契约 - My Rules");
 });

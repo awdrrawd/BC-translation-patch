@@ -1,6 +1,7 @@
 import { PATHS } from "./data.js";
 import { injectTranslationCache } from "./inject.js";
 import { applyAssetDescriptions, watchReadiness } from "./assetDescriptions.js";
+import { warn as logWarn } from "./log.js";
 
 /* global TextAllScreenCache */
 const caches = () => typeof TextAllScreenCache === "undefined" ? undefined : TextAllScreenCache;
@@ -18,7 +19,7 @@ export function reapply() {
     // Each cache starts from its original CSV, not its previous translated values.
     for (const cache of all) {
         try { cache?.buildCache?.(); }
-        catch (error) { console.warn("[BCTP] Cache rebuild failed; translated text may be stale", error); }
+        catch (error) { logWarn("Cache rebuild failed; translated text may be stale", error); }
     }
     return injected;
 }
@@ -43,7 +44,7 @@ export function setupReapply(mod, addCleanup, languageChanged = () => {}) {
                 const families = new Set((globalThis.AssetGroup || []).map(group => group.Family));
                 for (const family of families) {
                     globalThis.AssetLoadDescription?.(family)?.catch(error =>
-                        console.warn("[BCTP] Language reload failed", error));
+                        logWarn("Language reload failed", error));
                 }
             }
             lastLanguage = globalThis.TranslationLanguage;

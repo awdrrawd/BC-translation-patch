@@ -12,8 +12,9 @@ import { generateDict, runtimeDictionary } from "./gen-dict.js";
 
 const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
 const cfg = pkg.bctp;
-// Independent from the app version; bump only when the loader mechanism changes.
-const loaderVersion = "1.0";
+// Independent from the app version; bump when the loader code or its metadata changes, otherwise userscript
+// managers never pick the new file up.
+const loaderVersion = "1.1";
 const distDir = path.join(repoRoot, "dist");
 
 // 1) 字典
@@ -107,7 +108,10 @@ console.log(`已打包 Console 版本：dist/${consoleBundleName}`);
 // 3) Tampermonkey 載入器
 const bundleUrl = cfg.pagesBaseUrl + cfg.bundleName;
 const loaderUrl = cfg.pagesBaseUrl + cfg.loaderName;
-const loader = `// ==UserScript==
+// The header is also published alone as .meta.js, so update checks do not download the whole script.
+const metaName = cfg.loaderName.replace(/\.user\.js$/, ".meta.js");
+const metaUrl = cfg.pagesBaseUrl + metaName;
+const header = `// ==UserScript==
 // @name         ${cfg.modFullName}
 // @name:zh-TW   ${cfg.modFullName}
 // @namespace    ${cfg.repository}
@@ -120,10 +124,13 @@ const loader = `// ==UserScript==
 // @match        https://www.bondage-europe.com/*
 // @run-at       document-end
 // @grant        none
+// @homepageURL  ${cfg.repository}
+// @supportURL   ${cfg.repository}/issues
 // @downloadURL  ${loaderUrl}
-// @updateURL    ${loaderUrl}
+// @updateURL    ${metaUrl}
 // ==/UserScript==
-
+`;
+const loader = `${header}
 (function () {
     "use strict";
     const s = document.createElement("script");
@@ -135,5 +142,6 @@ const loader = `// ==UserScript==
 `;
 // 同時輸出到 dist（供 Pages）與 repo 根目錄（方便在 repo 直接看到/連結）
 fs.writeFileSync(path.join(distDir, cfg.loaderName), loader, "utf8");
+fs.writeFileSync(path.join(distDir, metaName), header, "utf8");
 fs.writeFileSync(path.join(repoRoot, cfg.loaderName), loader, "utf8");
 console.log(`已產生載入器：dist/${cfg.loaderName} 與根目錄 ${cfg.loaderName}`);

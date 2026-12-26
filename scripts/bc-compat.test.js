@@ -153,12 +153,3 @@ test("the committed baseline covers exactly the functions BCTP hooks", () => {
     assert.deepEqual(Object.keys(baseline.functions).sort(), [...hooked.names.keys()].sort());
     for (const entry of Object.values(baseline.functions)) assert.match(entry.hash, /^[0-9A-F]{8}$/);
 });
-
-test("the weekly workflow and npm script run the same check", () => {
-    const pkg = JSON.parse(fs.readFileSync(path.join(projectRoot, "package.json"), "utf8"));
-    assert.equal(pkg.scripts["check:bc"], "node scripts/check-bc-compat.js");
-    assert.ok(pkg.devDependencies.acorn, "acorn is declared, otherwise `npm ci` in CI cannot run the check");
-    const workflow = fs.readFileSync(path.join(projectRoot, ".github/workflows/bc-compat.yml"), "utf8");
-    assert.ok(workflow.includes("scripts/check-bc-compat.js"));
-    assert.ok(workflow.includes("schedule:"));
-});

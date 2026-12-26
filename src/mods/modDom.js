@@ -1,5 +1,5 @@
 import { createFrameBatchProcessor } from "./idleBatch.js";
-import { updateDisplay } from "./displayText.js";
+import { updateDisplay, updateAttribute, updateOptionLabel } from "./displayText.js";
 import { translateModText, allowPartialLists } from "./modSurfaces.js";
 import { SYNAPSE_LIST_SEPARATORS } from "./synapse.js";
 
@@ -127,22 +127,12 @@ export function translateModElement(element, adapter, dictionaries, lang, vetted
     if (!vetted && (element.closest(NEVER) || (adapter.skip && element.closest(adapter.skip)))) return;
 
     for (const attribute of ATTRIBUTES) {
-        update(element, attribute, () => element.getAttribute(attribute), value => {
-            if (value === null) element.removeAttribute(attribute);
-            else element.setAttribute(attribute, value);
-        }, adapter, dictionaries, lang);
+        updateAttribute(element, attribute, source => source === null || source === undefined ? source
+            : translateText(source, adapter, dictionaries, lang) ?? source);
     }
 
     if (element.tagName === "OPTION") {
-        // The option's machine value may come from its text; only the label is replaced.
-        updateDisplay(element, "option", () => element.getAttribute("label"), next => {
-            if (next === null) element.removeAttribute("label");
-            else element.setAttribute("label", next);
-        }, original => {
-            const source = original ?? element.textContent;
-            const translated = translateText(source, adapter, dictionaries, lang);
-            return translated === undefined || translated === source ? original : translated;
-        });
+        updateOptionLabel(element, source => translateText(source, adapter, dictionaries, lang));
         return;
     }
     if (element.tagName === "SELECT" || element.closest(EDITABLE)) return;

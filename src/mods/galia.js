@@ -12,9 +12,10 @@
 // Item data (crafted names and descriptions of the restraints it puts on) is BC's, not GGC's, and stays as is.
 
 import { translateModText } from "./modSurfaces.js";
-import { createEchsCanvasText, getMainCanvas } from "./echsCanvas.js";
+import { createEchsCanvasText, getMainCanvas, is2d } from "./echsCanvas.js";
 import { isGaliaLoaded } from "./modDom.js";
 import { updateDisplay } from "./displayText.js";
+import { isExtensionPage } from "./preferenceScreen.js";
 
 export { isGaliaLoaded };
 
@@ -27,12 +28,8 @@ export const GALIA_CANVAS_SELECTOR = 'canvas[id^="clubgaming-"]';
 export const GALIA_NOTICE_SENDERS = new Set(["Galia's Gambling Club:", "GGC Bank:", "GGC Phone:", "GGC Chats:"]);
 const UNREAD_MARKER = "clubgaming-group-chat-unread-marker";
 
-// BC declares these with `let` (see echsCanvas.js): read them through `typeof`, after env.
-const lexical = {
-    current: () => typeof PreferenceExtensionsCurrent !== "undefined" ? PreferenceExtensionsCurrent : undefined,
-    settings: () => typeof PreferenceExtensionsSettings !== "undefined" ? PreferenceExtensionsSettings : undefined,
-    characters: () => typeof ChatRoomCharacter !== "undefined" ? ChatRoomCharacter : undefined,
-};
+// BC declares this one with `let` (see preferenceScreen.js): read it through `typeof`, after env.
+const chatRoomCharacters = () => typeof ChatRoomCharacter !== "undefined" ? ChatRoomCharacter : undefined;
 
 /**
  * GGC's preference page is drawn with BC's DrawText / DrawButton / DrawTextFit, so the existing hooks see it.
@@ -40,9 +37,7 @@ const lexical = {
  */
 export function galiaPreferenceText(text, map, env = globalThis) {
     if (!map || typeof text !== "string" || env.CurrentScreen !== "Preference") return undefined;
-    const current = env.PreferenceExtensionsCurrent ?? lexical.current();
-    const settings = env.PreferenceExtensionsSettings ?? lexical.settings();
-    if (current && current === settings?.[GALIA_PREFERENCE_ID]) return translateModText(text, map);
+    if (isExtensionPage(GALIA_PREFERENCE_ID, env)) return translateModText(text, map);
     return text.trim() === GALIA_BUTTON_TEXT ? translateModText(text, map) : undefined;
 }
 
@@ -50,7 +45,7 @@ export function galiaPreferenceText(text, map, env = globalThis) {
 const NO_NAMES = new Set();
 let names = { list: null, length: -1, set: new Set() };
 export function roomNames(env = globalThis) {
-    const list = env.ChatRoomCharacter ?? lexical.characters();
+    const list = env.ChatRoomCharacter ?? chatRoomCharacters();
     if (!Array.isArray(list)) return NO_NAMES;
     if (list === names.list && list.length === names.length) return names.set;
     const set = new Set();
@@ -60,8 +55,6 @@ export function roomNames(env = globalThis) {
     names = { list, length: list.length, set };
     return set;
 }
-
-const is2d = ctx => !!ctx && typeof ctx.fillText === "function" && typeof ctx.measureText === "function";
 
 /**
  * GGC draws almost everything with fillText/strokeText/measureText:

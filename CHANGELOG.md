@@ -2,6 +2,20 @@
 
 本專案的更新紀錄。README 只描述目前的設計與維護方式，歷次修改內容記在這裡。
 
+## 2026-12 修正 LSCG 前後綴語言、查表誤中內建屬性；改用遊戲內建 ModSDK
+
+**修正**
+- LSCG 設定文字的前後綴替換先前不判斷語言：非中文介面會出現中文，繁中介面出現簡中。字串移到 `translations/ui/surfaces.json`，只在 CN／TW 套用。
+- 畫面文字剛好是 `constructor`、`toString` 等名稱時，查表會拿到 JavaScript 內建函式。字庫載入時移除表格原型。
+- ECHS／GGC 卸除 canvas 包裝時，不再一併刪掉其他插件包在上層的函式。
+- BCX 日誌的簡中「身分」改為「身份」。
+
+**變更**
+- 移除從 jsDelivr 下載 ModSDK 的後備路徑，改用遊戲內建版本（R128 起）。
+- 載入器 1.1：新增 `@homepageURL`、`@supportURL`，`@updateURL` 改指向 Pages 上的 `.meta.js`。
+- 收攏重複的字串、DOM、log 與鏡像抓取工具。
+- 測試移除只核對上游文案、固定數量與設定檔字串的斷言；`npm test` 改為執行 `scripts/*.test.js`。
+
 ## 2026-12 確認「來源不明動作」為 BCAR+，補齊 208 句自動反應與固定訊息翻譯
 
 **來源確認**：`translations/mods/unknown/actions.json` 原有的 4 句（舔耳、梳頭、摸頭反應）逐句出現在 [DrBranestawm/BCAR](https://github.com/DrBranestawm/BCAR) 的 `script/bcar.js`（`typeAction`，貓／狗／狐狸三組），正式版與 `bcarBeta.js` 的句庫完全相同。BCAR+ 的 `ActivityBeeper()` 在被碰時以 `Content: "Beep"`、`Tag: "Beep"` 送出已替換好名字與代名詞的句子。

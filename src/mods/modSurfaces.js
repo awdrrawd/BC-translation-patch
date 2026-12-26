@@ -4,11 +4,10 @@
 //   {name}   any text (translated on its own when the dictionary knows it)
 //   {#n}     a number such as 5 or 2.5
 // The value reuses the same placeholder names. Exact keys always win over templates.
+import { escapeRegExp, collapseSpaces as normalize } from "../text.js";
 
 const NUMBER = "\\d+(?:\\.\\d+)?";
 const PLACEHOLDER = /\{(#?)(\w+)\}/g;
-const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const normalize = text => text.replace(/\s+/g, " ").trim();
 // Marks drawn before a label (checkbox state, list bullets, disclosure arrows, locks).
 const PREFIX = /^((?:[✓✔☑☐↺▸▾+−-]|🔒)+\s+)(\S.*)$/s;
 // A whole label wrapped in square brackets, e.g. a depth tier drawn as "[Drifting]".

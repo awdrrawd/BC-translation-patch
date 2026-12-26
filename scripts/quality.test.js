@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { inspectText, fingerprint } from "./validate-translations.js";
 import { generateDict, runtimeDictionary } from "./gen-dict.js";
+import { DICTIONARY_KEYS } from "../src/schema.js";
 
 test("quality rejects broken pairs, duplicate keys and missing machine tokens", () => {
     const issues = inspectText("### comment\nPLAYER_NAME waits\n等待\nSame\n相同\nSame\n同樣\nUnpaired", "sample.txt");
@@ -16,7 +17,7 @@ test("quality exceptions are specific to file, source and translation", () => {
 });
 test("runtime schema retains every consumer dictionary and omits build metadata", () => {
     const dict = runtimeDictionary(generateDict());
-    assert.deepEqual(Object.keys(dict).sort(), ["surfaces", "paths", "activity", "modRegex", "bcxHelp", "crafting", "base", "modMenu", "compat"].sort());
+    assert.deepEqual(Object.keys(dict).sort(), [...DICTIONARY_KEYS].sort());
     for (const [key, value] of Object.entries(dict)) {
         if (key === "paths") assert.ok(Object.keys(value).length);
         else for (const lang of ["CN", "TW"]) assert.ok(Object.keys(value[lang]).length, `${key}.${lang}`);

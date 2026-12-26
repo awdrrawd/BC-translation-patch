@@ -35,12 +35,18 @@ test("LSCG DOM text translation handles lines, dynamic prefixes and status suffi
         "Required": "必填",
     };
     const lookup = key => values[key];
-    assert.equal(translateLscgText("Save item set:\nMissing key", lookup), "保存物品套装：\n缺少键值");
-    assert.equal(translateLscgText("Added by extension: Example Pack", lookup), "由扩展程序添加：Example Pack");
-    assert.equal(translateLscgText("Custom item (blocked)", lookup), "自定义物品（已屏蔽）");
-    assert.equal(translateLscgText("Remote access: Owner only", key => key === "Remote access: Owner only" ? "远程访问: Owner only" : values[key], () => undefined), "远程访问：仅限主人");
-    assert.equal(translateLscgText("  Required  ", lookup), "  必填  ");
-    assert.equal(translateLscgText("a user-entered note", lookup), undefined, "unknown user text is never guessed");
+    const affixes = { prefixes: generated.surfaces.CN.lscgPrefixes, suffixes: generated.surfaces.CN.lscgSuffixes };
+    const text = (source, find = lookup, exact = find) => translateLscgText(source, find, exact, affixes);
+    assert.equal(text("Save item set:\nMissing key", lookup), "保存物品套装：\n缺少键值");
+    assert.equal(text("Added by extension: Example Pack", lookup), "由扩展程序添加：Example Pack");
+    assert.equal(text("Custom item (blocked)", lookup), "自定义物品（已屏蔽）");
+    assert.equal(text("Remote access: Owner only", key => key === "Remote access: Owner only" ? "远程访问: Owner only" : values[key], () => undefined), "远程访问：仅限主人");
+    assert.equal(text("  Required  ", lookup), "  必填  ");
+    assert.equal(text("a user-entered note", lookup), undefined, "unknown user text is never guessed");
+    // Without a CN/TW dictionary nothing is rewritten, and TW gets Traditional characters.
+    assert.equal(translateLscgText("Says: hello", () => undefined), undefined);
+    assert.equal(translateLscgText("Says: hello", () => undefined, () => undefined,
+        { prefixes: generated.surfaces.TW.lscgPrefixes }), "說：hello");
 });
 
 test("LSCG legacy menu lookup tolerates unique capitalization changes only", () => {

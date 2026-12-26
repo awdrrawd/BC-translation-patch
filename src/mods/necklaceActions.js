@@ -1,5 +1,6 @@
 // LSCG item-use.ts sends already-substituted Action/Beep messages.
 // Translate only the four necklace templates, never arbitrary chat or outgoing data.
+import { replaceTrimmed } from "../text.js";
 export function translateNecklaceAction(text, lang) {
     if (!["CN", "TW"].includes(lang)) return undefined;
     const trimmed = text.trim();
@@ -15,5 +16,5 @@ export function translateNecklaceAction(text, lang) {
         ? `${match[1]} 將${owner}${item}藏入衣服內。`
         : `${match[1]} 將${owner}${item}拉出衣服外。`;
     const translated = lang === "CN" ? result.replace(" 將", " 将").replace("衣服內", "衣服内") : result;
-    return text.slice(0, text.indexOf(trimmed)) + (enclosed ? `(${translated})` : translated) + text.slice(text.indexOf(trimmed) + trimmed.length);
+    return replaceTrimmed(text, trimmed, enclosed ? `(${translated})` : translated);
 }

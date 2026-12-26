@@ -19,6 +19,7 @@ import { parseTxtPairs } from "./lib/parseTxt.js";
 import { withTextKeys, applyKeyOverrides } from "./lib/textKeys.js";
 
 import { DICTIONARY_KEYS } from "../src/schema.js";
+import { escapeRegExp } from "../src/text.js";
 
 const trRoot = path.join(repoRoot, "translations");
 const cnRoot = path.join(trRoot, "cn");
@@ -173,7 +174,6 @@ export function generateDict() {
 
     // Chat sentence templates of SCE activities all start with one of the game's name tokens.
     const SCE_SENTENCE = /^(?:SourceCharacter|DestinationCharacter|TargetCharacter) /;
-    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     // BCX / LSCG 補充字典（translations/mods/*.txt，英文→中文），TW 由 OpenCC 轉
     const modMenu = { CN: /** @type {Record<string,string>} */ ({}), TW: /** @type {Record<string,string>} */ ({}) };
     // SCE's labels (clothes, options, settings page...) are NOT merged into the global modMenu: they only apply while
@@ -217,7 +217,7 @@ export function generateDict() {
         if (!en.includes("PLAYER_NAME")) return null;
         const e = en.split("PLAYER_NAME").join("\0PLAYER_NAME\0");
         const z = zh.split("PLAYER_NAME").join("$1"); // 同一名字，全部用 $1
-        let pat = escRe(e);
+        let pat = escapeRegExp(e);
         let seen = false;
         pat = pat.replaceAll("\0PLAYER_NAME\0", () => (seen ? "\\1" : ((seen = true), "(.+?)")));
         return { p: `^${pat}$`, r: z };
