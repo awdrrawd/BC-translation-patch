@@ -4,6 +4,14 @@ const dictionary = Object.fromEntries(DICTIONARY_KEYS.map(key => [key, {}]));
 export default dictionary;
 export let dictionaryRevision = 0;
 
+// Lookup keys are on-screen text (names, chat, labels). Tables must not inherit from Object.prototype, or a player
+// called "constructor" / "toString" would be "translated" into a built-in function.
+function detach(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+    for (const child of Object.values(value)) detach(child);
+    return Object.setPrototypeOf(value, null);
+}
+
 const pending = new Map();
 const loaded = new Set();
 export const hasDictionary = language => loaded.has(language);
@@ -35,7 +43,7 @@ export function loadDictionary(url, { language, fetchImpl = globalThis.fetch, ti
                     Object.keys(data[key]).length !== 1 || !data[key][language] || typeof data[key][language] !== "object"))) {
                 throw new Error(`Invalid translation dictionary language: ${language}`);
             }
-            for (const key of Object.keys(dictionary)) Object.assign(dictionary[key], data[key]);
+            for (const key of Object.keys(dictionary)) Object.assign(dictionary[key], detach(data[key]));
             dictionaryRevision++;
             loaded.add(id);
             return dictionary;

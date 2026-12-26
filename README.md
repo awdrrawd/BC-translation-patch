@@ -86,7 +86,7 @@ BC 的翻譯是**分檔、分作用域**的：每個畫面/資料檔各有自己
 
 載入狀態由 `src/lifecycle.js` 管理：`BCTP.status` 為 `loading → ready / failed`，`BCTP.phase` 為 `starting → downloading → initializing → ready`，失敗時保留出錯階段與 `BCTP.error`。PCM 顯示已載入表示入口已執行；`BCTP.status === "ready"` 才代表翻譯已就緒。字庫下載（含回應本文）有獨立的 180 秒逾時。下載失敗時遊戲繼續使用原翻譯，可執行 `BCTP.retry().catch(console.error)` 或重新執行載入器重試。同時重複載入共用初始化 Promise，成功下載的字庫在本次頁面中沿用。
 
-初始所選語言的字庫完成後才注入快取、初始化翻譯 hooks，並重建既有畫面及資產名稱。非中文也會初始化接口，以便日後切換語言。執行期間切換語言時，`BCTP.loadingLanguage` 表示正在下載的語言；失敗保存在 `BCTP.languageError`，可呼叫 `BCTP.retryLanguage().catch(console.error)` 重試。較晚完成的舊語言請求只保留資料快取，不重畫目前語言。`app.init()` 會等待遊戲函式就緒（最多 30 秒），並沿用已存在的 SDK。若中途失敗，已建立的 hook、observer、計時器與待處理 DOM 工作會清除；已注入的字庫仍保留。
+初始所選語言的字庫完成後才注入快取、初始化翻譯 hooks，並重建既有畫面及資產名稱。非中文也會初始化接口，以便日後切換語言。執行期間切換語言時，`BCTP.loadingLanguage` 表示正在下載的語言；失敗保存在 `BCTP.languageError`，可呼叫 `BCTP.retryLanguage().catch(console.error)` 重試。較晚完成的舊語言請求只保留資料快取，不重畫目前語言。`app.init()` 會等待遊戲函式就緒（最多 30 秒），並使用遊戲內建的 SDK（R128 起的 `Scripts/lib/bcmodsdk.min.js`），不另外下載。若中途失敗，已建立的 hook、observer、計時器與待處理 DOM 工作會清除；已注入的字庫仍保留。
 
 `dist/` **不提交**（已列入 `.gitignore`）：入口 JS 與 `dist/translations-*.json` 由 CI 在 `main` 推送後自行建置並整份部署到 Pages，因此 commit 只需包含原始碼與翻譯來源，不會再因雜湊檔名或建置時間造成合併衝突。字庫檔名含內容雜湊以避免新舊資料混用；Pages 每次整份替換，入口與字庫永遠成對。本機要測試時才跑 `npm run build`。
 
@@ -113,7 +113,8 @@ translations/
   tw-overrides.txt   ★ TW 個別字串覆寫（英文一行、繁中一行）
 src/
   index.js           輕量進入點：建立狀態並背景啟動
-  app.js             初始化流程：等待遊戲就緒、註冊 ModSDK、啟動各層
+  app.js             初始化流程：等待遊戲就緒、用遊戲內建的 ModSDK 註冊、啟動各層
+  text.js / log.js   共用字串工具；主控台訊息前綴
   lifecycle.js       BCTP 狀態（status / phase / error）與清理
   schema.js          字庫欄位契約（gen 與執行期共用）
   dictionary.js      各語言字庫下載、驗證、逾時與快取
@@ -165,7 +166,7 @@ docs/                    架構檢視、自動化設定、各 mod 維護說明
 > 部署後，檔案會在 `https://awdrrawd.github.io/BC-translation-patch/` 下。
 
 **方式 A：Tampermonkey 載入器**
-安裝 [Tampermonkey](https://www.tampermonkey.net/) 後，開啟 [`bc-translation-patch-Loader.user.js`](https://awdrrawd.github.io/BC-translation-patch/bc-translation-patch-Loader.user.js) 安裝即可（會自動更新）。
+安裝 [Tampermonkey](https://www.tampermonkey.net/) 後，開啟 [`bc-translation-patch-Loader.user.js`](https://awdrrawd.github.io/BC-translation-patch/bc-translation-patch-Loader.user.js) 安裝即可（會自動更新；更新檢查只讀同目錄的 `.meta.js`，問題回報走 `@supportURL` 指向的 GitHub Issues）。
 
 **方式 B：主控台 / FUSAM 貼上**
 ```javascript
@@ -239,7 +240,7 @@ mod 自己畫 canvas/DOM，不走官方 CSV，字典放 `translations/mods/`：
 
 ### B2. DOM 補譯：分層、搜尋、製作分享、LSCG 與 BCX 房間設定
 
-`translations/ui/surfaces.json` 存放不經 CSV 的介面文字，依用途分為 layering、search、craft、lscg，繁中於建置時產生。`src/mods/surfaces.js` 僅處理指定節點的顯示文字、搜尋提示及分享選項的 label；不修改分層 ID／data 屬性、數值、搜尋輸入或製作描述。
+`translations/ui/surfaces.json` 存放不經 CSV 的介面文字，依用途分為 layering、search、craft、lscg 等，繁中於建置時產生。LSCG 設定文字的固定前後綴在 `lscgPrefixes`／`lscgSuffixes`（依順序比對，較長的放前面）。`src/mods/surfaces.js` 僅處理指定節點的顯示文字、搜尋提示及分享選項的 label；不修改分層 ID／data 屬性、數值、搜尋輸入或製作描述。
 
 LSCG 保留 Chaotic、Evolving、Magic 等效果名稱、詛咒選項與所有功能關鍵字，只翻標題及 17 條說明。Quick 的英文說明誤寫「與 Quick 不相容」，譯文依上游 condition 判斷修正為「與 Slow 不相容」。
 

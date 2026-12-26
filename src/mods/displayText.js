@@ -20,3 +20,23 @@ export function translateValue(node, property, translate) {
         return translated ? source.replace(key, () => translated) : source;
     });
 }
+
+/** updateDisplay for an HTML attribute; a missing attribute stays missing (and is removed again on restore). */
+export function updateAttribute(element, attribute, translate, record = attribute) {
+    updateDisplay(element, record, () => element.getAttribute(attribute), value => {
+        if (value === null) element.removeAttribute(attribute);
+        else element.setAttribute(attribute, value);
+    }, translate);
+}
+
+/**
+ * An OPTION without value= takes its machine value from its text, so only label= is written.
+ * `translate` gets the displayed source and returns the translation (or the same text / undefined when unknown).
+ */
+export function updateOptionLabel(element, translate) {
+    updateAttribute(element, "label", original => {
+        const source = original ?? element.textContent;
+        const translated = translate(source);
+        return translated === undefined || translated === source ? original : translated;
+    }, "option");
+}

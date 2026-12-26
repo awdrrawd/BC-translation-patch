@@ -17,6 +17,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse } from "acorn";
+import { walk } from "./lib/fsutil.js";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const DEFAULT_BASELINE = path.join(ROOT, "scripts", "bc-compat-baseline.json");
@@ -27,14 +28,6 @@ const SKIPPED_SOURCES = new Set();
 const LOOP_HOOK =
     /for\s*\(\s*(?:const|let|var)\s+(\w+)\s+of\s+\[([^\]]*)\]\s*\)\s*\{?\s*(?:[\w$.?]+\.)?(?:hookFunction|patchFunction|removePatches|callOriginal|getOriginalHash)\(\s*\1\b/g;
 const CALL_START = /(?:hookFunction|patchFunction|removePatches|callOriginal|getOriginalHash)\(\s*\w+$/;
-
-function walk(directory) {
-    if (!fs.existsSync(directory)) return [];
-    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-        const file = path.join(directory, entry.name);
-        return entry.isDirectory() ? walk(file) : [file];
-    });
-}
 
 const posix = (file) => file.split(path.sep).join("/");
 

@@ -67,7 +67,7 @@ BCX 詳情使用私有 BCXDrawTextWrap：一般 DrawText hook 無法處理。bcx
 ## 維護與品質
 
 - `npm run check`：翻譯品質驗證 → 生成字庫 → 測試 → 建置 → gen/build/hash 一致性檢查。
-- `npm test`（17 個測試檔）2026-12-10 核對為 **141 項全數通過**，包含 lexical Canvas、初始化回收、下載重試、BC+ Shadow DOM、option machine value、事件與輸入保留、CN/TW/英文切換、compat 規則、原文記錄隔離及架構導覽。
+- `npm test`（`scripts/*.test.js`）包含 lexical Canvas、初始化回收、下載重試、BC+ Shadow DOM、option machine value、事件與輸入保留、CN/TW/英文切換、compat 規則、原文記錄隔離及架構導覽。
 - 翻譯品質檢查 **0 個新增問題，1,679 個既有 baseline 問題**；baseline 未擴大，也不將既有翻譯品質問題當成死碼刪除。
 - CI 的 verify 成功後才可 deploy。
 - 測試證實每個 src JavaScript 檔案都可從入口 import graph 到達。這是檔案層級檢查，不能證明每個分支都在實際遊戲執行。

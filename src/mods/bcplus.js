@@ -1,8 +1,8 @@
 import { createIdleBatchProcessor } from "./idleBatch.js";
-import { updateDisplay } from "./displayText.js";
+import { updateDisplay, updateAttribute, updateOptionLabel } from "./displayText.js";
+import { collapseSpaces as normalize } from "../text.js";
 
 const skip = "script, style, code, pre, [contenteditable]:not([contenteditable='false'])";
-const normalize = text => text.replace(/\s+/g, " ").trim();
 const patterns = [
     [/^(\d+) selected\.\.\.$/, "{count} selected...", ["count"]],
     [/^Tandem with BCX v([\w.?+-]+)$/, "Tandem with BCX v{version}", ["version"]],
@@ -97,22 +97,12 @@ export function translateBcplusElement(element, dictionaries, lang) {
     if (element.matches("div.truncate.font-semibold") &&
         element.nextElementSibling?.matches("div.truncate.text-sm.text-fg-dim")) return;
     for (const attr of ["title", "placeholder", "aria-label"]) {
-        update(element, attr, () => element.getAttribute(attr), value => {
-            if (value === null) element.removeAttribute(attr);
-            else element.setAttribute(attr, value);
-        }, dictionaries, lang);
+        updateAttribute(element, attr, source => source === null ? null : translateBcplusText(source, dictionaries, lang));
     }
     if (element.tagName === "OPTION") {
-        // An option without value= derives its machine value from textContent.
-        // Translate label= only, and remove our label again when restoring.
-        updateDisplay(element, "option", () => element.getAttribute("label"), next => {
-            if (next === null) element.removeAttribute("label");
-            else element.setAttribute("label", next);
-        }, original => {
-            const source = original ?? element.textContent;
+        updateOptionLabel(element, source => {
             const isTheme = normalize(source) === "Light" && [...element.parentElement.querySelectorAll("option")].some(option => option.textContent === "Dark");
-            const translated = isTheme && dictionaries[lang]?.bcplus["Light theme"] || translateBcplusText(source, dictionaries, lang);
-            return translated === source ? original : translated;
+            return isTheme && dictionaries[lang]?.bcplus["Light theme"] || translateBcplusText(source, dictionaries, lang);
         });
         return;
     }

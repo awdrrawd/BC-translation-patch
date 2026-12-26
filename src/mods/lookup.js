@@ -2,8 +2,7 @@
 
 import { translateModText, allowPartialLists } from "./modSurfaces.js";
 import { isExtensionPage } from "./preferenceScreen.js";
-
-const collapse = text => text.replace(/\s+/g, " ").trim();
+import { collapseSpaces } from "../text.js";
 
 /** Longest literal run every match must contain ("" when unsure). The dictionary regexes are unanchored
  *  (`(.+) moans ...`), so a miss otherwise costs O(n^2) backtracking per rule; `includes` rejects it in O(n). */
@@ -55,7 +54,7 @@ export function createLookup(dictionary, getLanguage, env = globalThis) {
     const sceText = (key, lang) => sceLoaded() ? translateModText(key, sceMap(lang)) : undefined;
     const sceExact = (key, lang) => {
         const map = sceLoaded() && sceMap(lang);
-        return map && Object.hasOwn(map, collapse(key)) ? translateModText(key, map) : undefined;
+        return map && Object.hasOwn(map, collapseSpaces(key)) ? translateModText(key, map) : undefined;
     };
     const memo = (scope, translate) => key => {
         const lang = getLanguage();

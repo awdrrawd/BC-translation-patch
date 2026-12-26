@@ -1,6 +1,6 @@
 // BCX's private BCXDrawTextWrap bypasses the game's DrawText hooks.
 // Capture only its command-description render, then translate before reflowing.
-const normalize = text => text.trim().replace(/\s+/g, " ");
+import { collapseSpaces as normalize } from "../text.js";
 const inBcx = () => globalThis.CurrentScreen === "InformationSheet" &&
     globalThis.BCX_Loaded && globalThis.bcx?.inBcxSubscreen?.();
 
@@ -103,7 +103,7 @@ export function translateBcxLog(fn, args, lang, translate = () => undefined) {
         const target = m[3] === "herself" ? "自己" : m[3];
         const role = m[5] === "owner" ? "主人" : "女主人";
         return m[2] === "added" ? `${m[1]} ${tw ? "將" : "将"}${target}${tw ? "設為" : "设为"}${role}。` :
-            `${m[1]} 移除了${target}的${role}身分。`;
+            `${m[1]} 移除了${target}的${role}${tw ? "身分" : "身份"}。`;
     }
     m = /^(Praised|Scolded) by (.+ \(\d+\))(?: with note: ([\s\S]*))?$/.exec(text);
     if (m) return `${m[2]} ${m[1] === "Praised" ? (tw ? "給予稱讚" : "给予称赞") : (tw ? "給予責備" : "给予责备")}${m[3] === undefined ? "。" : (tw ? "，備註：" : "，备注：") + m[3]}`;

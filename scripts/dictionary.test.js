@@ -85,3 +85,11 @@ test("real entry returns before dictionary download and stays loading beyond PCM
     assert.equal(ctx.BCTP.status, "failed");
     assert.equal(timers.size, 0);
 });
+
+test("on-screen text that names an Object.prototype member is never translated", async () => {
+    const { default: data, loadDictionary } = await fresh();
+    await loadDictionary("test", { fetchImpl: async () => ({ ok: true,
+        json: async () => ({ ...fixture(), modMenu: { TW: { Back: "返回" } } }) }) });
+    assert.equal(data.modMenu.TW.Back, "返回");
+    for (const name of ["constructor", "toString", "__proto__"]) assert.equal(data.modMenu.TW[name], undefined);
+});

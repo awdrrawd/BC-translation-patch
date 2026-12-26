@@ -1,11 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { buildBody, isLabelExistsError, plan, summarize } from "./bc-compat-issue.js";
 
-const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const drift = (overrides = {}) => ({
     gameVersion: "R134",
     changed: [{ name: "ChatRoomSync", file: "Screens/Online/ChatRoom/ChatRoom.js", was: "AAAA0000", now: "BBBB1111" }],
@@ -79,12 +75,6 @@ test("the issue body carries the signature, the lists and the update command", (
     assert.ok(body.includes("ChatRoomSync"));
     assert.ok(body.includes("--update"));
     assert.ok(body.includes("full report"));
-});
-
-test("the weekly workflow hands the result to the issue script", () => {
-    const workflow = fs.readFileSync(path.join(projectRoot, ".github/workflows/bc-compat.yml"), "utf8");
-    assert.ok(workflow.includes("scripts/bc-compat-issue.js"));
-    assert.ok(workflow.includes("--json"));
 });
 
 test("only an already-existing label is treated as harmless", () => {

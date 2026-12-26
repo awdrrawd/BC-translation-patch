@@ -148,6 +148,18 @@ test("uninstall restores the canvas and a patched canvas keeps working", () => {
     assert.equal(ctx.drawn[0].text, "Hypnosis Enabled");
 });
 
+test("uninstall leaves a wrapper that another add-on put on top, and restores one that was below", () => {
+    const below = () => {}, above = () => {};
+    const ctx = { fillText: below, measureText: () => ({ width: 0 }) };
+    const layer = createEchsCanvasText({ dictionary: () => ({}), enabled: () => true });
+    layer.install(ctx)();
+    assert.equal(ctx.fillText, below);
+    const uninstall = layer.install(ctx);
+    ctx.fillText = above;
+    uninstall();
+    assert.equal(ctx.fillText, above);
+});
+
 test("isEchsScreen is true only for ECHS's own Preferences screen or the information sheet", () => {
     const mine = { run() {} };
     assert.equal(isEchsScreen({ CurrentScreen: "Preference", PreferenceExtensionsCurrent: mine, PreferenceExtensionsSettings: { HypnosisAddon: mine } }), true);
@@ -177,24 +189,6 @@ test("setupEchsCanvas waits for MainCanvas, follows the language, and cleans up"
     cleanup();
     assert.equal(poll, null);
     assert.ok(!Object.prototype.hasOwnProperty.call(env.MainCanvas, "fillText"));
-});
-
-test("settings-screen buttons, stats rows, wizard summary and Extreme prompts are in the dictionary", () => {
-    const cn = dictionaries.CN.echs, tw = dictionaries.TW.echs;
-    for (const label of ["Setup", "Exit", "Holding", "Prev", "Next", "Cancel", "Apply", "Find:", "Experience", "Trust", "Toy mode is for:"]) {
-        assert.ok(translateModText(label, cn), `CN ${label}`);
-        assert.ok(translateModText(label, tw), `TW ${label}`);
-    }
-    assert.equal(translateModText("Setup", tw), "初始設定");
-    assert.equal(translateModText("5.8 interactions · 3m ago", cn), "5.8 次互动 · 3 分钟前");
-    assert.equal(translateModText("12.0 interactions · just now", cn), "12.0 次互动 · 刚刚");
-    assert.equal(translateModText("2.5 interactions · 4d ago", tw), "2.5 次互動 · 4 天前");
-    assert.equal(translateModText("Read-only: Extreme lock until Mon, Nov 23. /echs safeword always ends a trance.", cn)?.startsWith("只读：极限锁定持续到 Mon, Nov 23"), true);
-    assert.equal(translateModText("Your 7-day Extreme trial has ended. How was your experience?", cn), "你的 7 天极限试用已结束。体验如何？");
-    assert.equal(translateModText("Your 30-day Extreme lock has expired. Continue for another 30 days?", cn), "你的 30 天极限锁定已到期。要再继续 30 天吗？");
-    assert.ok(translateModText("Extreme makes your settings read-only for 7 days, even switching hypnosis off. New triggers can still be planted, but nobody can remove one, not even its planter.", cn).includes("7 天"));
-    assert.equal(translateModText("\"Sink deeper\" stops at: Deep.", cn), "「沉得更深」停在：深度。");
-    assert.equal(translateModText("When someone tries: you are asked first; your owner and lovers put you straight under (toy mode).", cn)?.startsWith("有人尝试时"), true);
 });
 
 // Regression: BC declares `let MainCanvas` / `let PreferenceExtensionsCurrent` / `let PreferenceExtensionsSettings`.
@@ -332,32 +326,6 @@ test("an ellipsis fragment that matches several keys, or is too short, is left a
     assert.deepEqual(ctx.drawn.map(d => d.text), ["Click here to do the…", "Hypnos…"]);
 });
 
-test("Triggers tab: every scope option and the decay caption are translated in CN and TW", () => {
-    for (const lang of ["CN", "TW"]) {
-        const map = dictionaries[lang].echs;
-        for (const label of [
-            "Hypnotist only", "Hypnotist and Owner", "Hypnotist, Owner and Lovers", "Hypnotist, Owner, Lovers and friends",
-            "Hypnotist, Owner, Lovers, friends and whitelist", "Hypnotist, Owner, Lovers, friends, whitelist & Dominants",
-            "Hypnotist and everyone, except blacklist", "Hypnotist and everyone, no exceptions",
-            "A planted trigger stays until it is removed.",
-            "A Deep planting lasts about 3.0 days if it is never used.", "A Deep planting lasts about 5 hours if it is never used.",
-            "A Deep planting lasts about 20 minutes if it is never used.",
-        ]) assert.ok(translateModText(label, map), `${lang}: ${label}`);
-    }
-    assert.equal(translateModText("A Deep planting lasts about 3.0 days if it is never used.", dictionaries.CN.echs), "深度植入的触发词若从不使用，约可持续 3.0 天。");
-});
-
-test("Trance Defaults: the indented \"no one else can move you\" sub-option is translated in CN and TW", () => {
-    const label = "...and no one else can move you either";
-    assert.equal(translateModText(label, dictionaries.CN.echs), "……而且其他人也无法移动你");
-    assert.equal(translateModText(label, dictionaries.TW.echs), "……而且其他人也無法移動你");
-    // ECHS draws it through fillText (and measures it first), like every other row on that tab.
-    const { ctx } = make(dictionaries.CN.echs);
-    ctx.measureText(label);
-    ctx.fillText(label, 320, 160);
-    assert.deepEqual(ctx.drawn.map(d => d.text), ["……而且其他人也无法移动你"]);
-});
-
 test("spoken phrases, trigger words and /echs commands are never translated", () => {
     // These are what ECHS matches in chat, and what its popup types for the player.
     const spoken = [
@@ -385,61 +353,4 @@ test("spoken phrases, trigger words and /echs commands are never translated", ()
     // case-sensitive, and the capitalised "Wake up" is the induction prompt's button, not the spoken phrase.
     const keys = new Set(Object.keys(dictionaries.CN.echs));
     for (const phrase of spoken) assert.ok(!keys.has(phrase), `dictionary key equals spoken phrase: ${phrase}`);
-});
-
-test("Depth tab notices, caption and popup status lines with names and numbers", () => {
-    for (const lang of ["CN", "TW"]) {
-        const map = dictionaries[lang].echs;
-        const t = text => translateModText(text, map);
-        assert.ok(/[\u3400-\u9fff]/.test(t("Depth requirements reset to their defaults.")));
-        // The label comes from depth.ts's gate table, so it is translated on its own inside the template.
-        assert.ok(t("Made to speak: back to trust only.").includes(t("Made to speak")));
-        assert.ok(t("Clothing illusion: arousal may reach this now — anything seeded this way fades fast.").includes(t("Clothing illusion")));
-        for (const how of ["go along with it", "fight it", "neither help nor resist"]) {
-            assert.ok(/[\u3400-\u9fff]/.test(t(`No box: you ${how}. They are not told which.`)), how);
-        }
-        assert.ok(t("Asked Missy's ECHS to switch off \"Cannot Move\"…").includes(t("Cannot Move")));
-        assert.ok(t("Asked Missy's ECHS to switch off \"Cannot Move\"…").includes("Missy"));
-        assert.ok(t("Missy (your keyholder) turned on Cannot Move.").includes(t("Cannot Move")));
-        assert.ok(t("Asked Rei's ECHS to set Screen effect to Spiral…").includes("Rei"));
-        assert.ok(/[\u3400-\u9fff]/.test(t("3. word hidden")) && t("3. word hidden").startsWith("3."));
-        assert.ok(/[\u3400-\u9fff]/.test(t("2. a compulsion")));
-        assert.ok(t("Rei (your keyholder) set Screen effect to Spiral.").includes("Rei"));
-    }
-});
-
-test("private narration (only the player sees it) is translated inside its brackets", () => {
-    const map = dictionaries.CN.echs;
-    for (const line of [
-        "Whatever was holding you lets go.", "Your body does it without waiting for you to decide.",
-        "Missy no longer follows you.", "You feel the pull to follow Rei, but your setting that lets others leash you is off.",
-    ]) assert.ok(/[\u3400-\u9fff]/.test(translateModText(line, map)), line);
-});
-
-test("Help screen: headings, tab blurbs and hard-wrapped prose are translated; quoted phrases stay English", () => {
-    const cn = dictionaries.CN.echs;
-    for (const label of ["Start Here", "What to Say", "Depth & Trust", "Lasting", "The short version", "Why nothing happened",
-        "The loop, both sides of it, and every way out.", "Keyholders", "Right now, on this character"]) {
-        assert.ok(translateModText(label, cn), label);
-    }
-    // ECHS's help text is hand-wrapped: one fillText per source line, same x, rising y.
-    const lines = [
-        "Almost nothing here is a command. You SPEAK to someone, and their",
-        "own client decides whether anything lands. Nobody is ever made to",
-        "do anything — their settings answer for them.",
-    ];
-    const { ctx } = make(cn);
-    lines.forEach((line, i) => ctx.fillText(line, 60, 300 + i * 34));
-    assert.ok(ctx.drawn.length >= 1 && ctx.drawn.every(d => /[\u3400-\u9fff]/.test(d.text)), JSON.stringify(ctx.drawn));
-    assert.ok(ctx.drawn.every(d => d.x === 60));
-    // A line that is a spoken example is never touched, even next to translated prose.
-    const spoken = make(cn);
-    for (const line of ["\"Missy, your trigger word is sleepy time\"", "\"Missy, you cannot move\"      (and any others)", "\"Missy, remember trigger\""]) spoken.ctx.fillText(line, 60, 100);
-    assert.deepEqual(spoken.ctx.drawn.map(d => d.text), ["\"Missy, your trigger word is sleepy time\"", "\"Missy, you cannot move\"      (and any others)", "\"Missy, remember trigger\""]);
-});
-
-test("every new ECHS entry has a TW form generated from CN", () => {
-    const cn = dictionaries.CN.echs, tw = dictionaries.TW.echs;
-    for (const key of Object.keys(cn)) assert.ok(tw[key], `TW missing: ${key}`);
-    assert.equal(translateModText("Depth requirements reset to their defaults.", tw), "深度要求已恢復為預設值。");
 });

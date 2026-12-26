@@ -1,5 +1,6 @@
 // BCX currently draws its four template names directly with these coordinates.
 // Fail closed for this display row: only the three BCX-generated placeholders translate.
+import { replaceTrimmed } from "../text.js";
 const placeholders = new Set([
     "- template without room name -", "- empty template slot -", "- auto-applied default -",
 ]);
@@ -12,7 +13,7 @@ export function roomAdminText(key, dictionaries, lang, screen) {
     if (screen !== "ChatAdmin" || typeof key !== "string") return undefined;
     const trimmed = key.trim();
     const value = dictionaries[lang]?.roomAdmin?.[trimmed];
-    return value ? key.slice(0,key.indexOf(trimmed)) + value + key.slice(key.indexOf(trimmed)+trimmed.length) : undefined;
+    return value ? replaceTrimmed(key, trimmed, value) : undefined;
 }
 export function translateRoomTemplateName(fn, args, dictionaries, lang, screen) {
     if (!isRoomTemplateName(fn,args,screen)) return undefined;
