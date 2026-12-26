@@ -30,6 +30,29 @@ export function applyAssetDescriptions(g, paths, lang) {
     }
 }
 
+const waitingCaches = new WeakSet();
+/**
+ * Rebuild a TextCache without superseding a build that is still in flight: the game awaits that first
+ * `loadedPromise` before drawing a screen, and a newer build makes it resolve with an empty cache
+ * ("MISSING TEXT IN ..."). Unloaded caches are rebuilt right after their current build settles.
+ */
+export function rebuildTextCache(cache, onError = () => {}) {
+    const pending = cache.loaded === false && cache.loadedPromise;
+    if (!pending) {
+        try { cache.buildCache?.(); }
+        catch (error) { onError(error); }
+        return;
+    }
+    if (waitingCaches.has(cache)) return;
+    waitingCaches.add(cache);
+    pending.then(() => {
+        waitingCaches.delete(cache);
+        // The game may have started another build meanwhile (language switch): wait for that one too.
+        if (cache.loadedPromise !== pending) rebuildTextCache(cache, onError);
+        else cache.buildCache();
+    }).catch(onError);
+}
+
 /** Cheap readiness signature: rebuild only after a language/data/cache change. */
 export function watchReadiness(g, getCaches, refresh, addCleanup) {
     let previous = [];

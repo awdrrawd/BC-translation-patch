@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { build } from "esbuild";
 import { createScope, startOnce } from "../src/lifecycle.js";
 import { createFrameBatchProcessor, createIdleBatchProcessor } from "../src/mods/idleBatch.js";
-import { applyAssetDescriptions, watchReadiness } from "../src/assetDescriptions.js";
+import { applyAssetDescriptions, rebuildTextCache, watchReadiness } from "../src/assetDescriptions.js";
 import { translateValue } from "../src/mods/displayText.js";
 
 function scheduler(idle) {
@@ -152,6 +152,20 @@ test("readiness refreshes only on data, language or text-cache changes",t=>{
     caches.set("new",{});tick();assert.equal(count,5);
     tick();assert.equal(count,5);
     scope.dispose();assert.ok(stopped);
+});
+
+test("a text cache still loading is rebuilt only after its first build, so screens never render MISSING TEXT", async () => {
+    let builds = 0, finish;
+    const cache = { loaded: false, buildCache() { builds++; return Promise.resolve(this); } };
+    cache.loadedPromise = new Promise(resolve => { finish = () => { cache.loaded = true; resolve(cache); }; });
+    rebuildTextCache(cache);
+    rebuildTextCache(cache);
+    assert.equal(builds, 0, "a second build would supersede the one the screen is awaiting");
+    finish();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(builds, 1);
+    rebuildTextCache(cache);
+    assert.equal(builds, 2, "a loaded cache is rebuilt at once");
 });
 
 test("R133 asset paths restore Appearance names after late loading and language changes", t => {
