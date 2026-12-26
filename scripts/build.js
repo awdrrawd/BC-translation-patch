@@ -14,7 +14,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf
 const cfg = pkg.bctp;
 // Independent from the app version; bump when the loader code or its metadata changes, otherwise userscript
 // managers never pick the new file up.
-const loaderVersion = "1.1";
+const loaderVersion = "1.2";
 const distDir = path.join(repoRoot, "dist");
 
 // 1) 字典
@@ -111,26 +111,31 @@ const loaderUrl = cfg.pagesBaseUrl + cfg.loaderName;
 // The header is also published alone as .meta.js, so update checks do not download the whole script.
 const metaName = cfg.loaderName.replace(/\.user\.js$/, ".meta.js");
 const metaUrl = cfg.pagesBaseUrl + metaName;
-const header = `// ==UserScript==
+const headerFor = (downloadUrl, updateUrl) => `// ==UserScript==
 // @name         ${cfg.modFullName}
 // @name:zh-TW   ${cfg.modFullName}
 // @namespace    ${cfg.repository}
 // @version      ${loaderVersion}
 // @description  Bondage Club 補完翻譯（簡中/繁中），補上官方尚未翻譯的字串
 // @author       ${pkg.author}
-// @match        https://bondageprojects.elementfx.com/*
-// @match        https://www.bondageprojects.elementfx.com/*
-// @match        https://bondage-europe.com/*
-// @match        https://www.bondage-europe.com/*
-// @run-at       document-end
-// @grant        none
 // @homepageURL  ${cfg.repository}
 // @supportURL   ${cfg.repository}/issues
-// @downloadURL  ${loaderUrl}
-// @updateURL    ${metaUrl}
+// @downloadURL  ${downloadUrl}
+// @updateURL    ${updateUrl}
+// @match        https://*.bondageprojects.elementfx.com/R*/BondageClub/
+// @match        https://*.bondage-europe.com/R*/BondageClub/
+// @match        https://*.bondageeurope.com/R*/BondageClub/
+// @match        https://*.bondage-asia.com/club/R*/
+// @exclude      *://*/*changelog.html*
+// @run-at       document-end
+// @grant        none
 // ==/UserScript==
 `;
-const loader = `${header}
+const header = headerFor(loaderUrl, metaUrl);
+// loader.user.js is the same loader under the name shared by the other plugins; the original file name stays
+// published so existing installs keep updating.
+const aliasHeader = headerFor(`${cfg.pagesBaseUrl}loader.user.js`, `${cfg.pagesBaseUrl}loader.meta.js`);
+const body = `
 (function () {
     "use strict";
     const s = document.createElement("script");
@@ -140,8 +145,13 @@ const loader = `${header}
     document.head.appendChild(s);
 })();
 `;
+const loader = header + body;
+const alias = aliasHeader + body;
 // 同時輸出到 dist（供 Pages）與 repo 根目錄（方便在 repo 直接看到/連結）
 fs.writeFileSync(path.join(distDir, cfg.loaderName), loader, "utf8");
 fs.writeFileSync(path.join(distDir, metaName), header, "utf8");
 fs.writeFileSync(path.join(repoRoot, cfg.loaderName), loader, "utf8");
+fs.writeFileSync(path.join(distDir, "loader.user.js"), alias, "utf8");
+fs.writeFileSync(path.join(distDir, "loader.meta.js"), aliasHeader, "utf8");
+fs.writeFileSync(path.join(repoRoot, "loader.user.js"), alias, "utf8");
 console.log(`已產生載入器：dist/${cfg.loaderName} 與根目錄 ${cfg.loaderName}`);

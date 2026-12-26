@@ -178,6 +178,12 @@ docs/                    架構檢視、自動化設定、各 mod 維護說明
 })();
 ```
 
+**方式 C：書籤**
+新增一個書籤，把下面整行貼到「網址」欄位；進入 BC 後點一下該書籤即可載入（重新整理後需再點一次）。
+```javascript
+javascript:(function(){var s=document.createElement('script');s.src='https://awdrrawd.github.io/BC-translation-patch/bc-translation-patch.js?t='+Date.now();s.onload=function(){s.remove();};document.head.appendChild(s);})();
+```
+
 安裝後把遊戲語言切到**中文**或**繁體中文**即生效。載入成功時 console 會顯示 `[BCTP] ... 已載入`。
 
 > **Electron-BC 玩家**：本外掛在 Electron 載入時機較晚，靠上面第 2 層「快取重建」補正；若仍見到零星英文，切一次語言再切回來即可強制遊戲重建快取。
